@@ -280,6 +280,235 @@ MONTH_NAMES = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# v9: What Our History Gives the Next Generation (optional guide)
+# Turns verified ancestor stories and recorded hard seasons into usable help
+# for children and grandchildren: what the record shows, the lesson, a practice
+# to carry on, the life stage where it helps, and a question or resource.
+# Optional family JSON field "history_lessons". Without it, the guide is built
+# from the existing stories and Collapse Ledger, and anything the family has
+# not written is left as an open prompt. Nothing is invented.
+# ---------------------------------------------------------------------------
+V9_LESSON_PROMPT = "(Write the lesson this gives the next generation, using only what the record shows.)"
+V9_PRACTICE_PROMPT = "(Name one practice to carry on, using an existing family gathering. No new weeknight slots.)"
+V9_STAGE_PROMPT = "(Name the life stage when a child or grandchild can use this.)"
+V9_QUESTION_PROMPT = "(Write one question, or name one resource, a child or grandchild can use.)"
+V9_RECORD_PROMPT = "(Summarize only what the verified record shows.)"
+V9_HISTORY_INTRO = (
+    "Ancestry is the source. This guide turns what the family history shows into practical help "
+    "for the next generation: for each verified ancestor or recorded hard season, what the record shows, "
+    "the lesson, a practice to carry on, the life stage where it helps most, and a question or resource "
+    "a child or grandchild can use. Evidence grades are copied from the family's records and are not changed here. "
+    "Open prompts are left blank on purpose until the family fills them in."
+)
+V9_HISTORY_USE = (
+    "Use this guide at gatherings the family already keeps, such as a weekly family meal, an annual heritage moment, "
+    "or a rite of passage. Pick the entries for the life stage a child is entering. No new recurring slot is needed."
+)
+
+
+def _v9_text(value: Any) -> str:
+    if isinstance(value, (list, tuple)):
+        return " / ".join(str(v).strip() for v in value if str(v).strip())
+    return str(value or "").strip()
+
+
+def get_history_lessons(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Return the optional v9 guide content, auto-built from stories and the Collapse Ledger when absent."""
+    cfg = data.get("history_lessons") or {}
+    if isinstance(cfg, list):
+        cfg = {"entries": cfg}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    raw_entries = cfg.get("entries")
+    auto = not raw_entries
+    entries: List[Dict[str, str]] = []
+    if auto:
+        for st in data.get("stories") or []:
+            if not isinstance(st, dict):
+                continue
+            prompts = st.get("discussion_prompts") or []
+            entries.append({
+                "source": _v9_text(st.get("ancestor_name")) or "Ancestor",
+                "source_kind": "Ancestor story",
+                "when": _v9_text(st.get("calendar_date")),
+                "evidence_grade": _v9_text(st.get("evidence_grade")) or "Unverified",
+                "pillar": _v9_text(st.get("pillar")),
+                "what_the_record_shows": _v9_text(st.get("verified_facts")),
+                "citation": _v9_text(st.get("citation")),
+                "evidence_note": "",
+                "lesson": "",
+                "practice": "",
+                "life_stage": "",
+                "question_or_resource": _v9_text(prompts),
+            })
+        for c in data.get("collapse_ledger") or []:
+            if not isinstance(c, dict):
+                continue
+            record = " ".join(x for x in (_v9_text(c.get("context")), _v9_text(c.get("decision_before_outcome"))) if x)
+            entries.append({
+                "source": _v9_text(c.get("title")) or "Hard season",
+                "source_kind": "Hard season (Collapse Ledger)",
+                "when": _v9_text(c.get("year")),
+                "evidence_grade": "Household record",
+                "pillar": "",
+                "what_the_record_shows": record,
+                "citation": "",
+                "evidence_note": "",
+                "lesson": _v9_text(c.get("lesson")),
+                "practice": "",
+                "life_stage": "",
+                "question_or_resource": "",
+            })
+    else:
+        for e in raw_entries:
+            if isinstance(e, str):
+                e = {"source": e}
+            if not isinstance(e, dict):
+                continue
+            entries.append({
+                "source": _v9_text(e.get("source")) or "Source",
+                "source_kind": _v9_text(e.get("source_kind")),
+                "when": _v9_text(e.get("when")),
+                "evidence_grade": _v9_text(e.get("evidence_grade")),
+                "pillar": _v9_text(e.get("pillar")),
+                "what_the_record_shows": _v9_text(e.get("what_the_record_shows")),
+                "citation": _v9_text(e.get("citation")),
+                "evidence_note": _v9_text(e.get("evidence_note")),
+                "lesson": _v9_text(e.get("lesson")),
+                "practice": _v9_text(e.get("practice")),
+                "life_stage": _v9_text(e.get("life_stage")),
+                "question_or_resource": _v9_text(e.get("question_or_resource")),
+            })
+    for e in entries:
+        e["what_the_record_shows"] = e["what_the_record_shows"] or V9_RECORD_PROMPT
+        e["lesson"] = e["lesson"] or V9_LESSON_PROMPT
+        e["practice"] = e["practice"] or V9_PRACTICE_PROMPT
+        e["life_stage"] = e["life_stage"] or V9_STAGE_PROMPT
+        e["question_or_resource"] = e["question_or_resource"] or V9_QUESTION_PROMPT
+    stages: List[str] = []
+    for s in _as_text_list(cfg.get("life_stages")):
+        if s not in stages:
+            stages.append(s)
+    for e in entries:
+        if e["life_stage"] == V9_STAGE_PROMPT:
+            continue
+        for part in (x.strip() for x in e["life_stage"].split(";")):
+            if part and part not in stages:
+                stages.append(part)
+    return {
+        "title": _v9_text(cfg.get("title")) or "What Our History Gives the Next Generation",
+        "intro": _v9_text(cfg.get("intro")) or V9_HISTORY_INTRO,
+        "how_to_use": _v9_text(cfg.get("how_to_use")) or V9_HISTORY_USE,
+        "entries": entries,
+        "life_stages": stages,
+        "auto": auto,
+    }
+
+
+def _v9_stage_matches(stage: str, entry_stage: str) -> bool:
+    parts = [p.strip() for p in entry_stage.split(";")]
+    return stage in parts or stage == entry_stage
+
+
+def history_lessons_markdown(data: Dict[str, Any]) -> str:
+    family_name = data["family_name"]
+    g = get_history_lessons(data)
+    lines = [
+        f"# {family_name} — {g['title']} (v9, Optional)",
+        "",
+        f"*{g['intro']}*",
+        "",
+        "## How to Use This Guide",
+        "",
+        g["how_to_use"],
+        "",
+    ]
+    if not g["entries"]:
+        lines.extend([
+            "_No ancestor stories or hard seasons are recorded yet. Add one verified ancestor story, then write the lesson, the practice, the life stage, and a question for the next generation._",
+            "",
+        ])
+        return "\n".join(lines)
+    lines.extend(["## Lessons by Source", ""])
+    for i, e in enumerate(g["entries"], start=1):
+        head = f"### {i}. {e['source']}"
+        if e["when"]:
+            head += f" ({e['when']})"
+        lines.append(head)
+        meta = []
+        if e["source_kind"]:
+            meta.append(f"**Source type:** {e['source_kind']}")
+        if e["evidence_grade"]:
+            meta.append(f"**Evidence grade:** {e['evidence_grade']}")
+        if e["pillar"]:
+            meta.append(f"**Pillar:** {e['pillar']}")
+        if meta:
+            lines.append("- " + " | ".join(meta))
+        lines.append(f"- **What the record shows:** {e['what_the_record_shows']}")
+        if e["citation"]:
+            lines.append(f"- **Source:** {e['citation']}")
+        if e["evidence_note"]:
+            lines.append(f"- **Evidence note:** {e['evidence_note']}")
+        lines.append(f"- **Lesson for the next generation:** {e['lesson']}")
+        lines.append(f"- **Practice to carry on:** {e['practice']}")
+        lines.append(f"- **Life stage:** {e['life_stage']}")
+        lines.append(f"- **Question or resource:** {e['question_or_resource']}")
+        lines.append("")
+    if g["life_stages"]:
+        lines.extend(["## By Life Stage", ""])
+        for stage in g["life_stages"]:
+            lines.append(f"### {stage}")
+            hits = [e for e in g["entries"] if _v9_stage_matches(stage, e["life_stage"])]
+            if not hits:
+                lines.append("- (No entry is assigned to this stage yet.)")
+            for e in hits:
+                lines.append(f"- **{e['source']}:** {e['lesson']} *Practice:* {e['practice']}")
+            lines.append("")
+    unassigned = [e for e in g["entries"] if e["life_stage"] == V9_STAGE_PROMPT]
+    if unassigned:
+        lines.extend(["### Not yet assigned to a life stage", ""])
+        lines.extend(f"- {e['source']}" for e in unassigned)
+        lines.append("")
+    lines.extend([
+        "## Guardrail",
+        "",
+        "Tell each lesson with its evidence grade. Do not present an Unverified, Probable, or Disproved link as proven, and do not pass family lore on as fact.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def write_history_lessons_docx(data: Dict[str, Any], path: Path) -> None:
+    """Write a phone-readable .docx copy of the v9 guide."""
+    doc = Document()
+    for raw in history_lessons_markdown(data).splitlines():
+        line = raw.rstrip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            level = len(line) - len(line.lstrip("#"))
+            text = line.lstrip("#").strip()
+            doc.add_heading(text, level=min(level, 3) if level > 1 else 0)
+            continue
+        bullet = line.startswith("- ")
+        if bullet:
+            line = line[2:]
+        p = doc.add_paragraph(style="List Bullet" if bullet else None)
+        # Render **bold** markers.
+        parts = line.split("**")
+        for idx, part in enumerate(parts):
+            part = part.replace("*", "") if idx % 2 == 0 else part
+            if not part:
+                continue
+            run = p.add_run(part)
+            run.bold = idx % 2 == 1
+        if line.startswith("*") and line.endswith("*") and "**" not in line:
+            for run in p.runs:
+                run.italic = True
+    doc.save(str(path))
+
+
 def slugify(name: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "_", name.strip().lower()).strip("_")
     return s or "family"
@@ -526,6 +755,8 @@ def merge_family_data(
         "beyond_the_household": {},
         # v8 optional Die Well field
         "die_well": {},
+        # v9 optional "What Our History Gives the Next Generation" guide
+        "history_lessons": {},
     }
 
     if json_path and json_path.exists():
@@ -537,6 +768,7 @@ def merge_family_data(
             "patrimony_ledger", "prayer_ledger", "co_steward_review", "sealed_letters",
             "order_of_authority", "rite_restraint_and_duty", "beyond_the_household",
             "die_well",
+            "history_lessons",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -2633,6 +2865,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
    - **v6 living-household modules:** `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/{chronicle_year}/letters/sealed_letters_prompts_{chronicle_year}.md`, and `chronicle/{chronicle_year}/courtship_interview_guide.md`.
    - **v7 additions (inside existing modules, no new files):** the Order of Authority above the pillars in `charter/`; a Restraint & Duty element for each rite in `rituals/rites_of_passage_playbook.md` and for the marriage standards in `rituals/alliance_house_and_marriage_formation.md`; the Drift Audit question on the highest standard in `rituals/drift_audit_and_collapse_ledger.md`; a stated purpose and prepared steward for each patrimony entry in `rituals/patrimony_and_stewardship_guide.md`; and the local, private **Beyond the Household** section in `chronicle/{chronicle_year}/house_book_{chronicle_year}.md`.
    - **v8 addition:** `rituals/die_well.md`, a short optional **Die Well** module on living well now in light of death, spiritual preparation, reconciling relationships, preparing heirs and the handoff to the next steward, funeral or memorial wishes, and where end-of-life documents are kept (location only). The same prompts appear as Section C of the `Patrimony & Household Ledger`, and the Charter carries a brief **Die Well** mention.
+   - **v9 addition:** `rituals/what_our_history_gives_the_next_generation.md` (and a `.docx` copy), an optional guide that turns verified ancestor stories and recorded hard seasons into help for the next generation: what the record shows, the lesson, a practice to carry on, the life stage where it helps, and a question or resource a child or grandchild can use, plus a by-life-stage index. Evidence grades are copied unchanged, and unwritten items stay open prompts.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 8-tab Excel workbook (legacy tabs first: Dashboard, Standards & Traditions, Rites & Pace Tracker, Patrimony & Household Ledger; lineage kept as the supporting check), importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 {('5. **`houses/` (Federated Allied Houses):** Sovereign branch folders (`houses/<branch-slug>/`) owned by each married child and their spouse—shared Mother-House trunk, sovereign household branches, 1-page Allied House induction entries, and annual 1–2 page House Book co-authorship.') if legacy_model in ('alliance_house', 'blended') else ''}
@@ -3337,6 +3570,12 @@ Favor what equips the next household to build and serve over passive wealth. The
     ])
     die_well_md.write_text("\n".join(dw_lines), encoding="utf-8")
 
+    # v9: optional "What Our History Gives the Next Generation" guide
+    hl_md = rituals_dir / "what_our_history_gives_the_next_generation.md"
+    hl_md.write_text(history_lessons_markdown(data), encoding="utf-8")
+    hl_docx = rituals_dir / "what_our_history_gives_the_next_generation.docx"
+    write_history_lessons_docx(data, hl_docx)
+
     # 5. Lineage folder
     shutil.copy2(core_outputs["workbook_xlsx"], lineage_dir / Path(core_outputs["workbook_xlsx"]).name)
     shutil.copy2(core_outputs["calendar_ics"], lineage_dir / Path(core_outputs["calendar_ics"]).name)
@@ -3378,6 +3617,8 @@ Favor what equips the next household to build and serve over passive wealth. The
         "sealed_letters_prompts_md": str(sl_md),
         "courtship_interview_guide_md": str(ci_md),
         "die_well_md": str(die_well_md),
+        "history_lessons_md": str(hl_md),
+        "history_lessons_docx": str(hl_docx),
     }
 
 

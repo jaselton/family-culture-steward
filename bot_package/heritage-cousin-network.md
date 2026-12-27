@@ -24,12 +24,12 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
 ### What the Engine Produces
 1. **`<slug>_family_steward.xlsx`** — 8-tab live-formula workbook:
    - `Family Dashboard`: Live cross-sheet KPIs, legacy sections first (order of authority, standards, rites, patrimony, kin), with lineage verification rate and generations covered below them as the supporting check.
-   - `Lineage Evidence Ledger`: Ancestor-by-ancestor primary-source grading.
-   - `Cousin & Kin Network`: Extended-family directory by branch with live Excel formulas for `Days Since Contact` and `Outreach Status` (`CURRENT`, `DUE SOON`, `OVERDUE`).
-   - `Annual Family Calendar`: Chronological birthdays, weddings, ancestor anniversaries, traditions, and reunions.
    - `Family Standards & Traditions`: Core pillars, weekly/annual practices, and age-tiered milestones.
    - `Rites & Pace Tracker`: Children's age-tiered rites and pace checks (Ages 7, 12, 16, 18, 21, 25, 30).
    - `Patrimony & Household Ledger`: Planning-only patrimony and formation-support ledger (not legal or tax advice).
+   - `Annual Family Calendar`: Chronological birthdays, weddings, ancestor anniversaries, traditions, and reunions.
+   - `Cousin & Kin Network`: Extended-family directory by branch with live Excel formulas for `Days Since Contact` and `Outreach Status` (`CURRENT`, `DUE SOON`, `OVERDUE`).
+   - `Lineage Evidence Ledger`: Ancestor-by-ancestor primary-source grading.
    - `Methodology & Privacy Guide`: Evidence rubric and living-relatives privacy rules.
 2. **`<slug>_family_charter_and_stories.docx` + `.md`** — Printable 1-page Family Charter, "On This Day" ancestor stories, Quarterly Digest template, and Reunion Planning Checklist.
 3. **`<slug>_family_heritage.ics`** — Valid RFC 5545 annual recurring calendar ready to import into Apple Calendar or Google Calendar.

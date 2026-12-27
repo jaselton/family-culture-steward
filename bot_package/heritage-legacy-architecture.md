@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v8 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v9 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -93,3 +93,9 @@ A modest, optional addition. Death is certain, and how a person dies can be a la
 - **Charter:** A brief one-paragraph **Die Well** mention follows the marriage standards, below the pillars. The five pillars and the Order of Authority are unchanged.
 - **Documents location:** Record only where end-of-life documents are kept, never their contents, and give no legal or medical advice.
 - **Timing:** Review it at an existing gathering, such as the annual Charter Renewal or the Co-Steward Retreat. Do not add new weeknight slots.
+
+## 11. What Our History Gives the Next Generation (v9, Optional)
+Ancestry is the source; this guide leads with the help it gives the next generation. With `--export-archive`, the engine writes `rituals/what_our_history_gives_the_next_generation.md` and a `.docx` copy.
+- **Optional field `history_lessons`:** an object with `title`, `intro`, `how_to_use`, `life_stages` (a list), and `entries`. Each entry may have `source`, `source_kind`, `when`, `evidence_grade`, `pillar`, `what_the_record_shows`, `citation`, `evidence_note`, `lesson`, `practice`, `life_stage`, and `question_or_resource`. An entry can name more than one life stage, separated by `;`. A plain list of entries is also accepted.
+- **Without the field:** the guide is built from the existing ancestor stories and Collapse Ledger. Verified facts, citations, grades, existing dinner-table prompts, and recorded Collapse Ledger lessons are carried over; the lesson, practice, and life stage stay open prompts until the family writes them.
+- **Rules:** copy evidence grades as they are and never upgrade them. Never invent ancestors, citations, stories, lessons the record does not support, or personal wishes. Use gatherings the family already keeps; add no new recurring slots.

@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v8)
+# Family Culture & Heritage Steward (v9)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -66,7 +66,7 @@ mercer_family_archive/
   charter/   rituals/   houses/   chronicle/2026/house_book_2026.docx   lineage/
 ```
 
-The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v8 release](https://github.com/jaselton/family-culture-steward/releases/tag/v8) has them attached for download without Python.
+The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v9 release](https://github.com/jaselton/family-culture-steward/releases/tag/v9) has them attached for download without Python.
 
 **Start here to browse:** [`examples/mercer_demo/`](examples/mercer_demo/) holds the charter and story book, the 8-tab workbook, the calendar, and the full archive folder. Open `mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md` first.
 
@@ -109,19 +109,19 @@ python3 engine/family_culture_engine.py \
 ```text
 docs/images/                        # Preview images used at the top of this README
 engine/
-  family_culture_engine.py          # Clean-room v8 CLI engine (zero hardcoded family data)
+  family_culture_engine.py          # Clean-room v9 CLI engine (zero hardcoded family data)
 bot_package/
   profile.md                        # Bot profile description
   heritage-getting-started.md       # Skill 1: First-run onboarding (ancestry handoff check + Co-Steward)
   heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
   heritage-lineage-vetter.md        # Skill 3: Supporting step: primary-source lineage vetting & grading
   heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
-  heritage-legacy-architecture.md   # Skill 5 (v8): 100-year archive, Rites, Drift Audit & House Book
+  heritage-legacy-architecture.md   # Skill 5 (v9): 100-year archive, Rites, Drift Audit & House Book
 tests/
   fixtures/                         # Fictional demo families only (Mercer & Oakridge)
   run_validation.py                 # 8-tab LibreOffice formula recalc + archive + .ics/.docx validator
 examples/
-  mercer_demo/                      # Pre-generated fictional Mercer Family v8 sample outputs
+  mercer_demo/                      # Pre-generated fictional Mercer Family v9 sample outputs
 ```
 
 ## Validation
@@ -147,6 +147,13 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v9 — What Our History Gives the Next Generation (Optional)
+- **History-to-legacy guide:** `--export-archive` writes `rituals/what_our_history_gives_the_next_generation.md` and a phone-readable `.docx` copy. Ancestry is the source; the guide leads with the help it gives children, grandchildren, and the households they form.
+- **Each entry** pairs a verified ancestor story or recorded hard season with what the record shows, its source, its evidence grade, the lesson for the next generation, a practice to carry on, the life stage where it helps, and a question or resource. A **By Life Stage** index groups the entries, and a short guardrail says to tell each lesson with its grade.
+- **Optional and backward compatible:** new optional family JSON field `history_lessons` (`title`, `intro`, `how_to_use`, `life_stages`, `entries`). Without it, the guide is built from the existing stories and Collapse Ledger, carrying over verified facts, citations, grades, dinner-table prompts, and recorded lessons, and leaving unwritten lessons, practices, and life stages as open prompts. Existing outputs are otherwise unchanged. No new workbook tab and no new recurring slot.
+- **Bot package:** `heritage-cousin-network` now lists the workbook tabs in the legacy-first order, and `heritage-getting-started` includes the **Engine Setup and Updates** section.
+- **Validation:** `run_validation.py` adds v9 checks for the guide, its `.docx` copy, and the archive README.
 
 ### v8 — Die Well (Optional)
 - **Die Well:** A modest, optional addition. Death is certain, and how a person dies can be a last act of service and an example for those who come after. Living well now leads into dying well, and the wish to die well leads back to living well. Each family fills it in under its own faith or highest standard.

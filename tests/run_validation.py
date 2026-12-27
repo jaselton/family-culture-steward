@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine (v8).
+Validation suite for Family Culture & Heritage Steward Engine (v9).
 Runs 2 clean-room fictional benchmarks:
   1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
   2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
@@ -296,6 +296,28 @@ def validate_v8(out_dir: Path, slug: str, expect_archive: bool) -> Tuple[bool, d
     return all(checks.values()), checks
 
 
+def validate_v9(out_dir: Path, slug: str, expect_archive: bool) -> Tuple[bool, dict]:
+    """Check the v9 optional 'What Our History Gives the Next Generation' guide."""
+    checks: dict = {}
+    wb = openpyxl.load_workbook(out_dir / f"{slug}_family_steward.xlsx")
+    checks["tab_count_unchanged_8"] = len(wb.sheetnames) == 8
+    if expect_archive:
+        arch = out_dir / f"{slug}_archive"
+        md_path = arch / "rituals" / "what_our_history_gives_the_next_generation.md"
+        dx_path = arch / "rituals" / "what_our_history_gives_the_next_generation.docx"
+        md = md_path.read_text(encoding="utf-8") if md_path.exists() else ""
+        checks["archive_history_guide_md"] = all(
+            k in md for k in ("What Our History Gives the Next Generation", "Lesson for the next generation",
+                              "Practice to carry on", "Life stage", "Question or resource", "Evidence grade")
+        )
+        checks["archive_history_guide_docx"] = dx_path.exists() and "What Our History Gives the Next Generation" in _docx_text(dx_path)
+        checks["archive_history_guide_uses_stories"] = "Arthur Mercer" in md and "Small-Shop Supply-Chain Setback" in md
+        checks["archive_history_guide_open_prompts"] = "(Write the lesson this gives the next generation" in md
+        readme = (arch / "README-FOR-THE-NEXT-STEWARD.md").read_text(encoding="utf-8")
+        checks["archive_readme_v9"] = "v9 addition" in readme and "what_our_history_gives_the_next_generation.md" in readme
+    return all(checks.values()), checks
+
+
 def outs_slug(summary: dict) -> str:
     name = str(summary["outputs"]["workbook_xlsx"]).split("/")[-1]
     return name[: -len("_family_steward.xlsx")]
@@ -329,8 +351,11 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
 
     v7_ok, v7_info = validate_v7(out_dir, outs_slug(summary), expect_archive, chronicle_year)
     v8_ok, v8_info = validate_v8(out_dir, outs_slug(summary), expect_archive)
-    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok
+    v9_ok, v9_info = validate_v9(out_dir, outs_slug(summary), expect_archive)
+    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok and v9_ok
     return all_ok, {
+        "v9_ok": v9_ok,
+        "v9": v9_info,
         "v8_ok": v8_ok,
         "v8": v8_info,
         "v7_ok": v7_ok,
@@ -383,7 +408,7 @@ def main() -> int:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — v8 VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — v9 VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"
@@ -406,6 +431,8 @@ def main() -> int:
         print(f"  v7 checks:        {'PASS' if r.get('v7_ok') else 'FAIL'} | failed={[k for k, v in v7.items() if not v]}")
         v8 = r.get("v8") or {}
         print(f"  v8 checks:        {'PASS' if r.get('v8_ok') else 'FAIL'} | failed={[k for k, v in v8.items() if not v]}")
+        v9 = r.get("v9") or {}
+        print(f"  v9 checks:        {'PASS' if r.get('v9_ok') else 'FAIL'} | failed={[k for k, v in v9.items() if not v]}")
         if r["archive"] is not None:
             ar = r["archive"]
             print(f"  3-Layer Archive:  {'PASS' if r['archive_ok'] else 'FAIL'} | missing={ar['missing_files']} | house_book_docx_ok={ar['house_book_docx_ok']}")

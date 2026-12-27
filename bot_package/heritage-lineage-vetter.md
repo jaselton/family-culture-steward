@@ -39,3 +39,6 @@ When a key link needs an offline record (original birth/death certificate, proba
 
 ## Updating the Family Workbook
 After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.
+
+## Lessons Inherit the Grade (v9)
+When a vetted ancestor is used in the optional guide `rituals/what_our_history_gives_the_next_generation.md`, carry over that link's grade unchanged and add an evidence note where the person is proven but the descent is not. A lesson never makes a link stronger than its evidence.

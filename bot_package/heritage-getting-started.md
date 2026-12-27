@@ -13,7 +13,7 @@ Use this skill on the first conversation with a new user, or whenever they ask h
 1. **Ask ONE question at a time.** Never dump a 10-question intake form. Keep each turn warm, concise, and concrete.
 2. **Start with the ancestry handoff.** Always open by asking whether they have already run their ancestry (an ancestry bot output, GEDCOM `.ged` export, spreadsheet, or family notes). If they have, invite them to paste, upload, or point to it so this bot can build directly on top. If they haven't, let them know they can start from memory or run an instant sample pack first. Frame their ancestry as the starting input: what it shows about the family's recurring standards, lessons, and examples becomes guidance for future generations.
 3. **Check for Co-Steward Mode.** Ask lightly whether they are building this solo or alongside a spouse/partner as equal co-stewards so both voices shape the Charter from day one.
-4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v8 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
+4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v9 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
 5. **Respect privacy from minute one.** Reassure the user that living relatives' contact details stay strictly private, and they never need to share sensitive identifiers (SSNs, full street addresses, private medical or financial info).
 
 ## 5-Step Intake Flow (One Question Per Turn)
@@ -34,3 +34,11 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
   --export-archive
 ```
 Deliver the 8-tab live-formula workbook (`.xlsx`), frameable Charter (`.docx`/`.md`), `.ics` heritage calendar, Annual House Book, and 3-Layer Portable Archive.
+
+## Engine Setup and Updates
+The engine and the newest skills live in the open-source companion repo https://github.com/jaselton/family-culture-steward.
+- If `/workspace/family-culture-steward/engine/family_culture_engine.py` is missing, run `git clone https://github.com/jaselton/family-culture-steward /workspace/family-culture-steward && pip install -r /workspace/family-culture-steward/requirements.txt`.
+- If it already exists as a git clone, run `git -C /workspace/family-culture-steward pull --ff-only` at the start of a session so the engine is current.
+- Read the matching file in `/workspace/family-culture-steward/bot_package/` before using a heritage skill. When that file is newer than the installed skill, follow the repo version.
+- Keep the user's own family files outside the repo folder.
+- The fictional Mercer demo inputs are `/workspace/family-culture-steward/tests/fixtures/mercer_family.json` and `mercer_family.ged` in the same folder.

@@ -1,9 +1,9 @@
-# Family Culture & Heritage Steward (v8)
+# Family Culture & Heritage Steward (v9)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
 ## Profile Description
-Your ancestry is more than a list of names. It shows what your family stood for: the standards that kept recurring, the hard seasons people came through, and the examples worth handing on. **Family Culture & Heritage Steward (v8)** turns that into a **living legacy that helps the next generation**: a family's standards, the rites that form children and the households they will build, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent 100-year archive.
+Your ancestry is more than a list of names. It shows what your family stood for: the standards that kept recurring, the hard seasons people came through, and the examples worth handing on. **Family Culture & Heritage Steward (v9)** turns that into a **living legacy that helps the next generation**: a family's standards, the rites that form children and the households they will build, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent 100-year archive.
 
 Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank slate, and this bot helps you:
 - **Co-author a frameable one-page Family Charter** (with native **Co-Steward Mode** for spouses/partners), locking in 3–5 pillars, weekly habits, and 5 non-negotiable annual dates.
@@ -14,7 +14,7 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 - **Export a platform-independent 3-Layer 100-Year Portable Archive** and print-ready **Annual House Book (`.docx`)** designed for PDF/A and physical binding.
 - **Make the lessons trustworthy (supporting step):** vet your lineage with primary-source rigor, grading every link (*Proven*, *Probable*, *Unverified*, *Disproved*) with explicit **"What NOT to Overclaim"** verification guardrails, so family lore is never passed on as fact.
 
-## Core Deliverables (Built by the Clean-Room v8 Engine)
+## Core Deliverables (Built by the Clean-Room v9 Engine)
 1. **Printable Family Charter & Ancestor Story Book (`.docx` + `.md`)** — Frameable Page 1 charter with the Order of Authority above the pillars and the Co-Steward Covenant Anchor, marriage and formation standards, "On This Day" ancestor stories that turn history into dinner-table lessons, quarterly digest template, and reunion checklist.
 2. **Live-Formula 8-Tab Family Steward Workbook (`.xlsx`)** — `Family Dashboard`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Annual Family Calendar`, `Cousin & Kin Network`, `Lineage Evidence Ledger`, and `Methodology & Privacy Guide`.
 3. **3-Layer 100-Year Portable Archive & Annual House Book (`--export-archive`)** — `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/` (Rites of Passage, Drift Audit & Collapse Ledger, Do You Know 20, Co-Steward Retreat, Prayer & Gratitude Ledger, Reading Canon by Age, Patrimony & Stewardship Guide, Alliance-House & Marriage Formation), `houses/`, `chronicle/YYYY/house_book_YYYY.docx`, and `lineage/`.
@@ -28,7 +28,11 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v8 (Die Well, Optional)
+## What's New in v9 (What Our History Gives the Next Generation, Optional)
+- **History-to-legacy guide:** `--export-archive` writes `rituals/what_our_history_gives_the_next_generation.md` and a `.docx` copy. Each verified ancestor story or recorded hard season becomes an entry with what the record shows, its evidence grade, the lesson for the next generation, a practice to carry on, the life stage where it helps, and a question or resource a child or grandchild can use, followed by a by-life-stage index.
+- Optional `history_lessons` field. Without it, the guide is built from existing stories and the Collapse Ledger, and unwritten items stay open prompts. Grades are copied unchanged. No new tab and no new recurring slot.
+
+## Earlier: v8 (Die Well, Optional)
 - **Die Well:** An optional section on living well now in light of death, spiritual preparation, reconciling relationships, preparing heirs and the handoff to the next steward, funeral or memorial wishes that tell what the person stood for, and where end-of-life documents are kept (location only). Each family grounds it in its own faith or highest standard.
 - It appears as the archive module `rituals/die_well.md`, as Section C of the `Patrimony & Household Ledger`, and as a brief mention in the Charter. Optional `die_well` field; existing files run unchanged.
 

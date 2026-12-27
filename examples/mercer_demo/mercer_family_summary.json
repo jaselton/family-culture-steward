@@ -98,7 +98,9 @@
       "co_steward_review_md": "mercer_family_archive/rituals/co_steward_10min_review.md",
       "sealed_letters_prompts_md": "mercer_family_archive/chronicle/2026/letters/sealed_letters_prompts_2026.md",
       "courtship_interview_guide_md": "mercer_family_archive/chronicle/2026/courtship_interview_guide.md",
-      "die_well_md": "mercer_family_archive/rituals/die_well.md"
+      "die_well_md": "mercer_family_archive/rituals/die_well.md",
+      "history_lessons_md": "mercer_family_archive/rituals/what_our_history_gives_the_next_generation.md",
+      "history_lessons_docx": "mercer_family_archive/rituals/what_our_history_gives_the_next_generation.docx"
     }
   },
   "outputs_path_note": "Paths are relative to the folder containing this summary file."
