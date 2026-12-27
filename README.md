@@ -1,6 +1,6 @@
-# Family Culture & Heritage Steward (v13)
+# Family Culture & Heritage Steward (v14)
 
-**Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
+**Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical, which a family may rename or adjust), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
 **Public bot template:** [Family Culture & Heritage Steward on Grok Bot](https://x.ai/bot/LTDM5Tl6XYOYa-Wa5clZm)
 
@@ -147,6 +147,13 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v14 — Five Default Pillars
+- **Default pillars:** When a family's JSON does not define `pillars`, the engine now uses five defaults, in this order: Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical. Families may rename or adjust them. A family JSON that already names its own pillars keeps those names.
+- **Service (Military and Civic)** covers serving others, civic duty, and military service where a family has it. Military service is not required of every family.
+- **Mercer demo:** The fictional Mercer Family pillars and pillar references are remapped to the five defaults, in that order. Its mission line now names faith, family kinship, service, lifelong learning, and physical endurance.
+- **Skills:** `heritage-legacy-architecture` adds Section 15, Five Default Pillars. `heritage-getting-started` and `heritage-charter-and-stories` now give the five defaults as the recommended examples.
+- **Template source:** version labels updated to v14. The Engine Setup and Updates section and the template link are kept.
 
 ### v13 — Both Sides of the Family (Optional)
 - **Skill content only:** `heritage-legacy-architecture` adds an optional principle to Section 6, Alliance-House & Multi-Surname Legacy: before a family gives its blessing to a marriage, it can ask one more question, whether the grandchildren will be proud of both sides of their family. The prospective spouse's own faith and character remain first. It is a consideration alongside the family's existing marriage standards, not a veto based on pedigree. Standing is earned by character, not pedigree, so the family looks at the faith and conduct of the prospective spouse's family. A person who has risen above a hard upbringing can still meet this, and the family should not be too rigid.

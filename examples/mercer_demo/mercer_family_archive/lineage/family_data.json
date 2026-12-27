@@ -1,7 +1,7 @@
 {
   "family_name": "Mercer Family",
   "motto": "Steady hands, open tables, and roots that hold in any wind.",
-  "mission": "The Mercer Family builds a multi-generational home culture grounded in faith, practical craftsmanship, civic service, physical endurance, and lifelong kinship across every cousin branch.",
+  "mission": "The Mercer Family builds a multi-generational home culture grounded in faith, family kinship, service to neighbors and community, lifelong learning, and physical endurance.",
   "lineage": [
     {
       "id": "I11",
@@ -260,7 +260,7 @@
       "day": 1,
       "type": "Annual Tradition",
       "title": "New Year Family Charter Reading",
-      "person_or_pillar": "Faith & Character",
+      "person_or_pillar": "Faith (Religion)",
       "year_origin": "2020",
       "prompt": "Read our one-page charter aloud and pick one family goal for the year."
     },
@@ -269,7 +269,7 @@
       "day": 3,
       "type": "Family Tradition",
       "title": "Annual Charter Reading & House Book Sealing",
-      "person_or_pillar": "Traditions",
+      "person_or_pillar": "Family (Kinship)",
       "year_origin": "",
       "prompt": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
     },
@@ -323,7 +323,7 @@
       "day": 18,
       "type": "Family Tradition",
       "title": "Spring Family Service Day",
-      "person_or_pillar": "Service & Duty",
+      "person_or_pillar": "Service (Military and Civic)",
       "year_origin": "",
       "prompt": "Hands-on local community service project together."
     },
@@ -368,7 +368,7 @@
       "day": 12,
       "type": "Family Tradition",
       "title": "Summer Backcountry Challenge Hike",
-      "person_or_pillar": "Physical Grit",
+      "person_or_pillar": "Physical",
       "year_origin": "",
       "prompt": "Annual multi-generational trail day."
     },
@@ -377,7 +377,7 @@
       "day": 17,
       "type": "Reunion",
       "title": "Mercer Biennial Family Reunion",
-      "person_or_pillar": "Extended Kinship",
+      "person_or_pillar": "Family (Kinship)",
       "year_origin": "2027",
       "prompt": "Three branches together in Hocking Hills for hikes, elder interviews, and campfire stories."
     },
@@ -422,7 +422,7 @@
       "day": 15,
       "type": "Family Tradition",
       "title": "Forebears & Stories Evening",
-      "person_or_pillar": "Intellectual Ambition",
+      "person_or_pillar": "Intellectual",
       "year_origin": "",
       "prompt": "Verified ancestor stories and Do You Know? table conversations."
     },
@@ -440,7 +440,7 @@
       "day": 18,
       "type": "Annual Tradition",
       "title": "Autumn Ridge Hike",
-      "person_or_pillar": "Physical Grit",
+      "person_or_pillar": "Physical",
       "year_origin": "2018",
       "prompt": "Pack thermoses and hit the trail together \u2014 rain or shine."
     },
@@ -458,14 +458,14 @@
       "day": 5,
       "type": "Family Tradition",
       "title": "Annual Co-Steward Retreat & Drift Audit",
-      "person_or_pillar": "Faith & Character",
+      "person_or_pillar": "Faith (Religion)",
       "year_origin": "",
       "prompt": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
     }
   ],
   "pillars": [
     {
-      "pillar": "Faith & Character",
+      "pillar": "Faith (Religion)",
       "standard": "Tell the whole truth, honor commitments, and practice daily gratitude.",
       "weekly_practice": "Sunday evening family table with blessing and one gratitude each.",
       "annual_tradition": "Read the Family Charter aloud every New Year's Eve.",
@@ -473,23 +473,23 @@
       "steward": "Thomas & Margaret"
     },
     {
-      "pillar": "Service & Craftsmanship",
-      "standard": "Build things that last and show up first when a neighbor needs a hand.",
+      "pillar": "Family (Kinship)",
+      "standard": "Keep cousins a living network through steady contact and shared reunions.",
+      "weekly_practice": "Call or write one cousin outside your household every Sunday afternoon.",
+      "annual_tradition": "Quarterly Mercer Dispatch & biennial summer reunion.",
+      "milestones": "Ages 6-12: send birthday postcards; Ages 13-18: run reunion field games; Adult: host a branch dinner.",
+      "steward": "Lydia Mercer-Grant"
+    },
+    {
+      "pillar": "Service (Military and Civic)",
+      "standard": "Build things that last and show up first when a neighbor needs a hand. Serve the community, and honor military and civic service in the family story; military service is not required of anyone.",
       "weekly_practice": "Saturday morning repair, garden, or neighbor chore together.",
       "annual_tradition": "Thanksgiving week food-pantry build and delivery.",
       "milestones": "Ages 6-12: basic tool safety; Ages 13-18: build a wooden bench or lead a drive; Adult: mentor an apprentice.",
       "steward": "David Branch"
     },
     {
-      "pillar": "Physical Grit",
-      "standard": "Train the body, love the outdoors, and stay calm under hard weather.",
-      "weekly_practice": "Weekend family trail walk, swim, or backyard workout.",
-      "annual_tradition": "Autumn Hocking Hills 8-mile ridge hike.",
-      "milestones": "Ages 6-12: 3-mile trail hike; Ages 13-18: overnight backpack trip; Adult: stay trail-ready.",
-      "steward": "Nora Mercer-Patel"
-    },
-    {
-      "pillar": "Intellectual Ambition",
+      "pillar": "Intellectual",
       "standard": "Read primary sources, write clearly, and never pass on an unverified rumor.",
       "weekly_practice": "Share one history or book insight at Wednesday dinner.",
       "annual_tradition": "Summer cross-cousin reading challenge.",
@@ -497,12 +497,12 @@
       "steward": "Hannah Mercer"
     },
     {
-      "pillar": "Extended Kinship",
-      "standard": "Keep cousins a living network through steady contact and shared reunions.",
-      "weekly_practice": "Call or write one cousin outside your household every Sunday afternoon.",
-      "annual_tradition": "Quarterly Mercer Dispatch & biennial summer reunion.",
-      "milestones": "Ages 6-12: send birthday postcards; Ages 13-18: run reunion field games; Adult: host a branch dinner.",
-      "steward": "Lydia Mercer-Grant"
+      "pillar": "Physical",
+      "standard": "Train the body, love the outdoors, and stay calm under hard weather.",
+      "weekly_practice": "Weekend family trail walk, swim, or backyard workout.",
+      "annual_tradition": "Autumn Hocking Hills 8-mile ridge hike.",
+      "milestones": "Ages 6-12: 3-mile trail hike; Ages 13-18: overnight backpack trip; Adult: stay trail-ready.",
+      "steward": "Nora Mercer-Patel"
     }
   ],
   "stories": [
@@ -511,7 +511,7 @@
       "ancestor_name": "Arthur Mercer",
       "generation_label": "Gen 4 \u2014 Great-Grandfather",
       "evidence_grade": "Proven",
-      "pillar": "Service & Craftsmanship",
+      "pillar": "Service (Military and Civic)",
       "story": "Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.",
       "verified_facts": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
       "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
@@ -526,7 +526,7 @@
       "ancestor_name": "Walter Mercer",
       "generation_label": "Gen 3 \u2014 Grandfather",
       "evidence_grade": "Proven",
-      "pillar": "Physical Grit",
+      "pillar": "Service (Military and Civic)",
       "story": "At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.",
       "verified_facts": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
       "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
@@ -559,31 +559,31 @@
     {
       "month_day": "01-03",
       "title": "Annual Charter Reading & House Book Sealing",
-      "pillar": "Traditions",
+      "pillar": "Family (Kinship)",
       "notes": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
     },
     {
       "month_day": "05-18",
       "title": "Spring Family Service Day",
-      "pillar": "Service & Duty",
+      "pillar": "Service (Military and Civic)",
       "notes": "Hands-on local community service project together."
     },
     {
       "month_day": "07-12",
       "title": "Summer Backcountry Challenge Hike",
-      "pillar": "Physical Grit",
+      "pillar": "Physical",
       "notes": "Annual multi-generational trail day."
     },
     {
       "month_day": "10-15",
       "title": "Forebears & Stories Evening",
-      "pillar": "Intellectual Ambition",
+      "pillar": "Intellectual",
       "notes": "Verified ancestor stories and Do You Know? table conversations."
     },
     {
       "month_day": "12-05",
       "title": "Annual Co-Steward Retreat & Drift Audit",
-      "pillar": "Faith & Character",
+      "pillar": "Faith (Religion)",
       "notes": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
     }
   ],
@@ -619,19 +619,19 @@
   "chronicle_entries": [
     {
       "date": "2026-04-12",
-      "pillar": "Service & Duty",
+      "pillar": "Service (Military and Civic)",
       "title": "Community Park Trail Rebuild",
       "notes": "All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks."
     },
     {
       "date": "2026-08-09",
-      "pillar": "Extended Kinship",
+      "pillar": "Family (Kinship)",
       "title": "Mercer Branch Summer Picnic",
       "notes": "18 cousins gathered; recorded oral-history audio from two elders."
     },
     {
       "date": "2026-11-26",
-      "pillar": "Faith & Character",
+      "pillar": "Faith (Religion)",
       "title": "Thanksgiving Ancestor Story Night",
       "notes": "Shared the verified 1898 workshop ledger story over dinner."
     }

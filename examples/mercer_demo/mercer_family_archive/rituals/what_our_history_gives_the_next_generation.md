@@ -9,7 +9,7 @@ Use this guide at gatherings the family already keeps, such as a weekly family m
 ## Lessons by Source
 
 ### 1. Arthur Mercer (May 14)
-- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service & Craftsmanship
+- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service (Military and Civic)
 - **What the record shows:** Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.
 - **Source:** 1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.
 - **Lesson for the next generation:** (Write the lesson this gives the next generation, using only what the record shows.)
@@ -18,7 +18,7 @@ Use this guide at gatherings the family already keeps, such as a weekly family m
 - **Question or resource:** What practical skill can you learn this year that lets you help a neighbor in an emergency? / Why do you think Arthur showed up for neighbors before his own workday even started?
 
 ### 2. Walter Mercer (June 18)
-- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Physical Grit
+- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service (Military and Civic)
 - **What the record shows:** Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.
 - **Source:** 1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).
 - **Lesson for the next generation:** (Write the lesson this gives the next generation, using only what the record shows.)

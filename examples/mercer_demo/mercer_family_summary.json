@@ -1,6 +1,6 @@
 {
   "family_name": "Mercer Family",
-  "as_of_date": "2026-12-26",
+  "as_of_date": "2026-12-27",
   "legacy_summary": {
     "highest_authority": "(Name the highest authority this family answers to.)",
     "order_when_priorities_conflict": [
@@ -10,11 +10,11 @@
     ],
     "pillars_defined": 5,
     "pillar_names": [
-      "Faith & Character",
-      "Service & Craftsmanship",
-      "Physical Grit",
-      "Intellectual Ambition",
-      "Extended Kinship"
+      "Faith (Religion)",
+      "Family (Kinship)",
+      "Service (Military and Civic)",
+      "Intellectual",
+      "Physical"
     ],
     "co_stewards": 2,
     "children_tracked": 2,

@@ -883,31 +883,31 @@ def merge_family_data(
     if not data["pillars"]:
         data["pillars"] = [
             {
-                "pillar": "Faith & Character",
-                "standard": "Speak the truth, keep your word, and anchor the home in gratitude.",
+                "pillar": "Faith (Religion)",
+                "standard": "Speak the truth, keep your word, and anchor the home in gratitude and the family's faith.",
                 "weekly_practice": "Sunday family dinner with a shared blessing and gratitude round.",
                 "annual_tradition": "New Year's Eve reading of the Family Charter.",
                 "milestones": "Ages 6-12: memorize family motto; Ages 13-18: lead dinner table discussion; Adult: mentor a younger cousin.",
                 "steward": "Parents & Elders",
             },
             {
-                "pillar": "Service & Duty",
-                "standard": "Leave every community, neighbor, and table better than you found it.",
+                "pillar": "Family (Kinship)",
+                "standard": "Cousins are a lifelong network, not strangers who share a surname. Keep family traditions on the calendar.",
+                "weekly_practice": "Call, text, or write one extended relative each week.",
+                "annual_tradition": "Quarterly family digest and biennial cousin reunion.",
+                "milestones": "Ages 6-12: write postcards to cousins; Ages 13-18: help organize reunion games; Adult: host a branch gathering.",
+                "steward": "Cousin Network Coordinator",
+            },
+            {
+                "pillar": "Service (Military and Civic)",
+                "standard": "Leave every community, neighbor, and table better than you found it. Service may be civic, community, or military; military service is not required.",
                 "weekly_practice": "One unprompted act of service inside or outside the home.",
                 "annual_tradition": "Thanksgiving week community service project together.",
-                "milestones": "Ages 6-12: neighbor chore; Ages 13-18: lead a service project; Adult: civic or parish leadership.",
+                "milestones": "Ages 6-12: neighbor chore; Ages 13-18: lead a service project; Adult: civic leadership, or military service if chosen.",
                 "steward": "Whole Family",
             },
             {
-                "pillar": "Physical Grit",
-                "standard": "Build strong bodies, embrace hard outdoor work, and finish what you start.",
-                "weekly_practice": "Family walk, hike, or outdoor workout every weekend.",
-                "annual_tradition": "Annual family hike, 5K, or campout.",
-                "milestones": "Ages 6-12: first 3-mile hike; Ages 13-18: complete a backcountry trip or endurance race; Adult: keep training.",
-                "steward": "Family Activity Lead",
-            },
-            {
-                "pillar": "Intellectual Ambition",
+                "pillar": "Intellectual",
                 "standard": "Read deeply, ask hard questions, and verify claims against primary sources.",
                 "weekly_practice": "Read aloud or share one book/history insight at the table.",
                 "annual_tradition": "Summer family reading list shared across cousins.",
@@ -915,12 +915,12 @@ def merge_family_data(
                 "steward": "Family Historian",
             },
             {
-                "pillar": "Extended Kinship",
-                "standard": "Cousins are a lifelong network, not strangers who share a surname.",
-                "weekly_practice": "Call, text, or write one extended relative each week.",
-                "annual_tradition": "Quarterly family digest and biennial cousin reunion.",
-                "milestones": "Ages 6-12: write postcards to cousins; Ages 13-18: help organize reunion games; Adult: host a branch gathering.",
-                "steward": "Cousin Network Coordinator",
+                "pillar": "Physical",
+                "standard": "Build strong bodies, embrace hard outdoor work, and finish what you start.",
+                "weekly_practice": "Family walk, hike, or outdoor workout every weekend.",
+                "annual_tradition": "Annual family hike, 5K, or campout.",
+                "milestones": "Ages 6-12: first 3-mile hike; Ages 13-18: complete a backcountry trip or endurance race; Adult: keep training.",
+                "steward": "Family Activity Lead",
             },
         ]
 
@@ -937,7 +937,7 @@ def merge_family_data(
                     "day": dd_i,
                     "type": "Family Tradition",
                     "title": title,
-                    "person_or_pillar": nnd.get("pillar", "Traditions"),
+                    "person_or_pillar": nnd.get("pillar", "Family (Kinship)"),
                     "year_origin": "",
                     "prompt": nnd.get("notes", f"Non-negotiable annual family anchor ({nnd.get('pillar', 'Traditions')})."),
                 })
@@ -2976,7 +2976,7 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
         "**Commander's Intent over SOPs (*Auftragstaktik*):** The Mother-House transmits the non-negotiable end state and *why* it matters (faith, character, solvency, loyalty), never household-level playbooks. Each married couple owns the *how*—their own rhythms, budget, church, and schooling.",
         "**Standardize the Seams, Not the Units:** Keep family-wide rules tiny and explicit: 1–2 non-negotiable annual anchor gatherings, a clear mutual-aid threshold (real crisis vs. normal friction, with zero strings), and a shared rule for handling disagreements directly. Everything inside each home stays sovereign.",
         "**Pull-Based Reserves, Never Standing Oversight:** Eliminate routine reporting and approval gates while holding strategic reserves—capital, counsel, institutional memory, land, or hands-on help during births and crises—committed *on pull* when a household asks or hits a decisive moment.",
-        "**Subsidiarity & Rotating 60-Minute Annual Clan Council:** During the annual Clan Gathering, cover only 3 shared decisions: next year's gathering dates, 1 joint Service/Doing Good project across allied houses, and that year's House Book submissions. Rotate the planning lead among married couples.",
+        "**Subsidiarity & Rotating 60-Minute Annual Clan Council:** During the annual Clan Gathering, cover only 3 shared decisions: next year's gathering dates, 1 joint Service (Military and Civic) project across allied houses, and that year's House Book submissions. Rotate the planning lead among married couples.",
     ]
     default_anchor_calendar = [
         "**Cede contested holidays early:** In-law friction almost always starts over Thanksgiving/Christmas turf wars. Explicitly free each married couple to alternate or spend major holidays with their spouse's family without guilt.",
@@ -3151,7 +3151,7 @@ Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, pho
 ## Three Operating Commitments
 1. **Day-One Standing:** Upon marriage, formally induct the spouse's family story into the Chronicle with a 1-page Allied House entry and a spoken welcome toast.
 2. **Annual Co-Authorship:** Each married household co-authors 1–2 pages of the annual printed House Book.
-3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service/Doing Good project, and that year's House Book submissions.
+3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service (Military and Civic) project, and that year's House Book submissions.
 
 ## Configured Allied Branches
 """
@@ -3378,7 +3378,7 @@ Favor what equips the next household to build and serve over passive wealth. The
         "Where did our family worship, serve hands-on, and practice personal hospitality this year?",
     ]
     p_entries = prayer_cfg.get("entries") or [
-        {"date": f"{chronicle_year}-01-01", "request": "Wisdom, health, and faithful character for our household and future allied families", "who": "Whole Family", "pillar": "Spiritual", "status": "Ongoing", "answer_note": ""},
+        {"date": f"{chronicle_year}-01-01", "request": "Wisdom, health, and faithful character for our household and future allied families", "who": "Whole Family", "pillar": "Faith (Religion)", "status": "Ongoing", "answer_note": ""},
     ]
     p_rows = ["| Date | Prayer Request / Need | Person / Household | Pillar / Scripture | Status | Answered / Provision Note |", "|---|---|---|---|---|---|"]
     for pe in p_entries:
@@ -3408,36 +3408,36 @@ Favor what equips the next household to build and serve over passive wealth. The
         {
             "tier": "Ages 0–6 (Read-Aloud Foundations)",
             "books": [
-                {"title": "The Jesus Storybook Bible", "author": "Sally Lloyd-Jones", "pillar": "Spiritual", "why": "Shows how every biblical story points to Christ."},
-                {"title": "Little House in the Big Woods", "author": "Laura Ingalls Wilder", "pillar": "Traditions", "why": "Models family thrift, gratitude, and joyful home culture."},
+                {"title": "The Jesus Storybook Bible", "author": "Sally Lloyd-Jones", "pillar": "Faith (Religion)", "why": "Shows how every biblical story points to Christ."},
+                {"title": "Little House in the Big Woods", "author": "Laura Ingalls Wilder", "pillar": "Family (Kinship)", "why": "Models family thrift, gratitude, and joyful home culture."},
             ],
         },
         {
             "tier": "Ages 7–11 (Courage, Craft & Wonder)",
             "books": [
-                {"title": "The Lion, the Witch and the Wardrobe", "author": "C. S. Lewis", "pillar": "Spiritual", "why": "Forms moral imagination around sacrifice and loyalty."},
-                {"title": "Carry On, Mr. Bowditch", "author": "Jean Lee Latham", "pillar": "Education", "why": "Self-taught discipline, navigation, and keeping your word."},
+                {"title": "The Lion, the Witch and the Wardrobe", "author": "C. S. Lewis", "pillar": "Faith (Religion)", "why": "Forms moral imagination around sacrifice and loyalty."},
+                {"title": "Carry On, Mr. Bowditch", "author": "Jean Lee Latham", "pillar": "Intellectual", "why": "Self-taught discipline, navigation, and keeping your word."},
             ],
         },
         {
             "tier": "Ages 12–15 (Character, History & Citizenship)",
             "books": [
-                {"title": "Little Women", "author": "Louisa May Alcott", "pillar": "Traditions", "why": "Sisterhood, duty, and discerning character in marriage."},
-                {"title": "Johnny Tremain", "author": "Esther Forbes", "pillar": "Civics", "why": "Humility, craft, and the cost of civic courage."},
+                {"title": "Little Women", "author": "Louisa May Alcott", "pillar": "Family (Kinship)", "why": "Sisterhood, duty, and discerning character in marriage."},
+                {"title": "Johnny Tremain", "author": "Esther Forbes", "pillar": "Service (Military and Civic)", "why": "Humility, craft, and the cost of civic courage."},
             ],
         },
         {
             "tier": "Ages 16–18 (Conviction & Primary Sources)",
             "books": [
-                {"title": "Mere Christianity", "author": "C. S. Lewis", "pillar": "Spiritual", "why": "Clear-eyed defense of historic Christian faith and virtue."},
-                {"title": "The Federalist Papers (Selections)", "author": "Hamilton, Madison & Jay", "pillar": "Civics", "why": "Primary-source constitutional reasoning over slogans."},
+                {"title": "Mere Christianity", "author": "C. S. Lewis", "pillar": "Faith (Religion)", "why": "Clear-eyed defense of historic Christian faith and virtue."},
+                {"title": "The Federalist Papers (Selections)", "author": "Hamilton, Madison & Jay", "pillar": "Service (Military and Civic)", "why": "Primary-source constitutional reasoning over slogans."},
             ],
         },
         {
             "tier": "Ages 19–25 (Marriage, Stewardship & Legacy)",
             "books": [
-                {"title": "The Meaning of Marriage", "author": "Timothy Keller (with Kathy Keller)", "pillar": "Spiritual", "why": "Covenant partnership and choosing a spouse with wisdom."},
-                {"title": "Democracy in America (Selections)", "author": "Alexis de Tocqueville", "pillar": "Civics", "why": "Why local associations, churches, and families sustain liberty."},
+                {"title": "The Meaning of Marriage", "author": "Timothy Keller (with Kathy Keller)", "pillar": "Faith (Religion)", "why": "Covenant partnership and choosing a spouse with wisdom."},
+                {"title": "Democracy in America (Selections)", "author": "Alexis de Tocqueville", "pillar": "Service (Military and Civic)", "why": "Why local associations, churches, and families sustain liberty."},
             ],
         },
     ]
@@ -3445,7 +3445,7 @@ Favor what equips the next household to build and serve over passive wealth. The
     for tier_obj in rc_data:
         rc_lines.append(f"## {tier_obj.get('tier', 'Tier')}")
         for bk in tier_obj.get("books", []):
-            rc_lines.append(f"- ***{bk.get('title', '')}*** by {bk.get('author', '')} *(Pillar: {bk.get('pillar', 'Education')})* — {bk.get('why', '')}")
+            rc_lines.append(f"- ***{bk.get('title', '')}*** by {bk.get('author', '')} *(Pillar: {bk.get('pillar', 'Intellectual')})* — {bk.get('why', '')}")
         rc_lines.append("")
     reading_md = rituals_dir / "reading_canon_by_age.md"
     reading_md.write_text("\n".join(rc_lines), encoding="utf-8")

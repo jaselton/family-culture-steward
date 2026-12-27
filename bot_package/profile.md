@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v13)
+# Family Culture & Heritage Steward (v14)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
@@ -28,7 +28,10 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v13 (Both Sides of the Family, Optional)
+## What's New in v14 (Five Default Pillars)
+- The default and recommended pillars, in order, are Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical. Families may rename or adjust them, and a family JSON with other pillar names keeps working. Service (Military and Civic) covers civic duty and military service where a family has it, without requiring military service.
+
+## Earlier: v13 (Both Sides of the Family, Optional)
 - `heritage-legacy-architecture` adds an optional question before a family blesses a marriage: will the grandchildren be proud of both sides of their family? The prospective spouse's own faith and character remain first. It is a consideration alongside existing marriage standards, not a veto based on pedigree, and it looks at the faith and conduct of the prospective spouse's family.
 
 ## Earlier: v12 (Life-Stage Lessons, Work and Service, Succession, and Ancestor Longevity, Optional)

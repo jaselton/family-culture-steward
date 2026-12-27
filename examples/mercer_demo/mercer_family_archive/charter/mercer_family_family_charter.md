@@ -2,7 +2,7 @@
 
 > *“Steady hands, open tables, and roots that hold in any wind.”*
 
-**Mission:** The Mercer Family builds a multi-generational home culture grounded in faith, practical craftsmanship, civic service, physical endurance, and lifelong kinship across every cousin branch.
+**Mission:** The Mercer Family builds a multi-generational home culture grounded in faith, family kinship, service to neighbors and community, lifelong learning, and physical endurance.
 
 ## Order of Authority (Above the Pillars)
 
@@ -13,16 +13,16 @@
 
 | Pillar | Core Standard | Weekly Practice | Annual Tradition |
 |---|---|---|---|
-| **Faith & Character** | Tell the whole truth, honor commitments, and practice daily gratitude. | Sunday evening family table with blessing and one gratitude each. | Read the Family Charter aloud every New Year's Eve. |
-| **Service & Craftsmanship** | Build things that last and show up first when a neighbor needs a hand. | Saturday morning repair, garden, or neighbor chore together. | Thanksgiving week food-pantry build and delivery. |
-| **Physical Grit** | Train the body, love the outdoors, and stay calm under hard weather. | Weekend family trail walk, swim, or backyard workout. | Autumn Hocking Hills 8-mile ridge hike. |
-| **Intellectual Ambition** | Read primary sources, write clearly, and never pass on an unverified rumor. | Share one history or book insight at Wednesday dinner. | Summer cross-cousin reading challenge. |
-| **Extended Kinship** | Keep cousins a living network through steady contact and shared reunions. | Call or write one cousin outside your household every Sunday afternoon. | Quarterly Mercer Dispatch & biennial summer reunion. |
+| **Faith (Religion)** | Tell the whole truth, honor commitments, and practice daily gratitude. | Sunday evening family table with blessing and one gratitude each. | Read the Family Charter aloud every New Year's Eve. |
+| **Family (Kinship)** | Keep cousins a living network through steady contact and shared reunions. | Call or write one cousin outside your household every Sunday afternoon. | Quarterly Mercer Dispatch & biennial summer reunion. |
+| **Service (Military and Civic)** | Build things that last and show up first when a neighbor needs a hand. Serve the community, and honor military and civic service in the family story; military service is not required of anyone. | Saturday morning repair, garden, or neighbor chore together. | Thanksgiving week food-pantry build and delivery. |
+| **Intellectual** | Read primary sources, write clearly, and never pass on an unverified rumor. | Share one history or book insight at Wednesday dinner. | Summer cross-cousin reading challenge. |
+| **Physical** | Train the body, love the outdoors, and stay calm under hard weather. | Weekend family trail walk, swim, or backyard workout. | Autumn Hocking Hills 8-mile ridge hike. |
 
 ## Living Ancestor Stories (“On This Day in Our Family”)
 
 ### May 14 — Arthur Mercer (Gen 4 — Great-Grandfather)
-- **Evidence Grade:** Proven | **Pillar:** Service & Craftsmanship
+- **Evidence Grade:** Proven | **Pillar:** Service (Military and Civic)
 
 Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.
 
@@ -31,7 +31,7 @@ Born in Columbus in 1894, Arthur spent forty years at the lathe as a master mach
 - **Dinner-Table Prompts:** What practical skill can you learn this year that lets you help a neighbor in an emergency? / Why do you think Arthur showed up for neighbors before his own workday even started?
 
 ### June 18 — Walter Mercer (Gen 3 — Grandfather)
-- **Evidence Grade:** Proven | **Pillar:** Physical Grit
+- **Evidence Grade:** Proven | **Pillar:** Service (Military and Civic)
 
 At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.
 

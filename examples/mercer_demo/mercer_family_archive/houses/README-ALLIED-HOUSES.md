@@ -7,7 +7,7 @@
 ## Three Operating Commitments
 1. **Day-One Standing:** Upon marriage, formally induct the spouse's family story into the Chronicle with a 1-page Allied House entry and a spoken welcome toast.
 2. **Annual Co-Authorship:** Each married household co-authors 1–2 pages of the annual printed House Book.
-3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service/Doing Good project, and that year's House Book submissions.
+3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service (Military and Civic) project, and that year's House Book submissions.
 
 ## Configured Allied Branches
 - [`clara_mercer_s_future_family_formation/`](./clara_mercer_s_future_family_formation/README.md) — **Clara Mercer's Future Family Formation** (Clara Mercer & Future Spouse • Surname: TBD (Allied Surname) • Status: Future Formation)
