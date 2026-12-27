@@ -417,7 +417,7 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
     family_name = data["family_name"]
     g = get_history_lessons(data)
     lines = [
-        f"# {family_name} — {g['title']} (standard part of the build)",
+        f"# {family_name} — {g['title']}",
         "",
         f"*{g['intro']}*",
         "",
@@ -426,6 +426,8 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
         lines.extend([f"## {g['lead_heading'] or 'Lessons by Life Stage'}", ""])
         lines.extend(g["lead"])
         lines.append("")
+    # v15 polish: the forward-looking plan follows the life-stage table, or opens the guide when there is none.
+    lines.extend(forward_plan_lines(data))
     lines.extend([
         "## How to Use This Guide",
         "",
@@ -478,7 +480,6 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
         lines.extend(["### Not yet assigned to a life stage", ""])
         lines.extend(f"- {e['source']}" for e in unassigned)
         lines.append("")
-    lines.extend(forward_plan_lines(data))
     lines.extend([
         "## Guardrail",
         "",
@@ -657,6 +658,16 @@ def get_purpose_questions(data: Dict[str, Any]) -> Dict[str, str]:
     }
 
 
+V15_YOUNG_OPEN = "(Open prompt: the young person answers in their own words.)"
+
+
+def _v15_young_prompt(text: str) -> str:
+    """Rites playbook: an unanswered young-adult prompt says the young person answers in their own words."""
+    if text in (V15_OPEN, "(Open prompt: the young adult answers in their own words.)"):
+        return V15_YOUNG_OPEN
+    return text
+
+
 def purpose_question_lines(data: Dict[str, Any], audience: str) -> List[str]:
     pq = get_purpose_questions(data)
     lines = ["## What Do You Live For? What Would You Die For?", "", pq["intro"], ""]
@@ -681,9 +692,9 @@ def purpose_question_lines(data: Dict[str, Any], audience: str) -> List[str]:
         lines.extend([
             "At the existing Age 18 rite, a young adult answers both questions in their own words. At Age 16, a young person may answer only \"What do you live for?\" Do not put the die-for question to young children.",
             "",
-            f"- **Age 16 — What do you live for?** {pq['young_adult_live_for']}",
-            f"- **Age 18 — What do you live for?** {pq['young_adult_live_for']}",
-            f"- **Age 18 — What would you die for?** {pq['young_adult_die_for']}",
+            f"- **Age 16 — What do you live for?** {_v15_young_prompt(pq['young_adult_live_for'])}",
+            f"- **Age 18 — What do you live for?** {_v15_young_prompt(pq['young_adult_live_for'])}",
+            f"- **Age 18 — What would you die for?** {_v15_young_prompt(pq['young_adult_die_for'])}",
             "",
         ])
     elif audience == "renewal":

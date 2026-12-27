@@ -53,7 +53,7 @@ Fictional Mercer demo answers, shown only as an example. A real family answers i
 
 At the existing Age 18 rite, a young adult answers both questions in their own words. At Age 16, a young person may answer only "What do you live for?" Do not put the die-for question to young children.
 
-- **Age 16 — What do you live for?** (Open prompt: the young adult answers in their own words.)
-- **Age 18 — What do you live for?** (Open prompt: the young adult answers in their own words.)
-- **Age 18 — What would you die for?** (Open prompt: the young adult answers in their own words.)
+- **Age 16 — What do you live for?** (Open prompt: the young person answers in their own words.)
+- **Age 18 — What do you live for?** (Open prompt: the young person answers in their own words.)
+- **Age 18 — What would you die for?** (Open prompt: the young person answers in their own words.)
 

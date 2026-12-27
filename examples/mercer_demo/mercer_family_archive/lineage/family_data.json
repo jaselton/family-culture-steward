@@ -697,7 +697,7 @@
       "| Stage | Recorded story | Lesson | One practice | Evidence grade |",
       "|---|---|---|---|---|",
       "| 12\u201313 | Arthur Mercer and the 1936 winter freeze | Draft: A practical skill can be used to help a neighbor before your own workday starts. | At the Spring Family Service Day, learn or use one practical skill that helps someone else. | Proven for the vital records; the 1936 pipe story is family lore |",
-      "| 16\u201318 | Walter Mercer, Navy radioman, and the neighborhood hardware store | Draft: Stay steady through a hard watch, and teach someone to solve a problem rather than only solving it for them. | At the Forebears & Stories Evening, tell Walter's story with its evidence grade. | Proven |",
+      "| 16\u201318 | Walter Mercer, Navy radioman, and the neighborhood hardware store | Draft: Stay steady through a hard watch, and teach someone to solve a problem rather than only solving it for them. | At the Forebears & Stories Evening, tell Walter's story with its evidence grade. | Proven for the vital records and Navy service; the midnight watches and hardware store are family lore |",
       "| 18\u201325 | Small-shop supply-chain setback, 2021 | Draft: Keep reserves, do not trade away reputation for short-term relief, and stay loyal under stress. | At the annual Drift Audit, name one reserve or commitment the household will protect. | Household record |"
     ],
     "life_stages": [
@@ -712,9 +712,9 @@
         "when": "May 14",
         "evidence_grade": "Proven",
         "pillar": "Service (Military and Civic)",
-        "what_the_record_shows": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971. The family story records that in the 1936 winter freeze he opened his workshop at 5 a.m. to thread replacement fittings for six neighbors before his own shift, and that he served as a volunteer fire captain.",
+        "what_the_record_shows": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
         "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
-        "evidence_note": "The 1936 pipe story is family lore recorded from Walter Mercer's oral recollections in 1998. The lesson uses it as a family story, not as a proven record.",
+        "evidence_note": "Family lore: the family story records that in the 1936 winter freeze he opened his workshop at 5 a.m. to thread replacement fittings for six neighbors before his own shift, and that he served as a volunteer fire captain. The 1936 pipe story is family lore recorded from Walter Mercer's oral recollections in 1998. The lesson uses these as family stories, not as a proven record.",
         "lesson": "Draft for the family to confirm: a practical skill is worth carrying when it lets you help a neighbor, even before your own workday starts.",
         "practice": "Draft for the family to confirm: at the Spring Family Service Day, learn or use one practical skill that helps someone else.",
         "life_stage": "Ages 12\u201313 (Threshold)",
@@ -726,12 +726,13 @@
         "when": "June 18",
         "evidence_grade": "Proven",
         "pillar": "Service (Military and Civic)",
-        "what_the_record_shows": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH. The family story records midnight watches and a neighborhood hardware store where children learned to fix a bicycle chain.",
+        "what_the_record_shows": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
         "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
         "lesson": "Draft for the family to confirm: stay steady through a hard watch, and teach someone to fix a problem rather than only fixing it for them.",
         "practice": "Draft for the family to confirm: at the Forebears & Stories Evening, tell Walter's service and his habit of teaching, with the evidence grade.",
         "life_stage": "Ages 16\u201318 (Stewardship & Spouse Discernment)",
-        "question_or_resource": "What is the hardest thing you have had to stay calm through? / Why is teaching someone to fix a problem better than just doing it for them?"
+        "question_or_resource": "What is the hardest thing you have had to stay calm through? / Why is teaching someone to fix a problem better than just doing it for them?",
+        "evidence_note": "Family lore: the family story records midnight watches and a neighborhood hardware store where children learned to fix a bicycle chain. Neither detail is in the cited census or muster roll, so the lesson uses them as family stories, not as a proven record."
       },
       {
         "source": "Small-Shop Supply-Chain Setback",
@@ -787,8 +788,8 @@
     "intro": "Fictional Mercer demo answers, shown only as an example. A real family answers in its own words.",
     "co_stewards_live_for": "Fictional demo answer: We live for honest work, an open table, and the cousins who come after us.",
     "co_stewards_die_for": "Fictional demo answer: We would give our lives for our children and for the truth we owe them.",
-    "young_adult_live_for": "(Open prompt: the young adult answers in their own words.)",
-    "young_adult_die_for": "(Open prompt: the young adult answers in their own words.)",
+    "young_adult_live_for": "(Open prompt: the young person answers in their own words.)",
+    "young_adult_die_for": "(Open prompt: the young person answers in their own words.)",
     "renewal": "Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it."
   }
 }
