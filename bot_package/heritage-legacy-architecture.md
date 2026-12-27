@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v12 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v13 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -61,6 +61,7 @@ Standard patrilineal dynasty playbooks fail families with all daughters—or any
 - **The In-Law Alliance Covenant ("Honor the New Head of House, Keep the Mother-House Table Wide Open"):** Guard explicitly against in-law overreach or smothering a son-in-law's or daughter-in-law's leadership; offer counsel when invited and keep the Mother-House warm and drama-free.
 - **Stewarding New Family Formations (Patrimony Over Entitlement):** Tie mentorship, housing, or capital help for young couples to real stewardship and the Household Ledger—never unstructured cash drift.
 - **Multi-Surname Clan Anchors:** Encourage the family surname as a grandchild middle name where welcomed (never demanded), and keep cousins across surnames united via the Annual Mother-House Gathering, Annual House Book, and portable archive.
+- **Both sides of the family (v13, optional):** Before a family gives its blessing to a marriage, it can ask one more question: will the grandchildren be proud of both sides of their family? The prospective spouse's own faith and character remain first. This is a consideration alongside the family's existing marriage standards, not a veto based on pedigree. Standing is earned by character, not pedigree, so look at the faith and conduct of the prospective spouse's family. A person who has risen above a hard upbringing can still meet this. Do not be too rigid.
 
 ## 7. Mission-Command & Federated Alliance-House OS (v5)
 For families operating under `legacy_model: "alliance_house"` (e.g., all-daughter families where the surname shifts) or `"blended"`:

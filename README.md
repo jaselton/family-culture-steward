@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v12)
+# Family Culture & Heritage Steward (v13)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -147,6 +147,11 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v13 — Both Sides of the Family (Optional)
+- **Skill content only:** `heritage-legacy-architecture` adds an optional principle to Section 6, Alliance-House & Multi-Surname Legacy: before a family gives its blessing to a marriage, it can ask one more question, whether the grandchildren will be proud of both sides of their family. The prospective spouse's own faith and character remain first. It is a consideration alongside the family's existing marriage standards, not a veto based on pedigree. Standing is earned by character, not pedigree, so the family looks at the faith and conduct of the prospective spouse's family. A person who has risen above a hard upbringing can still meet this, and the family should not be too rigid.
+- The engine is unchanged, so generated outputs are unchanged. No new workbook tab and no new recurring slot.
+- **Template source:** version labels updated to v13 in the template README, the demo wording in `heritage-getting-started`, and the `heritage-legacy-architecture` description. The Engine Setup and Updates section and the template link are kept.
 
 ### v12 — Life-Stage Lessons, Work and Service, Succession, and Ancestor Longevity (Optional)
 - **Skill content only:** `heritage-legacy-architecture` adds optional guidance for any family:
