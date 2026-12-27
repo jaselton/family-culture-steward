@@ -1,10 +1,10 @@
-# Family Culture & Heritage Steward (v4)
+# Family Culture & Heritage Steward (v5)
 
 **Durable Multi-Generational Legacy Operating System** — a clean-room Python engine and 5-skill AI bot package that turns verified family genealogy (GEDCOM or JSON/CSV) into a living family culture and platform-independent **100-year portable archive**.
 
 Built to take the handoff from an ancestry bot or family-tree research and build on top of it: moving from static dates on a pedigree chart to shared standards, honest oscillating narratives, age-tiered rites of passage, extended-cousin outreach, and an annual bound House Book.
 
-## What's New in v4 — Alliance-House & Multi-Surname Legacy OS
+## What's New in v5 — Mission-Command & Federated Alliance-House OS
 - **Daughter-Line, Patrilineal & Blended Legacy Models (`legacy_model`):** First-class support for `"alliance_house"` (all-daughter / multi-surname households), `"patrilineal"`, and `"blended"` family architectures—recognizing that durable 100-year families outgrow any single surname.
 - **Alliance-House & Marriage Formation Playbook (`rituals/alliance_house_and_marriage_formation.md`):** Automatically exported inside `--export-archive` with four concrete operating pillars: forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (honoring the new head of house without overreach or smothering), stewarding new family formations (patrimony over entitlement), and uniting multi-surname cousins around one Mother-House table.
 - **Upgraded Ages 16–25 Rites & Pace Milestones:** Weaves plainspoken spouse-vetting standards, household readiness, pre-marriage alliance preparation, and allied-household launch checkpoints into `Rites & Pace Tracker` (7-tab `.xlsx`, 0 LibreOffice formula errors) and `rites_of_passage_playbook.md`.

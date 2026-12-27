@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: Builds a durable 100-year multi-generational family operating system (v4 Alliance-House & Multi-Surname Legacy OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: Builds a durable 100-year multi-generational family operating system (v5 Mission-Command & Federated Alliance-House OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -57,3 +57,11 @@ Standard patrilineal dynasty playbooks fail families with all daughters—or any
 - **The In-Law Alliance Covenant ("Honor the New Head of House, Keep the Mother-House Table Wide Open"):** Guard explicitly against in-law overreach or smothering a son-in-law's or daughter-in-law's leadership; offer counsel when invited and keep the Mother-House warm and drama-free.
 - **Stewarding New Family Formations (Patrimony Over Entitlement):** Tie mentorship, housing, or capital help for young couples to real stewardship and the Household Ledger—never unstructured cash drift.
 - **Multi-Surname Clan Anchors:** Encourage the family surname as a grandchild middle name where welcomed (never demanded), and keep cousins across surnames united via the Annual Mother-House Gathering, Annual House Book, and portable archive.
+
+## 6. v5 Upgrade — Mission-Command & Federated Alliance-House OS
+For families operating under `legacy_model: "alliance_house"` (e.g., all-daughter families where the surname shifts) or `"blended"`:
+- **Mission-Command Governance (*Auftragstaktik*):** Transmit Commander's Intent (faith, character, solvency, loyalty), never household SOPs. Standardize only the seams (1–2 non-competing anchor gatherings, zero-strings crisis mutual aid, direct conflict rules) and hold Mother-House reserves strictly *on pull*.
+- **Non-Competing Anchor Calendar:** Cede Thanksgiving/Christmas turf wars early; lock 1 fixed annual Clan Gathering + 1 off-cycle anchor; Mother-House absorbs hosting friction.
+- **Federated Allied Houses (`houses/`):** `--export-archive` scaffolds `houses/README-ALLIED-HOUSES.md` plus sovereign `houses/<branch-slug>/README.md` folders for each `allied_households` entry (1-page Day-One Allied House induction entry + 1–2 page annual House Book co-authorship + 60-minute Rotating Annual Clan Council).
+- **The 7 Character Pressure-Tests & Clean Hand-Off Covenant:** Embeds the Collapse Test, Age-Indexed Pace Check, Unglamorous Work Test, Pushback & Hierarchy Test, Spine Test, Small-Obligation & Correction Audit, and Blind-Spot Guard alongside the Five-Point Character Standard, Doorstep Filter, 4-Question Blessing Sit-Down, and Three Restraints (no triangulation, counsel only when asked, zero-strings generosity).
+- **Age-Tiered Civic Habits & Marriage Guideposts:** Embeds primary-record verification, local precinct duty, and calm courage under fire, plus optional verified `marriage_guideposts` chapters and courtship interview prompts in `house_book_YYYY.docx`.

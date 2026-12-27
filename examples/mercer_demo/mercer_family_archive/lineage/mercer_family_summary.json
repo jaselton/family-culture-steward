@@ -1,6 +1,6 @@
 {
   "family_name": "Mercer Family",
-  "as_of_date": "2026-12-26",
+  "as_of_date": "2026-12-27",
   "lineage_summary": {
     "total_entries": 14,
     "generations_covered": 5,
@@ -46,25 +46,30 @@
     "allied_households": 2
   },
   "outputs": {
-    "workbook_xlsx": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_family_steward.xlsx",
-    "charter_docx": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_family_charter_and_stories.docx",
-    "charter_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_family_charter_and_stories.md",
-    "calendar_ics": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_family_heritage.ics",
-    "summary_json": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_summary.json",
-    "archive_dir": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive",
+    "workbook_xlsx": "examples/mercer_demo/mercer_family_family_steward.xlsx",
+    "charter_docx": "examples/mercer_demo/mercer_family_family_charter_and_stories.docx",
+    "charter_md": "examples/mercer_demo/mercer_family_family_charter_and_stories.md",
+    "calendar_ics": "examples/mercer_demo/mercer_family_family_heritage.ics",
+    "summary_json": "examples/mercer_demo/mercer_family_summary.json",
+    "archive_dir": "examples/mercer_demo/mercer_family_archive",
     "archive_files": {
-      "archive_dir": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive",
-      "readme_next_steward": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md",
-      "charter_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/charter/mercer_family_family_charter.md",
-      "charter_docx": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/charter/mercer_family_family_charter.docx",
-      "rites_playbook_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/rituals/rites_of_passage_playbook.md",
-      "alliance_house_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/rituals/alliance_house_and_marriage_formation.md",
-      "drift_and_collapse_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/rituals/drift_audit_and_collapse_ledger.md",
-      "do_you_know_20_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/rituals/do_you_know_20_questions.md",
-      "co_steward_retreat_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/rituals/co_steward_retreat_agenda.md",
-      "house_book_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/chronicle/2026/house_book_2026.md",
-      "house_book_docx": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/chronicle/2026/house_book_2026.docx",
-      "verification_guardrails_md": "/workspace/family-culture-steward-public/examples/mercer_demo/mercer_family_archive/lineage/verification_guardrails.md"
+      "archive_dir": "examples/mercer_demo/mercer_family_archive",
+      "readme_next_steward": "examples/mercer_demo/mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md",
+      "charter_md": "examples/mercer_demo/mercer_family_archive/charter/mercer_family_family_charter.md",
+      "charter_docx": "examples/mercer_demo/mercer_family_archive/charter/mercer_family_family_charter.docx",
+      "rites_playbook_md": "examples/mercer_demo/mercer_family_archive/rituals/rites_of_passage_playbook.md",
+      "alliance_house_md": "examples/mercer_demo/mercer_family_archive/rituals/alliance_house_and_marriage_formation.md",
+      "drift_and_collapse_md": "examples/mercer_demo/mercer_family_archive/rituals/drift_audit_and_collapse_ledger.md",
+      "do_you_know_20_md": "examples/mercer_demo/mercer_family_archive/rituals/do_you_know_20_questions.md",
+      "co_steward_retreat_md": "examples/mercer_demo/mercer_family_archive/rituals/co_steward_retreat_agenda.md",
+      "house_book_md": "examples/mercer_demo/mercer_family_archive/chronicle/2026/house_book_2026.md",
+      "house_book_docx": "examples/mercer_demo/mercer_family_archive/chronicle/2026/house_book_2026.docx",
+      "verification_guardrails_md": "examples/mercer_demo/mercer_family_archive/lineage/verification_guardrails.md",
+      "allied_houses_readme_md": "examples/mercer_demo/mercer_family_archive/houses/README-ALLIED-HOUSES.md",
+      "allied_house_dirs": [
+        "examples/mercer_demo/mercer_family_archive/houses/clara_mercer_s_future_family_formation",
+        "examples/mercer_demo/mercer_family_archive/houses/owen_mercer_s_future_family_formation"
+      ]
     }
   }
 }

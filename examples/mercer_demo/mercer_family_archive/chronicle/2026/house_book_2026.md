@@ -1,5 +1,5 @@
 # Mercer Family — Annual House Book (2026)
-*Compiled 2026-12-26 • Motto: “Steady hands, open tables, and roots that hold in any wind.”*
+*Compiled 2026-12-27 • Motto: “Steady hands, open tables, and roots that hold in any wind.”*
 
 > Our marriage and shared stewardship come first: align in private, speak as one, and build a home of warmth and spine.
 

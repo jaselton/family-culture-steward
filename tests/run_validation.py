@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine (v4).
+Validation suite for Family Culture & Heritage Steward Engine (v5).
 Runs 2 clean-room fictional benchmarks:
   1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
   2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
@@ -139,6 +139,9 @@ def validate_archive(archive_dir: Path, chronicle_year: int) -> Tuple[bool, dict
         "README-FOR-THE-NEXT-STEWARD.md",
         "rituals/rites_of_passage_playbook.md",
         "rituals/alliance_house_and_marriage_formation.md",
+        "houses/README-ALLIED-HOUSES.md",
+        "houses/clara_mercer_s_future_family_formation/README.md",
+        "houses/owen_mercer_s_future_family_formation/README.md",
         "rituals/drift_audit_and_collapse_ledger.md",
         "rituals/do_you_know_20_questions.md",
         "rituals/co_steward_retreat_agenda.md",
@@ -240,7 +243,7 @@ def main() -> int:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — v4 VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — v5 VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"

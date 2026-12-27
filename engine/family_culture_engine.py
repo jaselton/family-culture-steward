@@ -328,6 +328,8 @@ def merge_family_data(
         "legacy_model": "blended",
         "marriage_and_formation_standards": {},
         "allied_households": [],
+        # v5 optional verified marriage guidepost chapters & courtship interview prompts
+        "marriage_guideposts": {},
     }
 
     if json_path and json_path.exists():
@@ -335,7 +337,7 @@ def merge_family_data(
             loaded = json.load(f)
         for key in (
             "family_name", "motto", "mission", "reunion_next",
-            "charter_anchor", "drift_audit", "marriage_and_formation_standards",
+            "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -1768,10 +1770,7 @@ def build_house_book_docx(
     legacy_model = str(data.get("legacy_model", "blended"))
     mfs = data.get("marriage_and_formation_standards") or {}
     allied_households = data.get("allied_households") or []
-    active_milestones = get_rite_milestones(legacy_model)
-    legacy_model = str(data.get("legacy_model", "blended"))
-    mfs = data.get("marriage_and_formation_standards") or {}
-    allied_households = data.get("allied_households") or []
+    marriage_guideposts = data.get("marriage_guideposts") or {}
     active_milestones = get_rite_milestones(legacy_model)
 
     navy_rgb = RGBColor(0x1B, 0x36, 0x5D)
@@ -1934,8 +1933,54 @@ def build_house_book_docx(
         rv.font.size = Pt(10)
         rv.font.color.rgb = dark_rgb
 
+    mg_chapters = marriage_guideposts.get("chapters") or []
+    mg_prompts = marriage_guideposts.get("courtship_interview_prompts") or []
+    next_sec = 5
+    if mg_chapters or mg_prompts:
+        add_section_heading(f"{next_sec}. Marriage & Partnership Guideposts (Verified Chapters)")
+        next_sec += 1
+        if marriage_guideposts.get("intro"):
+            p_mi = doc.add_paragraph(str(marriage_guideposts["intro"]))
+            p_mi.paragraph_format.space_after = Pt(6)
+            p_mi.runs[0].font.name = "Calibri"
+            p_mi.runs[0].font.size = Pt(9.5)
+            p_mi.runs[0].font.italic = True
+            p_mi.runs[0].font.color.rgb = muted_rgb
+        for ch in mg_chapters:
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = Pt(6)
+            r1 = p.add_run(f"{ch.get('era', '')} — {ch.get('title', '')}\n")
+            r1.font.name = "Calibri"
+            r1.font.size = Pt(10)
+            r1.font.bold = True
+            r1.font.color.rgb = navy_rgb
+            r2 = p.add_run(f"Verified Record: {ch.get('verified_facts', '')}\n")
+            r2.font.name = "Calibri"
+            r2.font.size = Pt(9.5)
+            r2.font.color.rgb = dark_rgb
+            r3 = p.add_run(f"Guidepost for the Next Generation: {ch.get('guidepost', '')}")
+            r3.font.name = "Calibri"
+            r3.font.size = Pt(9.5)
+            r3.font.italic = True
+            r3.font.color.rgb = forest_rgb
+        if mg_prompts:
+            p_pr = doc.add_paragraph()
+            p_pr.paragraph_format.space_before = Pt(4)
+            p_pr.paragraph_format.space_after = Pt(3)
+            r_ph = p_pr.add_run("Courtship & Marriage Interview Prompts (Record Together for the Archive):")
+            r_ph.font.name = "Calibri"
+            r_ph.font.size = Pt(9.5)
+            r_ph.font.bold = True
+            r_ph.font.color.rgb = navy_rgb
+            for idx_p, pr in enumerate(mg_prompts, start=1):
+                pp = doc.add_paragraph(f"{idx_p}. {pr}")
+                pp.paragraph_format.space_after = Pt(2)
+                pp.runs[0].font.name = "Calibri"
+                pp.runs[0].font.size = Pt(9.5)
+                pp.runs[0].font.color.rgb = dark_rgb
+
     if guardrails:
-        add_section_heading("5. Lineage Verification Guardrails (What NOT to Overclaim)")
+        add_section_heading(f"{next_sec}. Lineage Verification Guardrails (What NOT to Overclaim)")
         for g in guardrails:
             p = doc.add_paragraph(f"• {g}")
             p.paragraph_format.space_after = Pt(3)
@@ -2006,6 +2051,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
 2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `{legacy_model}`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 7-tab Excel workbook, importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
+{('5. **`houses/` (Federated Allied Houses):** Sovereign branch folders (`houses/<branch-slug>/`) owned by each married child and their spouse—shared Mother-House trunk, sovereign household branches, 1-page Allied House induction entries, and annual 1–2 page House Book co-authorship.') if legacy_model in ('alliance_house', 'blended') else ''}
 
 ## The 3-2-1 Durability Protocol
 - **3 copies** of this archive folder.
@@ -2076,7 +2122,7 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
         encoding="utf-8",
     )
 
-    # 3b. Alliance-House & Marriage Formation Playbook (v4)
+    # 3b. Alliance-House & Marriage Formation Playbook (v5 — Mission-Command & Federated Alliance-House OS)
     model_labels = {
         "alliance_house": "Alliance-House / Daughter-Line Legacy (Multi-Surname Family Formations)",
         "patrilineal": "Patrilineal Legacy (Surname Continuity + Allied In-Law Integration)",
@@ -2086,9 +2132,9 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
     default_thesis = {
         "alliance_house": (
             f"When a family raises daughters and the {family_name} surname is unlikely to carry through the male line, "
-            "the center of gravity of 100-year legacy shifts deliberately: success is measured by forming faithful, "
-            "high-agency daughters who marry extraordinarily well, welcoming their husbands as honored allies, and "
-            "stewarding thriving new family formations whose children grow up as one tight-knit clan across new surnames."
+            "the center of gravity of 100-year legacy shifts deliberately: success is measured by Mission-Command "
+            "stewardship—forming faithful, high-agency daughters who marry extraordinarily well, welcoming their "
+            "husbands as sovereign allies, and uniting thriving multi-surname households around one magnetic Mother-House."
         ),
         "patrilineal": (
             f"Even where the {family_name} surname continues, legacy fails whenever spouses are treated as outsiders "
@@ -2098,81 +2144,190 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
         "blended": (
             f"Durable 100-year families outgrow any single surname. The {family_name} measures generational success by "
             "forming sons and daughters to marry extraordinarily well, welcoming sons-in-law and daughters-in-law as "
-            "true allies, and uniting multi-surname cousins around one living Charter and Mother-House table."
+            "sovereign allies, and uniting multi-surname cousins around one living Charter and Mother-House table."
         ),
     }[legacy_model]
 
+    default_mission_command = [
+        "**Commander's Intent over SOPs (*Auftragstaktik*):** The Mother-House transmits the non-negotiable end state and *why* it matters (faith, character, solvency, loyalty), never household-level playbooks. Each married couple owns the *how*—their own rhythms, budget, church, and schooling.",
+        "**Standardize the Seams, Not the Units:** Keep family-wide rules tiny and explicit: 1–2 non-negotiable annual anchor gatherings, a clear mutual-aid threshold (real crisis vs. normal friction, with zero strings), and a shared rule for handling disagreements directly. Everything inside each home stays sovereign.",
+        "**Pull-Based Reserves, Never Standing Oversight:** Eliminate routine reporting and approval gates while holding strategic reserves—capital, counsel, institutional memory, land, or hands-on help during births and crises—committed *on pull* when a household asks or hits a decisive moment.",
+        "**Subsidiarity & Rotating 60-Minute Annual Clan Council:** During the annual Clan Gathering, cover only 3 shared decisions: next year's gathering dates, 1 joint Service/Doing Good project across allied houses, and that year's House Book submissions. Rotate the planning lead among married couples.",
+    ]
+    default_anchor_calendar = [
+        "**Cede contested holidays early:** In-law friction almost always starts over Thanksgiving/Christmas turf wars. Explicitly free each married couple to alternate or spend major holidays with their spouse's family without guilt.",
+        "**Own 1–2 non-competing, magnetic anchors:** Lock one fixed annual Clan Gathering (3–4 days every summer/fall, scheduled 12 months out) plus one off-cycle holiday anchor (e.g., New Year's weekend or a dedicated December feast).",
+        "**Absorb the friction:** The Mother-House carries hosting logistics, cost, and kid-friendly setup so showing up feels like relief, not obligation. Make it magnetic, never mandatory.",
+    ]
     default_forming = [
-        "Modeling first: the parents' marriage is the primary template every child subconsciously measures future spouses against.",
-        "Standing 1-on-1 parent-child dates and Age 12–13 challenge trips so each child experiences devoted, steady love and sets a permanently high relational floor.",
-        "Plainspoken vetting criteria (Ages 16–22): faith and integrity under pressure, work ethic and stewardship, how they treat their own parents and siblings, capacity to lead/protect/build, alignment with the family's Core Pillars, and zero tolerance for load-bearing lies.",
+        "**Model Marriage Now:** Visible pursuit and priority between parents (warm greeting first, real dates, speaking with admiration), humble repair in front of children, standing 1-on-1 parent-child dates, and a magnetic dinner table their friends love coming to.",
+        "**Parent-Child Stage Rites (Ages 7–21):** Ages 7–11 annual adventure + stories of duty; Ages 12–13 Threshold Trip (real physical challenge, formal dinner, keepsake, written **Five-Point Character Standard**: submits to God/a higher standard, works hard & builds something real, keeps their word when it costs them, respects parents & elders, makes their spouse steadier & braver); Ages 15–17 **The Doorstep Filter** (comes to the front door, shakes hands, looks parents in the eye, states the plan, returns on time—filtering for spine, not policing); Ages 18–21 peer-to-peer counsel judging trajectory and fruit.",
+        "**The 7 Character Pressure-Tests (Structure, Not Surface):** (1) *Collapse Test* (how they act when plans break, money gets tight, or they are publicly wrong), (2) *Age-Indexed Pace Check* (output and ownership at their exact age vs. serious peers), (3) *Unglamorous Work Test* (hauling gear and serving unseen without fishing for credit), (4) *Pushback & Hierarchy Test* (treatment of people with no leverage + calm response to direct Socratic pushback), (5) *Spine Test* (real cost already paid for a fixed principle), (6) *Small-Obligation & Correction Audit* (punctuality, kept promises, debt, taking correction without resentment), (7) *The Blind-Spot Guard* (vet for a sovereign ally, never a clone or deferential protégé).",
     ]
     default_inlaw = [
-        "Honor the new head of house: never undermine, micromanage, or compete with a son-in-law's or daughter-in-law's leadership in their own home.",
-        "Guard explicitly against in-law overreach and smothering—offer counsel when invited, back the young couple publicly, and respect their household boundaries.",
-        "Keep the Mother-House table wide open: make the parents' home a warm, high-trust, drama-free anchor that young families genuinely want to return to.",
+        "**Phase 1 — Vetting in Real Friction & The 4-Question Blessing Sit-Down:** Test on a hike, workday, or trip, then ask four direct questions: (1) What is your vision for the home you want to build together? (2) How do you handle conflict and money? (3) Who are the older mentors who hold you accountable? (4) What do you need from us to succeed?",
+        "**Phase 2 — The Clean Hand-Off & Three Restraints:** Make the transfer explicit at the wedding (*'Your new household is sovereign; our house is your ally, never your rival'*), backed by **(1) No triangulation** (*'Have you told your spouse that directly?'*), **(2) Counsel only when asked** (barring true moral or safety harm), and **(3) Generosity with zero strings**.",
+        "**Phase 3 — Day-One Standing & Multi-Household Clan Rhythm:** Formally induct each in-law's family story into the Chronicle with a 1-page Allied House entry and welcome toast; have each married household co-author 1–2 pages of the annual House Book; hold one informal, low-ego annual Men's/In-Law Alliance dinner or outing.",
     ]
     default_stewardship = [
-        "Patrimony over entitlement: help young couples launch strong by tying any housing, capital, or mentorship support to demonstrated stewardship and the Household Ledger—never unstructured liquid-cash drift.",
-        "Invest in formation early (character, vocation, pre-marital counsel, practical household skills) rather than waiting for an estate transfer at age 70.",
+        "**Patrimony over entitlement:** Help young couples launch strong by tying any housing, capital, or mentorship support to demonstrated stewardship and the Household Ledger—never unstructured liquid-cash drift.",
+        "**Invest in formation early** (character, vocation, pre-marital counsel, practical household skills) rather than waiting for an estate transfer late in life.",
+    ]
+    default_civic = [
+        "**Check the Record, Not the Rumor (Primary-Source Habit):** Young children inspect one original document together; teens read one primary local ordinance or meeting minutes before an election and give a 2-minute dinner briefing; adult allied households verify primary records before donating, endorsing, or speaking out.",
+        "**Own Your Precinct, Not National Noise (One Local Duty Per Household):** Young children walk the neighborhood with a civic eye; teens attend at least 1 local council or board meeting a year in person; each adult allied household owns one tangible local lane (precinct role, local board, neighborhood association, voter turnout) and swaps playbooks across allied houses.",
+        "**Calm Courage Under Fire (Steady Leadership Without Cynicism):** Young children speak up fairly without losing temper or name-calling; teens practice a factual 3-minute public position and skip online comment fights; adult allied households verify the math, protect family privacy, and quietly back whichever allied house is taking public heat for doing the right thing.",
     ]
     default_clan = [
-        f"Preserve the {family_name} heritage across new surnames—encourage the family surname as a middle name for grandchildren where welcomed, never demanded.",
-        "Anchor multi-surname cousins through one Annual Mother-House Gathering, the shared Annual House Book, and the family's portable digital archive.",
+        f"**Federated Archive (Shared Trunk, Sovereign Branches):** Keep the shared {family_name} Mother-House trunk alongside sovereign `houses/<branch-slug>/` folders owned by each married child and their spouse on day one.",
+        f"**Multi-Surname Continuity:** Preserve the {family_name} heritage across new surnames—encourage the family surname as a middle name for grandchildren where welcomed, never demanded.",
+        "**Shared Annual Chronicle:** Unite cousins across surnames through the Non-Competing Annual Clan Gathering, the co-authored Annual House Book, and the family's portable digital archive.",
     ]
 
     thesis_txt = str(mfs.get("core_thesis") or default_thesis)
+    mc_items = mfs.get("mission_command_governance") or default_mission_command
+    cal_items = mfs.get("non_competing_anchor_calendar") or default_anchor_calendar
     forming_items = mfs.get("forming_children_to_marry_well") or default_forming
     inlaw_items = mfs.get("in_law_alliance_covenant") or default_inlaw
     steward_items = mfs.get("family_formation_stewardship") or default_stewardship
+    civic_items = mfs.get("civic_stewardship_habits") or default_civic
     clan_items = mfs.get("multi_surname_clan_anchors") or default_clan
 
     ah_rows = []
     if allied_households:
-        ah_rows.append("| Household / Branch | Couple / Child | Surname | Status | Target / Launch Year | Notes |")
-        ah_rows.append("|---|---|---|---|---|---|")
-        for hh in allied_households:
+        ah_rows.append("| Household / Branch | Couple / Child | Surname | Status | Target / Launch Year | Branch Folder | Notes |")
+        ah_rows.append("|---|---|---|---|---|---|---|")
+        for idx_hh, hh in enumerate(allied_households, start=1):
+            hh_slug = slugify(str(hh.get("slug") or hh.get("household_name") or f"branch-{idx_hh}"))
+            branch_ref = f"`houses/{hh_slug}/`" if legacy_model in ("alliance_house", "blended") else "—"
             ah_rows.append(
                 f"| {hh.get('household_name', '')} | {hh.get('branch_couple', '')} | "
                 f"{hh.get('surname', 'TBD')} | {hh.get('status', 'Future Formation')} | "
-                f"{hh.get('launch_year', 'TBD')} | {hh.get('notes', '')} |"
+                f"{hh.get('launch_year', 'TBD')} | {branch_ref} | {hh.get('notes', '')} |"
             )
     else:
         ah_rows.append("_No allied households recorded yet. Add `allied_households` entries in your family JSON as children prepare for or launch new family formations._")
 
     alliance_md = rituals_dir / "alliance_house_and_marriage_formation.md"
     alliance_md.write_text(
-        f"""# {family_name} — Alliance-House & Marriage Formation Playbook
+        f"""# {family_name} — Mission-Command & Alliance-House Formation Playbook (v5)
 *Legacy Model: {model_label}*
 
 > *"{thesis_txt}"*
 
-## 1. Forming Children to Marry Well (Ages 4–25)
+## 1. Mission-Command Family Governance (*Auftragstaktik* & Subsidiarity)
+"""
+        + "\n".join(f"- {item}" for item in mc_items)
+        + """
+
+## 2. The Non-Competing Anchor Calendar (Pull, Never Pull-Rank)
+"""
+        + "\n".join(f"- {item}" for item in cal_items)
+        + """
+
+## 3. Forming Children to Marry Well & The 7 Character Pressure-Tests (Ages 4–25)
 """
         + "\n".join(f"- {item}" for item in forming_items)
         + """
 
-## 2. The In-Law Alliance Covenant ("Honor the New Head of House, Keep the Mother-House Table Wide Open")
+## 4. The In-Law Alliance Covenant ("The Clean Hand-Off" & Three Restraints)
 """
         + "\n".join(f"- {item}" for item in inlaw_items)
         + """
 
-## 3. Stewarding New Family Formations (Patrimony Over Entitlement)
+## 5. Stewarding New Family Formations (Patrimony Over Entitlement)
 """
         + "\n".join(f"- {item}" for item in steward_items)
         + """
 
-## 4. Multi-Surname Clan Anchors (Keeping Cousins United)
+## 6. Age-Tiered Civic Stewardship Habits
+"""
+        + "\n".join(f"- {item}" for item in civic_items)
+        + """
+
+## 7. Historical Daughter-Line / Alliance-House Case Studies & Fatal Blind Spots
+- **Roman *gens* (Scipio/Cornelia; Augustus & Agrippa):** Treated a daughter's marriage as a strategic alliance between houses; selected proven competence under fire over pedigree. *Fatal blind spot:* treating daughters as political pawns without their buy-in or moral formation.
+- **Japanese *mukoyōshi* (adult son-in-law adoption in multi-century houses):** Deliberately allied with the highest-caliber son-in-law on character, work ethic, and stewardship first. *Fatal blind spot:* turning the son-in-law into a subordinate employee rather than a sovereign head of his own household.
+- **Maria Theresa & the Habsburgs:** Used marriages and disciplined written correspondence to transmit statecraft and duty across allied houses. *Fatal blind spot:* optimizing for prestige, titles, and consolidation over vitality and character.
+- **George Washington & the Adams Line:** Transmitted civic standards through character, duty, and strong maternal culture-bearing rather than mere biological continuity. *Fatal blind spot:* letting a towering founder's shadow crush the next generation's agency.
+
+## 8. Multi-Surname Clan Anchors & Federated Archive
 """
         + "\n".join(f"- {item}" for item in clan_items)
         + """
 
-## 5. Allied Households & Family Formations Registry
+## 9. Allied Households & Family Formations Registry
 """
         + "\n".join(ah_rows)
         + "\n",
         encoding="utf-8",
     )
+
+    # 3b-ii. Federated Allied Houses Archive Scaffold (v5 — when legacy_model is alliance_house or blended)
+    allied_houses_readme_path: Optional[Path] = None
+    allied_house_dirs: List[str] = []
+    if legacy_model in ("alliance_house", "blended"):
+        houses_dir = archive_dir / "houses"
+        houses_dir.mkdir(parents=True, exist_ok=True)
+        allied_houses_readme_path = houses_dir / "README-ALLIED-HOUSES.md"
+        branch_links = []
+        for idx_hh, hh in enumerate(allied_households, start=1):
+            hh_name = str(hh.get("household_name") or f"Allied Branch {idx_hh}")
+            hh_couple = str(hh.get("branch_couple") or "Future Couple")
+            hh_surname = str(hh.get("surname") or "TBD")
+            hh_status = str(hh.get("status") or "Future Formation")
+            hh_launch = str(hh.get("launch_year") or "TBD")
+            hh_notes = str(hh.get("notes") or "")
+            hh_slug = slugify(str(hh.get("slug") or hh_name))
+            b_dir = houses_dir / hh_slug
+            b_dir.mkdir(parents=True, exist_ok=True)
+            allied_house_dirs.append(str(b_dir))
+            branch_links.append(f"- [`{hh_slug}/`](./{hh_slug}/README.md) — **{hh_name}** ({hh_couple} • Surname: {hh_surname} • Status: {hh_status})")
+            (b_dir / "README.md").write_text(
+                f"""# {hh_name} — Sovereign Allied Branch
+
+- **Couple / Stewards:** {hh_couple}
+- **Branch Surname:** {hh_surname}
+- **Status:** {hh_status}
+- **Target / Launch Year:** {hh_launch}
+- **Notes:** {hh_notes or "Sovereign household branch federated with the Mother-House trunk."}
+
+## Sovereignty & Mission-Command Rule
+This folder belongs 100% to **{hh_couple}**. The Mother-House provides shared memory, hospitality, and pull-based reserves, never oversight or household micromanagement.
+
+## 1. Day-One Allied House Induction Entry (1 Page)
+When this household launches, record a 1-page induction entry for the shared Chronicle:
+- **Spouse's Family Heritage & Story:** Where they come from, key ancestors, and the standards their family brings into the alliance.
+- **Wedding Welcome Toast:** The spoken blessing and clean hand-off welcoming this new sovereign house.
+- **Household Charter Highlights:** The unique local traditions, church, and rhythms this couple establishes.
+
+## 2. Annual House Book Co-Authorship (1–2 Pages / Year)
+Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, photos, or PDF) here for inclusion in the printed Annual House Book:
+- Top 3 milestones or answered prayers from this household's year.
+- One honest lesson or setback navigated together.
+- One memorable quote or story from the kids.
+""",
+                encoding="utf-8",
+            )
+
+        allied_houses_readme_path.write_text(
+            f"""# {family_name} — Federated Allied Houses (Shared Trunk, Sovereign Branches)
+
+## Architecture
+- **Shared Trunk (Root Archive):** Carries the Mother-House 5 Pillars, Charter, shared blessings, verified lineage, and the Annual Clan Chronicle.
+- **Sovereign Branches (`houses/<branch-slug>/`):** Owned 100% by each married child and their spouse from day one. Men and women protect institutions where they have real respect and authorship, never where they feel absorbed.
+
+## Three Operating Commitments
+1. **Day-One Standing:** Upon marriage, formally induct the spouse's family story into the Chronicle with a 1-page Allied House entry and a spoken welcome toast.
+2. **Annual Co-Authorship:** Each married household co-authors 1–2 pages of the annual printed House Book.
+3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service/Doing Good project, and that year's House Book submissions.
+
+## Configured Allied Branches
+"""
+            + ("\n".join(branch_links) if branch_links else "_Add `allied_households` entries to your family JSON to scaffold sovereign branch folders automatically._")
+            + "\n",
+            encoding="utf-8",
+        )
 
     cl_blocks = []
     if collapse_ledger:
@@ -2293,6 +2448,22 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
             chron_lines.append(f"- **{n.get('month_day', '')} — {n.get('title', '')}** ({n.get('pillar', '')}): {n.get('notes', '')}")
     else:
         chron_lines.append("- _(Define your 5 non-negotiable annual dates.)_")
+    mg_data = data.get("marriage_guideposts") or {}
+    mg_chaps = mg_data.get("chapters") or []
+    mg_pr = mg_data.get("courtship_interview_prompts") or []
+    if mg_chaps or mg_pr:
+        chron_lines.extend(["", "## Marriage & Partnership Guideposts (Verified Chapters)"])
+        if mg_data.get("intro"):
+            chron_lines.append(f"*{mg_data['intro']}*")
+        for ch in mg_chaps:
+            chron_lines.append(f"### {ch.get('era', '')} — {ch.get('title', '')}")
+            chron_lines.append(f"- **Verified Record:** {ch.get('verified_facts', '')}")
+            chron_lines.append(f"- **Guidepost:** {ch.get('guidepost', '')}")
+        if mg_pr:
+            chron_lines.append("### Courtship & Marriage Interview Prompts")
+            for idx_p, pr in enumerate(mg_pr, start=1):
+                chron_lines.append(f"{idx_p}. {pr}")
+
     chron_lines.extend([
         "",
         f"## Annual Drift Audit ({drift_audit.get('year', chronicle_year)})",
@@ -2347,6 +2518,8 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         "house_book_md": str(hb_md_path),
         "house_book_docx": str(hb_docx_path),
         "verification_guardrails_md": str(vg_path),
+        "allied_houses_readme_md": str(allied_houses_readme_path) if allied_houses_readme_path else "",
+        "allied_house_dirs": allied_house_dirs,
     }
 
 
