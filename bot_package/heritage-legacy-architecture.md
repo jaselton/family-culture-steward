@@ -1,11 +1,11 @@
 ---
 name: heritage-legacy-architecture
-description: Builds a durable 100-year multi-generational family operating system (v6 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v6 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
 
-Use this skill when a user wants their family culture to **survive Generation 2 and Generation 3**—moving beyond a one-time starter pack into a repeatable, co-stewarded, platform-independent legacy system.
+Use this skill when a user wants their family culture to **survive Generation 2 and Generation 3**—moving beyond a one-time starter pack into a repeatable, co-stewarded, platform-independent legacy system. Ancestry supplies the raw material: the recurring standards, lessons, and examples in the family's history become guidance and practical help for the next generation, and lineage vetting keeps that material trustworthy.
 
 ## Why Families Fracture vs. What Endures
 Empirical research on multi-generational families (Williams & Preisser's *Preparing Heirs*; James E. Hughes Jr.'s *Five Capitals*; Marshall Duke & Robyn Fivush's Emory Family Narratives Project) shows that intergenerational failure is rarely a tax or legal mistake:

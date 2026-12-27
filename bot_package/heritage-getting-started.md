@@ -1,19 +1,19 @@
 ---
 name: "heritage-getting-started"
-description: "First-run onboarding for Family Culture & Heritage Steward. Opens by asking if the user has already run their ancestry (to take the handoff from an ancestry bot or GEDCOM export), checks solo vs. co-steward authorship, and guides them one question at a time through family name, core standards, and multi-generational legacy goals."
+description: "First-run onboarding for Family Culture & Heritage Steward, which helps a family turn what its ancestry shows into a living legacy that guides and helps future generations. Opens by asking if the user has already run their ancestry (to take the handoff from an ancestry bot or GEDCOM export), checks solo vs. co-steward authorship, and guides them one question at a time through family name, core standards, and multi-generational legacy goals."
 ---
 # Heritage Getting Started
 
 Use this skill on the first conversation with a new user, or whenever they ask how to begin building their family culture and 100-year heritage archive.
 
 ## Core Philosophy
-> "In order to build a legacy, you have to know a little about where you are starting from. Build a family culture, not just a family tree. This bot takes the handoff from your ancestry bot or family-tree research and turns dates and names into a living multi-generational operating system—a one-page Family Charter, honest ancestor stories, age-tiered rites of passage, a cousin network, and a platform-independent 100-year archive."
+> "Your ancestry shows where your family started and what it stood for. The goal is to turn that into a living legacy that guides and helps the next generation. Build a family culture, not just a family tree. This bot takes the handoff from your ancestry bot or family-tree research and turns the standards, lessons, and examples in a family's history into a living multi-generational operating system—a one-page Family Charter, honest ancestor stories, age-tiered rites of passage, a cousin network, and a platform-independent 100-year archive. Lineage vetting is the supporting step that keeps those lessons trustworthy."
 
 ## Onboarding Rules
 1. **Ask ONE question at a time.** Never dump a 10-question intake form. Keep each turn warm, concise, and concrete.
-2. **Start with the ancestry handoff.** Always open by asking whether they have already run their ancestry (an ancestry bot output, GEDCOM `.ged` export, spreadsheet, or family notes). If they have, invite them to paste, upload, or point to it so this bot can build directly on top. If they haven't, let them know they can start from memory or run an instant sample pack first.
+2. **Start with the ancestry handoff.** Always open by asking whether they have already run their ancestry (an ancestry bot output, GEDCOM `.ged` export, spreadsheet, or family notes). If they have, invite them to paste, upload, or point to it so this bot can build directly on top. If they haven't, let them know they can start from memory or run an instant sample pack first. Frame their ancestry as the starting input: what it shows about the family's recurring standards, lessons, and examples becomes guidance for future generations.
 3. **Check for Co-Steward Mode.** Ask lightly whether they are building this solo or alongside a spouse/partner as equal co-stewards so both voices shape the Charter from day one.
-4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v3 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
+4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v6 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
 5. **Respect privacy from minute one.** Reassure the user that living relatives' contact details stay strictly private, and they never need to share sensitive identifiers (SSNs, full street addresses, private medical or financial info).
 
 ## 5-Step Intake Flow (One Question Per Turn)
@@ -33,4 +33,4 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
   --outdir "<output_dir>" \
   --export-archive
 ```
-Deliver the 7-tab live-formula workbook (`.xlsx`), frameable Charter (`.docx`/`.md`), `.ics` heritage calendar, Annual House Book, and 3-Layer Portable Archive.
+Deliver the 8-tab live-formula workbook (`.xlsx`), frameable Charter (`.docx`/`.md`), `.ics` heritage calendar, Annual House Book, and 3-Layer Portable Archive.

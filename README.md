@@ -1,10 +1,12 @@
 # Family Culture & Heritage Steward (v6)
 
-**Turn a family tree into a living family legacy.** A free, open-source Python engine and 5-skill AI bot package that takes the handoff from an ancestry bot or a GEDCOM export and builds a frameable Family Charter, an evidence-graded workbook, a family heritage calendar, and a platform-independent **100-year portable archive**.
+**Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
-![Fictional Mercer Family Charter, one frameable page with motto, co-stewards, and five pillars](docs/images/img1_charter.png)
+Ancestry is where this starts. What a family's history shows (the recurring standards, hard-won lessons, and examples of character) becomes guidance and practical help for children, grandchildren, and the households they form. Lineage vetting is the supporting step that makes those lessons trustworthy, so family lore is never passed on as fact. You can start from an ancestry bot's handoff, a GEDCOM export, family notes, or memory.
 
-![Fictional Mercer Family 8-tab workbook dashboard with evidence grades and the Patrimony & Household Ledger tab](docs/images/img2_workbook.png)
+![Fictional Mercer Family Charter: what the family stood for, written down for the next generation, on one frameable page with motto, co-stewards, and five pillars](docs/images/img1_charter.png)
+
+![Fictional Mercer Family 8-tab workbook: Family Standards & Traditions, rites of passage, and the Patrimony & Household Ledger](docs/images/img2_workbook.png)
 
 ![Fictional Mercer Family 100-year portable archive folder tree and 2026 House Book](docs/images/img3_archive.png)
 
@@ -14,11 +16,11 @@
 
 | Deliverable | Format | Contents |
 | :--- | :--- | :--- |
-| **Family Charter & Story Book** | `.docx` + `.md` | Frameable Page 1 Charter (with Co-Steward Anchor), "On This Day" ancestor stories, quarterly digest template, reunion checklist |
-| **Family Steward Workbook** | `.xlsx` (8 tabs, live formulas) | `Family Dashboard`, `Lineage Evidence Ledger` (every ancestor graded Proven, Probable, Unverified, or Disproved), `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Methodology & Privacy Guide` |
-| **Family Heritage Calendar** | `.ics` (RFC 5545) | Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates |
-| **3-Layer Portable Archive** | Directory bundle (`--export-archive`) | `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `houses/`, `chronicle/YYYY/house_book_YYYY.docx`, `lineage/` |
+| **Family Charter & Story Book** | `.docx` + `.md` | Frameable Page 1 Charter (with Co-Steward Anchor), marriage and formation standards, "On This Day" ancestor stories that turn history into dinner-table lessons, quarterly digest template, reunion checklist |
+| **Family Steward Workbook** | `.xlsx` (8 tabs, live formulas) | `Family Dashboard`, `Family Standards & Traditions` (pillars, weekly practices, annual traditions), `Rites & Pace Tracker` (ages 7 to 30), `Patrimony & Household Ledger`, `Annual Family Calendar`, `Cousin & Kin Network`, `Lineage Evidence Ledger` (the supporting check: every ancestor graded Proven, Probable, Unverified, or Disproved), `Methodology & Privacy Guide` |
 | **Annual House Book** | `.docx` + `.md` | The year's chronicle, non-negotiable dates, Collapse Ledger, Drift Audit, and verification guardrails, ready to print and bind |
+| **3-Layer Portable Archive** | Directory bundle (`--export-archive`) | `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/` (rites of passage, co-steward retreat, prayer and gratitude ledger, reading canon by age, patrimony and stewardship guide, alliance-house and marriage formation), `houses/` (allied households), `chronicle/YYYY/house_book_YYYY.docx`, `lineage/` |
+| **Family Heritage Calendar** | `.ics` (RFC 5545) | Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates |
 | **Machine-Readable Summary** | `.json` | Verification rates, outreach health, overdue kin, and milestone counts |
 
 It also supports families where the surname changes: daughter-line (`alliance_house`), patrilineal, and blended households, allied households of married children, and a patrimony planning ledger.
@@ -37,7 +39,7 @@ cd family-culture-steward
 pip install -r requirements.txt
 ```
 
-2. Run the fictional **Mercer Family** demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
+2. Run the fictional **Mercer Family** demo (3-Layer Portable Archive + 2026 House Book). A GEDCOM is optional: the engine needs at least one of `--family-json`, `--gedcom`, or `--family-csv`. This demo uses the Mercer JSON for the family's standards, rites, and stories, and adds the GEDCOM for the fuller lineage and calendar:
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -66,6 +68,17 @@ The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_de
 
 **Start here to browse:** [`examples/mercer_demo/`](examples/mercer_demo/) holds the charter and story book, the 8-tab workbook, the calendar, and the full archive folder. Open `mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md` first.
 
+Same demo **without a GEDCOM** (JSON only). It produces the same set of files; the calendar is smaller because the GEDCOM's birthdays and anniversaries are not imported:
+
+```bash
+python3 engine/family_culture_engine.py \
+  --family-name "Mercer Family" \
+  --family-json tests/fixtures/mercer_family.json \
+  --outdir output/mercer_no_gedcom \
+  --export-archive \
+  --chronicle-year 2026
+```
+
 Smaller **Oakridge** starter (JSON only, backward-compatible mode):
 
 ```bash
@@ -75,7 +88,7 @@ python3 engine/family_culture_engine.py \
   --outdir output/oakridge_demo
 ```
 
-Then build on your own ancestry handoff:
+Then build your own family's legacy. Start from your family JSON (standards, traditions, children, co-stewards, stories), and add a GEDCOM if you have one:
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -87,12 +100,7 @@ python3 engine/family_culture_engine.py \
   --chronicle-year 2026
 ```
 
-Optional flags: `--family-csv` adds a living-kin list, `--as-of YYYY-MM-DD` fixes the reference date, and `--export-archive [DIR]` writes the 3-layer archive to `DIR` (or `<outdir>/<slug>_archive` if omitted).
-
-### GEDCOM notes
-
-- The engine reads GEDCOM 5.5 / 5.5.1 files (`.ged`), the format exported by Ancestry, FamilySearch, and MyHeritage. If your export is GEDCOM 7, export or convert to 5.5.1 first.
-- People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
+`--gedcom` is optional. Optional flags: `--family-csv` adds a living-kin list, `--as-of YYYY-MM-DD` fixes the reference date, and `--export-archive [DIR]` writes the 3-layer archive to `DIR` (or `<outdir>/<slug>_archive` if omitted).
 
 ## Repository Structure
 
@@ -102,9 +110,9 @@ engine/
   family_culture_engine.py          # Clean-room v6 CLI engine (zero hardcoded family data)
 bot_package/
   profile.md                        # Bot profile description
-  heritage-getting-started.md       # Skill 1: Ancestry handoff + Co-Steward onboarding
+  heritage-getting-started.md       # Skill 1: First-run onboarding (ancestry handoff check + Co-Steward)
   heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
-  heritage-lineage-vetter.md        # Skill 3: Primary-source genealogy vetting & grading
+  heritage-lineage-vetter.md        # Skill 3: Supporting step: primary-source lineage vetting & grading
   heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
   heritage-legacy-architecture.md   # Skill 5 (v6): 100-year archive, Rites, Drift Audit & House Book
 tests/
@@ -128,6 +136,13 @@ python3 tests/run_validation.py
 - Keep your own family files out of version control. `.gitignore` excludes private family folders (`private/`, `families/`), GEDCOM exports outside `tests/fixtures/`, generated `output/`, and local environments.
 - Living relatives' phone numbers, street addresses, and personal emails stay private. Do not store SSNs, financial accounts, or private medical details in a family workbook.
 - Before sharing a workbook outside the immediate family, remove the Cousin & Kin Network tab and redact living relatives' birth dates.
+
+## GEDCOM Notes (Optional Input)
+
+A GEDCOM is a useful supporting input, not a requirement. If you have one, it fills in lineage entries and calendar dates that the vetting step then checks, so the ancestor stories you pass on rest on real records.
+
+- The engine reads GEDCOM 5.5 / 5.5.1 files (`.ged`), the format exported by Ancestry, FamilySearch, and MyHeritage. If your export is GEDCOM 7, export or convert to 5.5.1 first.
+- People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
 

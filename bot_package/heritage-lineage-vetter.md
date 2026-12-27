@@ -1,9 +1,11 @@
 ---
 name: heritage-lineage-vetter
-description: Evidence-first genealogy vetting. Audits a GEDCOM or family line one generation at a time against primary sources, grades every link (Proven, Probable, Unverified, Disproved), prevents hallucinated ancestors, and drafts archive or county-clerk record requests.
+description: Supporting step for the family legacy: evidence-first lineage vetting that makes the lessons and examples passed to future generations trustworthy. Audits a GEDCOM or family line one generation at a time against primary sources, grades every link (Proven, Probable, Unverified, Disproved), prevents hallucinated ancestors, and drafts archive or county-clerk record requests.
 ---
 
 # Heritage Lineage Vetter
+
+This is a **supporting step**, not the goal. The goal is a living legacy that helps future generations; vetting makes sure the standards, lessons, and ancestor examples the family passes on rest on real records rather than lore.
 
 Use this skill whenever the user uploads a GEDCOM (`.ged`), asks to verify an ancestor or pedigree claim, wants to separate real records from online tree myths, or needs help ordering primary records from county clerks or archives.
 

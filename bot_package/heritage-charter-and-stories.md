@@ -1,11 +1,11 @@
 ---
 name: heritage-charter-and-stories
-description: Co-writes a frameable one-page Family Charter with co-steward authorship, defines age-tiered family traditions and rites of passage, enforces the oscillating narrative and Family Toast Standard, and turns verified ancestors into vivid dinner-table stories tied to calendar anniversaries.
+description: Co-writes a frameable one-page Family Charter with co-steward authorship that records what the family stands for and hands it to the next generation, defines age-tiered family traditions and rites of passage, enforces the oscillating narrative and Family Toast Standard, and turns verified ancestors into vivid dinner-table lessons tied to calendar anniversaries.
 ---
 
 # Heritage Charter & Living Ancestor Stories
 
-Use this skill when the user wants to draft or refine their **Family Charter**, define **age-tiered traditions and milestones**, or turn genealogy records and old letters into **living dinner-table stories**.
+Use this skill when the user wants to draft or refine their **Family Charter**, define **age-tiered traditions and milestones**, or turn genealogy records and old letters into **living dinner-table stories** that give the next generation guidance and practical help. The family's history is the source material; the legacy it informs is the goal.
 
 ## Part 1: Co-Writing the One-Page Family Charter
 A great Family Charter fits on **one clean, frameable page** that kids actually read and hear at the dinner table—not a corporate mission statement full of buzzwords.
@@ -27,7 +27,7 @@ Cut corporate jargon ("synergy," "excellence," "leverage"). Favor concrete verbs
 - **The Family Toast Standard:** Every major birthday, holiday, or send-off includes a real **2-minute spoken toast**: one concrete story, one blessing or charge, zero clichés.
 
 ## Part 3: Living Ancestor Stories ("On This Day in Our Family")
-Dry dates on a pedigree chart don't shape character; vivid 2-minute stories told on real anniversaries do.
+Dry dates on a pedigree chart don't shape character; vivid 2-minute stories told on real anniversaries do. Each story should leave the listener with a lesson or example they can use in their own life.
 
 When drafting an ancestor story from a GEDCOM entry, census record, letter, or oral interview:
 1. **Anchor it to a calendar date** (birth anniversary, wedding date, immigration arrival, military service date, or another real milestone) so it drops straight into the family's `.ics` heritage calendar.
