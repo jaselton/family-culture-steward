@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v15 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v16 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -144,16 +144,16 @@ The longevity of ancestors can give the next generation early warning signs. Off
 
 When a family's JSON does not define `pillars`, the engine uses these five default pillars, in this order:
 
-1. **Faith (Religion)**
-2. **Family (Kinship)**
-3. **Service (Military and Civic)**
+1. **Faith**
+2. **Family**
+3. **Service**
 4. **Intellectual**
 5. **Physical**
 
 Recommend these five, in this order, as the starting set. A family may rename, combine, or adjust them, and may use three to five pillars. A family JSON that already names its own pillars keeps those names; the engine does not rename them.
 
-- **Faith (Religion):** the family's faith, worship, and the character that faith forms.
-- **Family (Kinship):** family traditions, the rhythms of the couple and the household, and kinship across cousins and allied households.
-- **Service (Military and Civic):** serving others, civic duty, and military service where a family has it. Military service is not required of every family.
+- **Faith:** the family's faith, worship, and the character that faith forms.
+- **Family:** family traditions, the rhythms of the couple and the household, and kinship across cousins and allied households.
+- **Service:** serving others, civic duty, and military service where a family has it. Military service is not required of every family.
 - **Intellectual:** reading, learning, and checking claims against primary sources.
 - **Physical:** physical grit, outdoor activity, and endurance.

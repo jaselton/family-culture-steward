@@ -1,16 +1,16 @@
-# Family Culture & Heritage Steward (v15)
+# Family Culture & Heritage Steward (v16)
 
-**Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical, which a family may rename or adjust), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
+**Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (Faith, Family, Service, Intellectual, and Physical, which a family may rename or adjust), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
 **Public bot template:** [Family Culture & Heritage Steward on Grok Bot](https://x.ai/bot/LTDM5Tl6XYOYa-Wa5clZm)
 
 Ancestry is where this starts. What a family's history shows (the recurring standards, hard-won lessons, and examples of character) becomes guidance and practical help for children, grandchildren, and the households they form. Lineage vetting is the supporting step that makes those lessons trustworthy, so family lore is never passed on as fact. You can start from an ancestry bot's handoff, a GEDCOM export, family notes, or memory.
 
-![Fictional Mercer Family Charter: what the family stood for, written down for the next generation, on one frameable page with motto, co-stewards, and five pillars](docs/images/img1_charter.png)
+![Fictional Mercer Family Charter: what the family stood for, written down for the next generation, on one frameable page with the motto and five pillars](docs/images/img1_charter.png)
 
-![Fictional Mercer Family 8-tab workbook: Family Standards & Traditions, rites of passage, and the Patrimony & Household Ledger](docs/images/img2_workbook.png)
+![Fictional Mercer Family 8-tab workbook: Family Standards & Traditions with the five pillars and their standards](docs/images/img2_workbook.png)
 
-![Fictional Mercer Family 100-year portable archive folder tree and 2026 House Book](docs/images/img3_archive.png)
+![Fictional Mercer Family 100-year portable archive folder tree](docs/images/img3_archive.png)
 
 *All previews show the fictional Mercer Family demo. No real family's records are in this repository.*
 
@@ -147,6 +147,12 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v16 — Short Pillar Names and Larger Promo Images
+- **Pillar names:** The five pillars are now named Faith, Family, Service, Intellectual, and Physical, without the parenthetical labels. Faith covers religion, Family covers kinship, and Service covers military and civic service. A family JSON that already names its own pillars keeps those names.
+- **Archive README:** `README-FOR-THE-NEXT-STEWARD.md` now calls the history guide a standard guide, not an optional one.
+- **Promo images:** The three preview images use larger text. The charter image now shows the family name, motto, and the five pillars with a short standard each.
+- Existing family files keep working.
 
 ### v15 — Forward-Looking Ancestry and Two Purpose Questions
 - **Forward-looking default:** `heritage-getting-started` now reads the ancestry, or what the family remembers, right after the handoff and brings back what it shows under the five pillars, with evidence grades, before proposing pillar standards and a forward-looking plan.

@@ -1086,7 +1086,7 @@ def merge_family_data(
     if not data["pillars"]:
         data["pillars"] = [
             {
-                "pillar": "Faith (Religion)",
+                "pillar": "Faith",
                 "standard": "Speak the truth, keep your word, and anchor the home in gratitude and the family's faith.",
                 "weekly_practice": "Sunday family dinner with a shared blessing and gratitude round.",
                 "annual_tradition": "New Year's Eve reading of the Family Charter.",
@@ -1094,7 +1094,7 @@ def merge_family_data(
                 "steward": "Parents & Elders",
             },
             {
-                "pillar": "Family (Kinship)",
+                "pillar": "Family",
                 "standard": "Cousins are a lifelong network, not strangers who share a surname. Keep family traditions on the calendar.",
                 "weekly_practice": "Call, text, or write one extended relative each week.",
                 "annual_tradition": "Quarterly family digest and biennial cousin reunion.",
@@ -1102,7 +1102,7 @@ def merge_family_data(
                 "steward": "Cousin Network Coordinator",
             },
             {
-                "pillar": "Service (Military and Civic)",
+                "pillar": "Service",
                 "standard": "Leave every community, neighbor, and table better than you found it. Service may be civic, community, or military; military service is not required.",
                 "weekly_practice": "One unprompted act of service inside or outside the home.",
                 "annual_tradition": "Thanksgiving week community service project together.",
@@ -1140,7 +1140,7 @@ def merge_family_data(
                     "day": dd_i,
                     "type": "Family Tradition",
                     "title": title,
-                    "person_or_pillar": nnd.get("pillar", "Family (Kinship)"),
+                    "person_or_pillar": nnd.get("pillar", "Family"),
                     "year_origin": "",
                     "prompt": nnd.get("notes", f"Non-negotiable annual family anchor ({nnd.get('pillar', 'Traditions')})."),
                 })
@@ -3076,7 +3076,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
    - **v6 living-household modules:** `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/{chronicle_year}/letters/sealed_letters_prompts_{chronicle_year}.md`, and `chronicle/{chronicle_year}/courtship_interview_guide.md`.
    - **v7 additions (inside existing modules, no new files):** the Order of Authority above the pillars in `charter/`; a Restraint & Duty element for each rite in `rituals/rites_of_passage_playbook.md` and for the marriage standards in `rituals/alliance_house_and_marriage_formation.md`; the Drift Audit question on the highest standard in `rituals/drift_audit_and_collapse_ledger.md`; a stated purpose and prepared steward for each patrimony entry in `rituals/patrimony_and_stewardship_guide.md`; and the local, private **Beyond the Household** section in `chronicle/{chronicle_year}/house_book_{chronicle_year}.md`.
    - **v8 addition:** `rituals/die_well.md`, a short optional **Die Well** module on living well now in light of death, spiritual preparation, reconciling relationships, preparing heirs and the handoff to the next steward, funeral or memorial wishes, and where end-of-life documents are kept (location only). The same prompts appear as Section C of the `Patrimony & Household Ledger`, and the Charter carries a brief **Die Well** mention.
-   - **v9 addition:** `rituals/what_our_history_gives_the_next_generation.md` (and a `.docx` copy), an optional guide that turns verified ancestor stories and recorded hard seasons into help for the next generation: what the record shows, the lesson, a practice to carry on, the life stage where it helps, and a question or resource a child or grandchild can use, plus a by-life-stage index. Evidence grades are copied unchanged, and unwritten items stay open prompts.
+   - **v9 addition:** `rituals/what_our_history_gives_the_next_generation.md` (and a `.docx` copy), a standard guide that turns verified ancestor stories and recorded hard seasons into help for the next generation: what the record shows, the lesson, a practice to carry on, the life stage where it helps, and a question or resource a child or grandchild can use, plus a by-life-stage index. Evidence grades are copied unchanged, and unwritten items stay open prompts.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 8-tab Excel workbook (legacy tabs first: Dashboard, Standards & Traditions, Rites & Pace Tracker, Patrimony & Household Ledger; lineage kept as the supporting check), importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 {('5. **`houses/` (Federated Allied Houses):** Sovereign branch folders (`houses/<branch-slug>/`) owned by each married child and their spouse—shared Mother-House trunk, sovereign household branches, 1-page Allied House induction entries, and annual 1–2 page House Book co-authorship.') if legacy_model in ('alliance_house', 'blended') else ''}
@@ -3190,7 +3190,7 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
         "**Commander's Intent over SOPs (*Auftragstaktik*):** The Mother-House transmits the non-negotiable end state and *why* it matters (faith, character, solvency, loyalty), never household-level playbooks. Each married couple owns the *how*—their own rhythms, budget, church, and schooling.",
         "**Standardize the Seams, Not the Units:** Keep family-wide rules tiny and explicit: 1–2 non-negotiable annual anchor gatherings, a clear mutual-aid threshold (real crisis vs. normal friction, with zero strings), and a shared rule for handling disagreements directly. Everything inside each home stays sovereign.",
         "**Pull-Based Reserves, Never Standing Oversight:** Eliminate routine reporting and approval gates while holding strategic reserves—capital, counsel, institutional memory, land, or hands-on help during births and crises—committed *on pull* when a household asks or hits a decisive moment.",
-        "**Subsidiarity & Rotating 60-Minute Annual Clan Council:** During the annual Clan Gathering, cover only 3 shared decisions: next year's gathering dates, 1 joint Service (Military and Civic) project across allied houses, and that year's House Book submissions. Rotate the planning lead among married couples.",
+        "**Subsidiarity & Rotating 60-Minute Annual Clan Council:** During the annual Clan Gathering, cover only 3 shared decisions: next year's gathering dates, 1 joint Service project across allied houses, and that year's House Book submissions. Rotate the planning lead among married couples.",
     ]
     default_anchor_calendar = [
         "**Cede contested holidays early:** In-law friction almost always starts over Thanksgiving/Christmas turf wars. Explicitly free each married couple to alternate or spend major holidays with their spouse's family without guilt.",
@@ -3365,7 +3365,7 @@ Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, pho
 ## Three Operating Commitments
 1. **Day-One Standing:** Upon marriage, formally induct the spouse's family story into the Chronicle with a 1-page Allied House entry and a spoken welcome toast.
 2. **Annual Co-Authorship:** Each married household co-authors 1–2 pages of the annual printed House Book.
-3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service (Military and Civic) project, and that year's House Book submissions.
+3. **Subsidiarity & Rotating 60-Minute Clan Council:** Each household is 100% sovereign over its own home, church, parenting, and finances. Once a year during the Non-Competing Annual Clan Gathering, all allied households meet for 60 minutes to decide only three things: next year's gathering dates, one joint Service project, and that year's House Book submissions.
 
 ## Configured Allied Branches
 """
@@ -3599,7 +3599,7 @@ Favor what equips the next household to build and serve over passive wealth. The
         "Where did our family worship, serve hands-on, and practice personal hospitality this year?",
     ]
     p_entries = prayer_cfg.get("entries") or [
-        {"date": f"{chronicle_year}-01-01", "request": "Wisdom, health, and faithful character for our household and future allied families", "who": "Whole Family", "pillar": "Faith (Religion)", "status": "Ongoing", "answer_note": ""},
+        {"date": f"{chronicle_year}-01-01", "request": "Wisdom, health, and faithful character for our household and future allied families", "who": "Whole Family", "pillar": "Faith", "status": "Ongoing", "answer_note": ""},
     ]
     p_rows = ["| Date | Prayer Request / Need | Person / Household | Pillar / Scripture | Status | Answered / Provision Note |", "|---|---|---|---|---|---|"]
     for pe in p_entries:
@@ -3629,36 +3629,36 @@ Favor what equips the next household to build and serve over passive wealth. The
         {
             "tier": "Ages 0–6 (Read-Aloud Foundations)",
             "books": [
-                {"title": "The Jesus Storybook Bible", "author": "Sally Lloyd-Jones", "pillar": "Faith (Religion)", "why": "Shows how every biblical story points to Christ."},
-                {"title": "Little House in the Big Woods", "author": "Laura Ingalls Wilder", "pillar": "Family (Kinship)", "why": "Models family thrift, gratitude, and joyful home culture."},
+                {"title": "The Jesus Storybook Bible", "author": "Sally Lloyd-Jones", "pillar": "Faith", "why": "Shows how every biblical story points to Christ."},
+                {"title": "Little House in the Big Woods", "author": "Laura Ingalls Wilder", "pillar": "Family", "why": "Models family thrift, gratitude, and joyful home culture."},
             ],
         },
         {
             "tier": "Ages 7–11 (Courage, Craft & Wonder)",
             "books": [
-                {"title": "The Lion, the Witch and the Wardrobe", "author": "C. S. Lewis", "pillar": "Faith (Religion)", "why": "Forms moral imagination around sacrifice and loyalty."},
+                {"title": "The Lion, the Witch and the Wardrobe", "author": "C. S. Lewis", "pillar": "Faith", "why": "Forms moral imagination around sacrifice and loyalty."},
                 {"title": "Carry On, Mr. Bowditch", "author": "Jean Lee Latham", "pillar": "Intellectual", "why": "Self-taught discipline, navigation, and keeping your word."},
             ],
         },
         {
             "tier": "Ages 12–15 (Character, History & Citizenship)",
             "books": [
-                {"title": "Little Women", "author": "Louisa May Alcott", "pillar": "Family (Kinship)", "why": "Sisterhood, duty, and discerning character in marriage."},
-                {"title": "Johnny Tremain", "author": "Esther Forbes", "pillar": "Service (Military and Civic)", "why": "Humility, craft, and the cost of civic courage."},
+                {"title": "Little Women", "author": "Louisa May Alcott", "pillar": "Family", "why": "Sisterhood, duty, and discerning character in marriage."},
+                {"title": "Johnny Tremain", "author": "Esther Forbes", "pillar": "Service", "why": "Humility, craft, and the cost of civic courage."},
             ],
         },
         {
             "tier": "Ages 16–18 (Conviction & Primary Sources)",
             "books": [
-                {"title": "Mere Christianity", "author": "C. S. Lewis", "pillar": "Faith (Religion)", "why": "Clear-eyed defense of historic Christian faith and virtue."},
-                {"title": "The Federalist Papers (Selections)", "author": "Hamilton, Madison & Jay", "pillar": "Service (Military and Civic)", "why": "Primary-source constitutional reasoning over slogans."},
+                {"title": "Mere Christianity", "author": "C. S. Lewis", "pillar": "Faith", "why": "Clear-eyed defense of historic Christian faith and virtue."},
+                {"title": "The Federalist Papers (Selections)", "author": "Hamilton, Madison & Jay", "pillar": "Service", "why": "Primary-source constitutional reasoning over slogans."},
             ],
         },
         {
             "tier": "Ages 19–25 (Marriage, Stewardship & Legacy)",
             "books": [
-                {"title": "The Meaning of Marriage", "author": "Timothy Keller (with Kathy Keller)", "pillar": "Faith (Religion)", "why": "Covenant partnership and choosing a spouse with wisdom."},
-                {"title": "Democracy in America (Selections)", "author": "Alexis de Tocqueville", "pillar": "Service (Military and Civic)", "why": "Why local associations, churches, and families sustain liberty."},
+                {"title": "The Meaning of Marriage", "author": "Timothy Keller (with Kathy Keller)", "pillar": "Faith", "why": "Covenant partnership and choosing a spouse with wisdom."},
+                {"title": "Democracy in America (Selections)", "author": "Alexis de Tocqueville", "pillar": "Service", "why": "Why local associations, churches, and families sustain liberty."},
             ],
         },
     ]

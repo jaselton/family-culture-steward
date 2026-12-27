@@ -20,9 +20,9 @@ Ancestry is the source. For each pillar, this plan sets what the family's histor
 
 | Pillar | What our history shows | What we want the next generation to carry | Next step at an existing rite or gathering |
 |---|---|---|---|
-| Faith (Religion) | The Mercer charter standard is to tell the whole truth, honor commitments, and practice daily gratitude. No separate ancestor lesson is recorded for this pillar yet. | Tell the whole truth, honor commitments, and practice daily gratitude. | Read the Family Charter aloud at the annual Charter Reading and House Book Sealing. |
-| Family (Kinship) | The Mercer Dispatch and the biennial summer reunion keep cousins a living network. | Keep cousins a living network through steady contact and shared reunions. | At the biennial summer reunion, keep one cousin connection the household already practices. |
-| Service (Military and Civic) | Arthur Mercer helped neighbors in the 1936 freeze and served as a volunteer fire captain. Walter Mercer served as a Navy radioman and later taught neighborhood children to fix a bicycle chain. Military service is part of Walter's story; it is not required of anyone. | Build things that last and show up first when a neighbor needs a hand. | At the Spring Family Service Day, do one hands-on act of service together. |
+| Faith | The Mercer charter standard is to tell the whole truth, honor commitments, and practice daily gratitude. No separate ancestor lesson is recorded for this pillar yet. | Tell the whole truth, honor commitments, and practice daily gratitude. | Read the Family Charter aloud at the annual Charter Reading and House Book Sealing. |
+| Family | The Mercer Dispatch and the biennial summer reunion keep cousins a living network. | Keep cousins a living network through steady contact and shared reunions. | At the biennial summer reunion, keep one cousin connection the household already practices. |
+| Service | Arthur Mercer helped neighbors in the 1936 freeze and served as a volunteer fire captain. Walter Mercer served as a Navy radioman and later taught neighborhood children to fix a bicycle chain. Military service is part of Walter's story; it is not required of anyone. | Build things that last and show up first when a neighbor needs a hand. | At the Spring Family Service Day, do one hands-on act of service together. |
 | Intellectual | The household standard is to read primary sources, write clearly, and never pass on an unverified rumor. The 2021 supply-chain setback records a decision to protect quality and loyalty under stress. | Read primary sources, write clearly, and never pass on an unverified rumor. | At the Forebears & Stories Evening, check one family story against its source. |
 | Physical | The family keeps the Autumn Hocking Hills ridge hike and the Summer Backcountry Challenge Hike. | Train the body, love the outdoors, and stay calm under hard weather. | At the Summer Backcountry Challenge Hike, finish the trail together. |
 
@@ -35,7 +35,7 @@ Use this guide at gatherings the family already keeps, such as a weekly family m
 ## Lessons by Source
 
 ### 1. Arthur Mercer (May 14)
-- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service (Military and Civic)
+- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service
 - **What the record shows:** Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.
 - **Source:** 1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.
 - **Evidence note:** Family lore: the family story records that in the 1936 winter freeze he opened his workshop at 5 a.m. to thread replacement fittings for six neighbors before his own shift, and that he served as a volunteer fire captain. The 1936 pipe story is family lore recorded from Walter Mercer's oral recollections in 1998. The lesson uses these as family stories, not as a proven record.
@@ -45,7 +45,7 @@ Use this guide at gatherings the family already keeps, such as a weekly family m
 - **Question or resource:** What practical skill can you learn this year that lets you help a neighbor in an emergency? / Why do you think Arthur showed up for neighbors before his own workday even started?
 
 ### 2. Walter Mercer (June 18)
-- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service (Military and Civic)
+- **Source type:** Ancestor story | **Evidence grade:** Proven | **Pillar:** Service
 - **What the record shows:** Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.
 - **Source:** 1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).
 - **Evidence note:** Family lore: the family story records midnight watches and a neighborhood hardware store where children learned to fix a bicycle chain. Neither detail is in the cited census or muster roll, so the lesson uses them as family stories, not as a proven record.

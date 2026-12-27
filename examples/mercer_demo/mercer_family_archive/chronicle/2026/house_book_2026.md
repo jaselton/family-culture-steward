@@ -4,16 +4,16 @@
 > Our marriage and shared stewardship come first: align in private, speak as one, and build a home of warmth and spine.
 
 ## 2026 Chronicle Highlights
-- **2026-04-12 [Service (Military and Civic)] — Community Park Trail Rebuild:** All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks.
-- **2026-08-09 [Family (Kinship)] — Mercer Branch Summer Picnic:** 18 cousins gathered; recorded oral-history audio from two elders.
-- **2026-11-26 [Faith (Religion)] — Thanksgiving Ancestor Story Night:** Shared the verified 1898 workshop ledger story over dinner.
+- **2026-04-12 [Service] — Community Park Trail Rebuild:** All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks.
+- **2026-08-09 [Family] — Mercer Branch Summer Picnic:** 18 cousins gathered; recorded oral-history audio from two elders.
+- **2026-11-26 [Faith] — Thanksgiving Ancestor Story Night:** Shared the verified 1898 workshop ledger story over dinner.
 
 ## Five Non-Negotiable Annual Dates
-- **01-03 — Annual Charter Reading & House Book Sealing** (Family (Kinship)): First weekend of January: read the Charter aloud and seal the prior year's House Book.
-- **05-18 — Spring Family Service Day** (Service (Military and Civic)): Hands-on local community service project together.
+- **01-03 — Annual Charter Reading & House Book Sealing** (Family): First weekend of January: read the Charter aloud and seal the prior year's House Book.
+- **05-18 — Spring Family Service Day** (Service): Hands-on local community service project together.
 - **07-12 — Summer Backcountry Challenge Hike** (Physical): Annual multi-generational trail day.
 - **10-15 — Forebears & Stories Evening** (Intellectual): Verified ancestor stories and Do You Know? table conversations.
-- **12-05 — Annual Co-Steward Retreat & Drift Audit** (Faith (Religion)): 2-night couple retreat: 70% rest, 30% Charter review & Drift Audit.
+- **12-05 — Annual Co-Steward Retreat & Drift Audit** (Faith): 2-night couple retreat: 70% rest, 30% Charter review & Drift Audit.
 
 ## Annual Drift Audit (2026)
 - **Hollow Ritual Cut:** Over-scheduled weeknight study checklists that felt like homework.

@@ -34,7 +34,7 @@ Dry dates on a pedigree chart don't shape character; vivid 2-minute stories told
 When drafting an ancestor story from a GEDCOM entry, census record, letter, or oral interview:
 1. **Anchor it to a calendar date** (birth anniversary, wedding date, immigration arrival, military service date, or another real milestone) so it drops straight into the family's `.ics` heritage calendar.
 2. **Keep it read-aloud length** (150–250 words — about 90 seconds to 2 minutes at the dinner table).
-3. **Tie it to one Family Pillar** (e.g., Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, Physical).
+3. **Tie it to one Family Pillar** (e.g., Faith, Family, Service, Intellectual, Physical; Faith covers religion, Family covers kinship, and Service covers military and civic service).
 4. **Add 2–3 Dinner-Table Questions for Kids** that connect the ancestor's choices to the kids' own lives today.
 
 ### STRICT VERIFICATION & FACT-VS.-LORE GUARDRAILS

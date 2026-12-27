@@ -9,7 +9,7 @@
 ## Active Prayer Ledger
 | Date | Prayer Request / Need | Person / Household | Pillar / Scripture | Status | Answered / Provision Note |
 |---|---|---|---|---|---|
-| 2026-01-01 | Wisdom, health, and faithful character for our household and future allied families | Whole Family | Faith (Religion) | Ongoing |  |
+| 2026-01-01 | Wisdom, health, and faithful character for our household and future allied families | Whole Family | Faith | Ongoing |  |
 
 ## Annual Review Prompts
 - Which prayers from this year did God answer clearly—and how should we give thanks?

@@ -157,7 +157,7 @@
   ],
   "pillars": [
     {
-      "pillar": "Faith (Religion)",
+      "pillar": "Faith",
       "standard": "Tell the whole truth, honor commitments, and practice daily gratitude.",
       "weekly_practice": "Sunday evening family table with blessing and one gratitude each.",
       "annual_tradition": "Read the Family Charter aloud every New Year's Eve.",
@@ -165,7 +165,7 @@
       "steward": "Thomas & Margaret"
     },
     {
-      "pillar": "Family (Kinship)",
+      "pillar": "Family",
       "standard": "Keep cousins a living network through steady contact and shared reunions.",
       "weekly_practice": "Call or write one cousin outside your household every Sunday afternoon.",
       "annual_tradition": "Quarterly Mercer Dispatch & biennial summer reunion.",
@@ -173,7 +173,7 @@
       "steward": "Lydia Mercer-Grant"
     },
     {
-      "pillar": "Service (Military and Civic)",
+      "pillar": "Service",
       "standard": "Build things that last and show up first when a neighbor needs a hand. Serve the community, and honor military and civic service in the family story; military service is not required of anyone.",
       "weekly_practice": "Saturday morning repair, garden, or neighbor chore together.",
       "annual_tradition": "Thanksgiving week food-pantry build and delivery.",
@@ -203,7 +203,7 @@
       "day": 1,
       "type": "Annual Tradition",
       "title": "New Year Family Charter Reading",
-      "person_or_pillar": "Faith (Religion)",
+      "person_or_pillar": "Faith",
       "year_origin": "2020",
       "prompt": "Read our one-page charter aloud and pick one family goal for the year."
     },
@@ -221,7 +221,7 @@
       "day": 17,
       "type": "Reunion",
       "title": "Mercer Biennial Family Reunion",
-      "person_or_pillar": "Family (Kinship)",
+      "person_or_pillar": "Family",
       "year_origin": "2027",
       "prompt": "Three branches together in Hocking Hills for hikes, elder interviews, and campfire stories."
     }
@@ -232,7 +232,7 @@
       "ancestor_name": "Arthur Mercer",
       "generation_label": "Gen 4 — Great-Grandfather",
       "evidence_grade": "Proven",
-      "pillar": "Service (Military and Civic)",
+      "pillar": "Service",
       "story": "Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.",
       "verified_facts": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
       "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
@@ -247,7 +247,7 @@
       "ancestor_name": "Walter Mercer",
       "generation_label": "Gen 3 — Grandfather",
       "evidence_grade": "Proven",
-      "pillar": "Service (Military and Civic)",
+      "pillar": "Service",
       "story": "At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.",
       "verified_facts": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
       "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
@@ -275,13 +275,13 @@
     {
       "month_day": "01-03",
       "title": "Annual Charter Reading & House Book Sealing",
-      "pillar": "Family (Kinship)",
+      "pillar": "Family",
       "notes": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
     },
     {
       "month_day": "05-18",
       "title": "Spring Family Service Day",
-      "pillar": "Service (Military and Civic)",
+      "pillar": "Service",
       "notes": "Hands-on local community service project together."
     },
     {
@@ -299,7 +299,7 @@
     {
       "month_day": "12-05",
       "title": "Annual Co-Steward Retreat & Drift Audit",
-      "pillar": "Faith (Religion)",
+      "pillar": "Faith",
       "notes": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
     }
   ],
@@ -335,19 +335,19 @@
   "chronicle_entries": [
     {
       "date": "2026-04-12",
-      "pillar": "Service (Military and Civic)",
+      "pillar": "Service",
       "title": "Community Park Trail Rebuild",
       "notes": "All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks."
     },
     {
       "date": "2026-08-09",
-      "pillar": "Family (Kinship)",
+      "pillar": "Family",
       "title": "Mercer Branch Summer Picnic",
       "notes": "18 cousins gathered; recorded oral-history audio from two elders."
     },
     {
       "date": "2026-11-26",
-      "pillar": "Faith (Religion)",
+      "pillar": "Faith",
       "title": "Thanksgiving Ancestor Story Night",
       "notes": "Shared the verified 1898 workshop ledger story over dinner."
     }
@@ -416,7 +416,7 @@
         "source_kind": "Ancestor story",
         "when": "May 14",
         "evidence_grade": "Proven",
-        "pillar": "Service (Military and Civic)",
+        "pillar": "Service",
         "what_the_record_shows": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
         "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
         "evidence_note": "Family lore: the family story records that in the 1936 winter freeze he opened his workshop at 5 a.m. to thread replacement fittings for six neighbors before his own shift, and that he served as a volunteer fire captain. The 1936 pipe story is family lore recorded from Walter Mercer's oral recollections in 1998. The lesson uses these as family stories, not as a proven record.",
@@ -430,7 +430,7 @@
         "source_kind": "Ancestor story",
         "when": "June 18",
         "evidence_grade": "Proven",
-        "pillar": "Service (Military and Civic)",
+        "pillar": "Service",
         "what_the_record_shows": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
         "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
         "lesson": "Draft for the family to confirm: stay steady through a hard watch, and teach someone to fix a problem rather than only fixing it for them.",
@@ -457,19 +457,19 @@
       "horizon": "We hope our children and grandchildren will be known for telling the truth, keeping cousins close, showing up for neighbors, checking the record, and staying steady outdoors.",
       "pillars": [
         {
-          "pillar": "Faith (Religion)",
+          "pillar": "Faith",
           "history_shows": "The Mercer charter standard is to tell the whole truth, honor commitments, and practice daily gratitude. No separate ancestor lesson is recorded for this pillar yet.",
           "carry_forward": "Tell the whole truth, honor commitments, and practice daily gratitude.",
           "next_step": "Read the Family Charter aloud at the annual Charter Reading and House Book Sealing."
         },
         {
-          "pillar": "Family (Kinship)",
+          "pillar": "Family",
           "history_shows": "The Mercer Dispatch and the biennial summer reunion keep cousins a living network.",
           "carry_forward": "Keep cousins a living network through steady contact and shared reunions.",
           "next_step": "At the biennial summer reunion, keep one cousin connection the household already practices."
         },
         {
-          "pillar": "Service (Military and Civic)",
+          "pillar": "Service",
           "history_shows": "Arthur Mercer helped neighbors in the 1936 freeze and served as a volunteer fire captain. Walter Mercer served as a Navy radioman and later taught neighborhood children to fix a bicycle chain. Military service is part of Walter's story; it is not required of anyone.",
           "carry_forward": "Build things that last and show up first when a neighbor needs a hand.",
           "next_step": "At the Spring Family Service Day, do one hands-on act of service together."
