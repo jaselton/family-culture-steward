@@ -1,29 +1,27 @@
 {
   "family_name": "Mercer Family",
   "as_of_date": "2026-12-26",
-  "lineage_summary": {
-    "total_entries": 14,
-    "generations_covered": 5,
-    "grades": {
-      "Proven": 3,
-      "Probable": 1,
-      "Unverified": 9,
-      "Disproved": 1
-    },
-    "verification_rate": 0.2857
-  },
-  "cousin_network_summary": {
-    "total_living_kin": 6,
-    "outreach_status": {
-      "CURRENT": 3,
-      "DUE SOON": 1,
-      "OVERDUE": 2
-    },
-    "health_score": 0.5,
-    "overdue_contacts": [
-      "Caleb Mercer",
-      "Owen Mercer"
-    ]
+  "legacy_summary": {
+    "highest_authority": "(Name the highest authority this family answers to.)",
+    "order_when_priorities_conflict": [
+      "The family's highest authority and standard",
+      "Duty to family, neighbors, and country",
+      "Work, wealth, and enterprise, which serve the first two"
+    ],
+    "pillars_defined": 5,
+    "pillar_names": [
+      "Faith & Character",
+      "Service & Craftsmanship",
+      "Physical Grit",
+      "Intellectual Ambition",
+      "Extended Kinship"
+    ],
+    "co_stewards": 2,
+    "children_tracked": 2,
+    "legacy_model": "blended",
+    "allied_households": 2,
+    "patrimony_holdings": 0,
+    "formation_support_entries": 0
   },
   "culture_summary": {
     "pillars_defined": 5,
@@ -45,37 +43,62 @@
     "has_marriage_formation_standards": true,
     "allied_households": 2
   },
+  "cousin_network_summary": {
+    "total_living_kin": 6,
+    "outreach_status": {
+      "CURRENT": 3,
+      "DUE SOON": 1,
+      "OVERDUE": 2
+    },
+    "health_score": 0.5,
+    "overdue_contacts": [
+      "Caleb Mercer",
+      "Owen Mercer"
+    ]
+  },
+  "lineage_summary": {
+    "total_entries": 14,
+    "generations_covered": 5,
+    "grades": {
+      "Proven": 3,
+      "Probable": 1,
+      "Unverified": 9,
+      "Disproved": 1
+    },
+    "verification_rate": 0.2857
+  },
   "outputs": {
-    "workbook_xlsx": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_family_steward.xlsx",
-    "charter_docx": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_family_charter_and_stories.docx",
-    "charter_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_family_charter_and_stories.md",
-    "calendar_ics": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_family_heritage.ics",
-    "summary_json": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_summary.json",
-    "archive_dir": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive",
+    "workbook_xlsx": "../../mercer_family_family_steward.xlsx",
+    "charter_docx": "../../mercer_family_family_charter_and_stories.docx",
+    "charter_md": "../../mercer_family_family_charter_and_stories.md",
+    "calendar_ics": "../../mercer_family_family_heritage.ics",
+    "summary_json": "../../mercer_family_summary.json",
+    "archive_dir": "..",
     "archive_files": {
-      "archive_dir": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive",
-      "readme_next_steward": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md",
-      "charter_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/charter/mercer_family_family_charter.md",
-      "charter_docx": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/charter/mercer_family_family_charter.docx",
-      "rites_playbook_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/rites_of_passage_playbook.md",
-      "alliance_house_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/alliance_house_and_marriage_formation.md",
-      "drift_and_collapse_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/drift_audit_and_collapse_ledger.md",
-      "do_you_know_20_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/do_you_know_20_questions.md",
-      "co_steward_retreat_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/co_steward_retreat_agenda.md",
-      "house_book_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/chronicle/2026/house_book_2026.md",
-      "house_book_docx": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/chronicle/2026/house_book_2026.docx",
-      "verification_guardrails_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/lineage/verification_guardrails.md",
-      "allied_houses_readme_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/houses/README-ALLIED-HOUSES.md",
+      "archive_dir": "..",
+      "readme_next_steward": "../README-FOR-THE-NEXT-STEWARD.md",
+      "charter_md": "../charter/mercer_family_family_charter.md",
+      "charter_docx": "../charter/mercer_family_family_charter.docx",
+      "rites_playbook_md": "../rituals/rites_of_passage_playbook.md",
+      "alliance_house_md": "../rituals/alliance_house_and_marriage_formation.md",
+      "drift_and_collapse_md": "../rituals/drift_audit_and_collapse_ledger.md",
+      "do_you_know_20_md": "../rituals/do_you_know_20_questions.md",
+      "co_steward_retreat_md": "../rituals/co_steward_retreat_agenda.md",
+      "house_book_md": "../chronicle/2026/house_book_2026.md",
+      "house_book_docx": "../chronicle/2026/house_book_2026.docx",
+      "verification_guardrails_md": "verification_guardrails.md",
+      "allied_houses_readme_md": "../houses/README-ALLIED-HOUSES.md",
       "allied_house_dirs": [
-        "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/houses/clara_mercer_s_future_family_formation",
-        "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/houses/owen_mercer_s_future_family_formation"
+        "../houses/clara_mercer_s_future_family_formation",
+        "../houses/owen_mercer_s_future_family_formation"
       ],
-      "patrimony_guide_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/patrimony_and_stewardship_guide.md",
-      "prayer_ledger_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/family_prayer_and_gratitude_ledger.md",
-      "reading_canon_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/reading_canon_by_age.md",
-      "co_steward_review_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/rituals/co_steward_10min_review.md",
-      "sealed_letters_prompts_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/chronicle/2026/letters/sealed_letters_prompts_2026.md",
-      "courtship_interview_guide_md": "/workspace/family-culture-steward/tests/validation_outputs/mercer_full/mercer_family_archive/chronicle/2026/courtship_interview_guide.md"
+      "patrimony_guide_md": "../rituals/patrimony_and_stewardship_guide.md",
+      "prayer_ledger_md": "../rituals/family_prayer_and_gratitude_ledger.md",
+      "reading_canon_md": "../rituals/reading_canon_by_age.md",
+      "co_steward_review_md": "../rituals/co_steward_10min_review.md",
+      "sealed_letters_prompts_md": "../chronicle/2026/letters/sealed_letters_prompts_2026.md",
+      "courtship_interview_guide_md": "../chronicle/2026/courtship_interview_guide.md"
     }
-  }
+  },
+  "outputs_path_note": "Paths are relative to the folder containing this summary file."
 }

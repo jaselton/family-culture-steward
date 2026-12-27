@@ -19,6 +19,13 @@
 - **Hollow Ritual Cut:** Over-scheduled weeknight study checklists that felt like homework.
 - **Comfort Softening Our Edge:** Passive weekend screen time replacing outdoor work.
 - **Next Year Focus:** Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls.
+- **Where this year did comfort, status, or capability overrule the family's highest standard?** (Answer together at the annual Drift Audit.)
+
+## Beyond the Household (Local & Private)
+*Local and private. Keep this section inside the household archive and do not publish it.*
+- **Church, Civic Body, or Service Commitment:** (Name the church, civic body, or service commitment this household belongs to.)
+- **Other Families We Serve Alongside:** (Name the other families this household serves alongside.)
+- **Shared Service Commitment:** (Name one shared service commitment, if any.)
 
 ## Sealed Letters
 Store dated annual letters from co-stewards to each other and each child in `chronicle/2026/letters/`.

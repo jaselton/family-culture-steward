@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v6)
+# Family Culture & Heritage Steward (v7)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -64,7 +64,7 @@ mercer_family_archive/
   charter/   rituals/   houses/   chronicle/2026/house_book_2026.docx   lineage/
 ```
 
-The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v6 release](https://github.com/jaselton/family-culture-steward/releases/tag/v6) has them attached for download without Python.
+The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v7 release](https://github.com/jaselton/family-culture-steward/releases/tag/v7) has them attached for download without Python.
 
 **Start here to browse:** [`examples/mercer_demo/`](examples/mercer_demo/) holds the charter and story book, the 8-tab workbook, the calendar, and the full archive folder. Open `mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md` first.
 
@@ -107,19 +107,19 @@ python3 engine/family_culture_engine.py \
 ```text
 docs/images/                        # Preview images used at the top of this README
 engine/
-  family_culture_engine.py          # Clean-room v6 CLI engine (zero hardcoded family data)
+  family_culture_engine.py          # Clean-room v7 CLI engine (zero hardcoded family data)
 bot_package/
   profile.md                        # Bot profile description
   heritage-getting-started.md       # Skill 1: First-run onboarding (ancestry handoff check + Co-Steward)
   heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
   heritage-lineage-vetter.md        # Skill 3: Supporting step: primary-source lineage vetting & grading
   heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
-  heritage-legacy-architecture.md   # Skill 5 (v6): 100-year archive, Rites, Drift Audit & House Book
+  heritage-legacy-architecture.md   # Skill 5 (v7): 100-year archive, Rites, Drift Audit & House Book
 tests/
   fixtures/                         # Fictional demo families only (Mercer & Oakridge)
   run_validation.py                 # 8-tab LibreOffice formula recalc + archive + .ics/.docx validator
 examples/
-  mercer_demo/                      # Pre-generated fictional Mercer Family v6 sample outputs
+  mercer_demo/                      # Pre-generated fictional Mercer Family v7 sample outputs
 ```
 
 ## Validation
@@ -145,6 +145,14 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v7 — Order of Authority, Restraint & Duty, and Legacy-First Outputs
+- **Order of Authority above the pillars:** The Family Charter now opens its standards with an Order of Authority: the highest authority the family answers to, and the order used when priorities conflict. The public default is an open prompt for the family to name its highest authority. The Annual Drift Audit adds one question: *Where this year did comfort, status, or capability overrule the family's highest standard?*
+- **Restraint & Duty:** Each rite of passage carries a restraint-and-duty element (new `Restraint & Duty (v7)` column in `Rites & Pace Tracker`, plus a section in `rites_of_passage_playbook.md`). The marriage standards gain a restraint-and-duty order. Each patrimony and formation-support entry can carry a stated purpose and a prepared steward (new columns on `Patrimony & Household Ledger`). The zero-strings gift rules are unchanged, and money cells stay blank.
+- **Beyond the Household:** The Annual House Book ends with a short section for the church, civic body, or service commitment the household belongs to and the other families it serves alongside, marked **local and private**.
+- **Optional and backward compatible:** New family JSON fields `order_of_authority`, `rite_restraint_and_duty`, `marriage_restraint_and_duty`, `beyond_the_household`, `drift_audit.highest_standard_overruled`, and per-entry `purpose` / `prepared_steward`. Existing family files run unchanged.
+- **Legacy ahead of ancestry:** Workbook tabs are now ordered `Family Dashboard`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Annual Family Calendar`, `Cousin & Kin Network`, `Lineage Evidence Ledger`, `Methodology & Privacy Guide`. The Dashboard opens with the legacy sections and places `LINEAGE & EVIDENCE HEALTH` below them as the supporting check. `summary.json` lists `legacy_summary` before `lineage_summary` (keys unchanged) and records output paths relative to its own folder instead of absolute local paths. The charter file names are unchanged; the document heading now reads as a living legacy charter.
+- **Archive README:** Fixed the stale "7-tab" label (the workbook has 8 tabs) and listed the v6 living-household modules and the v7 additions.
 
 ### v6 — Patrimony, Stewardship & Living Household OS
 - **Tab 8: `Patrimony & Household Ledger` (Planning Tool Only — Not Legal or Tax Advice):** Live-formula Patrimony vs. Liquid-Cash Audit (all dollar figures intentionally blank by default) + the **3-Mode Zero-Strings Reconciliation Protocol** (*Clean Gift*, *Arm's-Length Deal*, *Shared Mother-House Patrimony*).

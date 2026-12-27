@@ -1,8 +1,13 @@
-# Mercer Family — Family Charter & Ancestor Story Book
+# Mercer Family — Family Legacy Charter & Story Book
 
 > *“Steady hands, open tables, and roots that hold in any wind.”*
 
 **Mission:** The Mercer Family builds a multi-generational home culture grounded in faith, practical craftsmanship, civic service, physical endurance, and lifelong kinship across every cousin branch.
+
+## Order of Authority (Above the Pillars)
+
+- **Highest authority we answer to:** (Name the highest authority this family answers to.)
+- **When priorities conflict:** 1. The family's highest authority and standard  >  2. Duty to family, neighbors, and country  >  3. Work, wealth, and enterprise, which serve the first two
 
 ## Core Pillars & Shared Standards
 
@@ -53,6 +58,13 @@ At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse co
 ### Multi-Surname Clan Anchors
 - Welcome 'Mercer' as a family middle name for grandchildren where desired, never demanded.
 - Unite cousins across surnames through the Annual Mother-House Gathering, Annual House Book, and portable digital archive.
+
+## Marriage Standards — Restraint & Duty
+
+1. Look first at faith and character under pressure.
+2. Then at loyalty and willingness to serve family and community.
+3. Then at the ability to work and build. Credentials or income alone do not qualify.
+4. Welcome a spouse who meets this standard as an ally who leads their own household.
 
 ## Quarterly Extended-Family Digest Template
 

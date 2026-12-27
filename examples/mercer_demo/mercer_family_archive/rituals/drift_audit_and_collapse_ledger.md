@@ -7,6 +7,7 @@ Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% 
 2. **One Hollow Ritual Cut This Year:** Over-scheduled weeknight study checklists that felt like homework.
 3. **One Current Comfort Softening Our Edge:** Passive weekend screen time replacing outdoor work.
 4. **Primary Focus for Next Year:** Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls.
+5. **Where this year did comfort, status, or capability overrule the family's highest standard?** (Answer together at the annual Drift Audit.)
 
 ---
 

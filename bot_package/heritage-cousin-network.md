@@ -23,7 +23,7 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
 
 ### What the Engine Produces
 1. **`<slug>_family_steward.xlsx`** — 8-tab live-formula workbook:
-   - `Family Dashboard`: Live cross-sheet KPIs (lineage verification rate, generations covered, living kin tracked, `CURRENT` / `DUE SOON` / `OVERDUE` counts, Kin Network Health Score).
+   - `Family Dashboard`: Live cross-sheet KPIs, legacy sections first (order of authority, standards, rites, patrimony, kin), with lineage verification rate and generations covered below them as the supporting check.
    - `Lineage Evidence Ledger`: Ancestor-by-ancestor primary-source grading.
    - `Cousin & Kin Network`: Extended-family directory by branch with live Excel formulas for `Days Since Contact` and `Outreach Status` (`CURRENT`, `DUE SOON`, `OVERDUE`).
    - `Annual Family Calendar`: Chronological birthdays, weddings, ancestor anniversaries, traditions, and reunions.

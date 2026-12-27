@@ -22,3 +22,10 @@ The tension between wanting to reward stewardship and refusing to control marrie
 ## 3. Using Tab 8 (Patrimony & Household Ledger)
 - All monetary columns in the workbook default to **blank** so no real family figures are ever guessed or exposed.
 - Review once a year at the Co-Steward Retreat to audit your Patrimony Share (%) and confirm every planned support row has an explicit Mode (1, 2, or 3).
+
+## 4. A Stated Purpose and a Prepared Steward for Each Entry (v7)
+Holdings are held in trust for formation and service, not as a score of wealth. In the Patrimony & Household Ledger, columns **Stated Purpose (v7)** and **Prepared Steward (v7)** tie each entry to:
+- **Stated purpose:** what this holding is for (for example, forming the next household, a productive enterprise, a place to gather, or local generosity).
+- **Prepared steward:** the person being prepared to carry it, and how they are being trained before any handoff.
+
+Favor what equips the next household to build and serve over passive wealth. The zero-strings gift rules in Section 2 are unchanged: purpose is decided up front, and once a clean gift is given it carries no strings. All money cells stay blank until filled privately.

@@ -46,3 +46,11 @@
 |---|---|---|---|---|---|---|
 | Clara Mercer's Future Family Formation | Clara Mercer & Future Spouse | TBD (Allied Surname) | Future Formation | 2037+ | `houses/clara_mercer_s_future_family_formation/` | Age 12 Threshold (2027), Age 16 Courtship/Vetting Standards (2031), Age 21 Alliance Readiness (2036). |
 | Owen Mercer's Future Family Formation | Owen Mercer & Future Spouse | Mercer (or Allied Branch) | Future Formation | 2041+ | `houses/owen_mercer_s_future_family_formation/` | Age 12 Threshold (2031), Age 16 Courtship/Vetting Standards (2035), Age 21 Alliance Readiness (2040). |
+
+## 10. Marriage Standards — Restraint & Duty (v7)
+How a prospective spouse is weighed, in order:
+
+1. Look first at faith and character under pressure.
+2. Then at loyalty and willingness to serve family and community.
+3. Then at the ability to work and build. Credentials or income alone do not qualify.
+4. Welcome a spouse who meets this standard as an ally who leads their own household.

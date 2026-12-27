@@ -14,7 +14,8 @@ Guide the user (and their co-steward, if building together) to lock in:
 1. **Co-Steward Covenant Anchor (Optional, Recommended)** — One crisp sentence putting marriage/partnership alignment ahead of rules, calendars, or finances.
 2. **Family Motto** — One memorable sentence (8–15 words) that a 10-year-old can recite from memory.
 3. **Mission Statement** — 2–3 plain sentences explaining why the family exists and what it passes down.
-4. **3 to 5 Core Pillars** — For each pillar, define:
+4. **Order of Authority (v7, above the pillars)** — Ask the family to name the highest authority it answers to, in its own words (the default output leaves this as an open prompt). Then agree the order used when priorities conflict. A common starting order is: the family's highest authority and standard first, then duty to family, neighbors, and country, then work, wealth, and enterprise, which serve the first two. Store it as the optional `order_of_authority` field (`highest_authority`, `order`, optional `statement`). The engine prints it at the top of the Charter, above the pillars. Standing comes from living under that standard, not from a surname or pedigree.
+5. **3 to 5 Core Pillars** — For each pillar, define:
    - **Core Standard** (1 crisp sentence in active voice)
    - **Weekly / Daily Practice** (a concrete habit anchored to existing rhythms—avoid adding unnecessary weeknight friction)
    - **Annual Tradition** (part of the family's **5 Non-Negotiable Annual Dates**)

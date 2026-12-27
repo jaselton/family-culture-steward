@@ -15,6 +15,7 @@ Zero hardcoded family data. 100% generic and brand-neutral.
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import json
 import re
@@ -85,6 +86,130 @@ def get_rite_milestones(legacy_model: str) -> List[Tuple[int, str, str]]:
             (30, "Pace Check — Multi-Surname Clan Stewardship", "Stewardship review: uniting cousins across allied surnames, contributing to the Annual House Book, and mentoring the next generation."),
         ]
     return list(DEFAULT_RITE_MILESTONES)
+
+# ---------------------------------------------------------------------------
+# v7: Order of Authority, Restraint & Duty, Beyond the Household
+# All v7 inputs are optional family JSON fields; missing fields fall back to
+# plain open prompts so existing inputs keep running unchanged.
+# ---------------------------------------------------------------------------
+V7_AUTHORITY_PROMPT = "(Name the highest authority this family answers to.)"
+V7_DEFAULT_CONFLICT_ORDER: List[str] = [
+    "The family's highest authority and standard",
+    "Duty to family, neighbors, and country",
+    "Work, wealth, and enterprise, which serve the first two",
+]
+V7_DRIFT_QUESTION = (
+    "Where this year did comfort, status, or capability overrule the family's highest standard?"
+)
+V7_DRIFT_ANSWER_PROMPT = "(Answer together at the annual Drift Audit.)"
+
+DEFAULT_RITE_RESTRAINT_AND_DUTY: Dict[int, str] = {
+    7: "Keep a small promise and finish one household duty.",
+    12: "Keep a promise that costs something.",
+    16: "Take on a real service or civic duty alongside the achievement.",
+    18: "Accept the duty that comes with adult responsibility, and name one advantage you would refuse if it broke the family's highest standard.",
+    21: "Receive what is handed over together with the duty attached to it, and say where you would refuse an advantage that breaks the family's standard.",
+    25: "Build and serve a new household without entitlement, and honor that household's own leadership.",
+    30: "Keep the duty that comes with what you steward, and mentor the next generation.",
+}
+RITE_RESTRAINT_FALLBACK = "(Name the restraint and duty that belong with this rite.)"
+
+DEFAULT_MARRIAGE_RESTRAINT_AND_DUTY: List[str] = [
+    "Look first at faith and character under pressure.",
+    "Then at loyalty and willingness to serve family and community.",
+    "Then at the ability to work and build. Credentials or income alone do not qualify.",
+    "Welcome a spouse who meets this standard as an ally who leads their own household.",
+]
+
+V7_PURPOSE_PROMPT = "(State the purpose of this holding.)"
+V7_STEWARD_PROMPT = "(Name the prepared steward.)"
+V7_BEYOND_CHURCH_PROMPT = "(Name the church, civic body, or service commitment this household belongs to.)"
+V7_BEYOND_FAMILIES_PROMPT = "(Name the other families this household serves alongside.)"
+V7_BEYOND_SERVICE_PROMPT = "(Name one shared service commitment, if any.)"
+V7_BEYOND_PRIVACY_NOTE = "Local and private. Keep this section inside the household archive and do not publish it."
+
+
+def _as_text_list(value: Any) -> List[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, (list, tuple)):
+        return [str(v).strip() for v in value if str(v).strip()]
+    return [str(value).strip()]
+
+
+def get_order_of_authority(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Return the family's order-of-authority statement (v7), with open-prompt defaults."""
+    cfg = data.get("order_of_authority") or {}
+    if isinstance(cfg, str):
+        cfg = {"statement": cfg}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    highest = str(cfg.get("highest_authority") or "").strip() or V7_AUTHORITY_PROMPT
+    order = _as_text_list(cfg.get("order") or cfg.get("conflict_order"))
+    if not order:
+        order = list(V7_DEFAULT_CONFLICT_ORDER)
+    statement = str(cfg.get("statement") or "").strip()
+    if not statement:
+        numbered = "; ".join(f"{i}. {item}" for i, item in enumerate(order, start=1))
+        statement = f"This family answers to: {highest}. When priorities conflict, the order is: {numbered}."
+    return {"highest_authority": highest, "order": order, "statement": statement}
+
+
+def get_rite_restraint(data: Dict[str, Any], age: int) -> str:
+    """Return the restraint-and-duty element for a rite age (v7)."""
+    custom = data.get("rite_restraint_and_duty") or {}
+    if isinstance(custom, list):
+        for item in custom:
+            if isinstance(item, dict):
+                try:
+                    if int(item.get("age") or 0) == int(age) and item.get("restraint_and_duty"):
+                        return str(item["restraint_and_duty"]).strip()
+                except (TypeError, ValueError):
+                    continue
+    elif isinstance(custom, dict):
+        val = custom.get(str(age), custom.get(age))
+        if isinstance(val, dict):
+            val = val.get("restraint_and_duty")
+        if val:
+            return str(val).strip()
+    return DEFAULT_RITE_RESTRAINT_AND_DUTY.get(int(age), RITE_RESTRAINT_FALLBACK)
+
+
+def get_marriage_restraint(data: Dict[str, Any]) -> List[str]:
+    """Return the restraint-and-duty order used in the marriage standards (v7)."""
+    custom = _as_text_list(data.get("marriage_restraint_and_duty"))
+    if not custom:
+        mfs = data.get("marriage_and_formation_standards") or {}
+        if isinstance(mfs, dict):
+            custom = _as_text_list(mfs.get("restraint_and_duty"))
+    return custom or list(DEFAULT_MARRIAGE_RESTRAINT_AND_DUTY)
+
+
+def get_drift_authority_answer(data: Dict[str, Any]) -> str:
+    drift = data.get("drift_audit") or {}
+    ans = str(drift.get("highest_standard_overruled") or "").strip() if isinstance(drift, dict) else ""
+    return ans or V7_DRIFT_ANSWER_PROMPT
+
+
+def get_beyond_household(data: Dict[str, Any]) -> Dict[str, str]:
+    """Return the local, private 'Beyond the Household' House Book section (v7)."""
+    cfg = data.get("beyond_the_household") or {}
+    if isinstance(cfg, str):
+        cfg = {"church_civic_or_service": cfg}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    church = "; ".join(_as_text_list(cfg.get("church_civic_or_service") or cfg.get("church"))) or V7_BEYOND_CHURCH_PROMPT
+    families = "; ".join(_as_text_list(cfg.get("families_served_alongside"))) or V7_BEYOND_FAMILIES_PROMPT
+    shared = "; ".join(_as_text_list(cfg.get("shared_service_commitment"))) or V7_BEYOND_SERVICE_PROMPT
+    note = str(cfg.get("privacy_note") or "").strip() or V7_BEYOND_PRIVACY_NOTE
+    return {
+        "church_civic_or_service": church,
+        "families_served_alongside": families,
+        "shared_service_commitment": shared,
+        "privacy_note": note,
+    }
 
 MONTH_MAP = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
@@ -336,6 +461,11 @@ def merge_family_data(
         "prayer_ledger": {},
         "co_steward_review": {},
         "sealed_letters": {},
+        # v7 optional order of authority, restraint & duty, and beyond-the-household fields
+        "order_of_authority": {},
+        "rite_restraint_and_duty": {},
+        "marriage_restraint_and_duty": [],
+        "beyond_the_household": {},
     }
 
     if json_path and json_path.exists():
@@ -345,6 +475,7 @@ def merge_family_data(
             "family_name", "motto", "mission", "reunion_next",
             "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
             "patrimony_ledger", "prayer_ledger", "co_steward_review", "sealed_letters",
+            "order_of_authority", "rite_restraint_and_duty", "beyond_the_household",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -354,7 +485,7 @@ def merge_family_data(
             "lineage", "cousins", "calendar_events", "pillars", "stories",
             "co_stewards", "non_negotiable_dates", "children",
             "collapse_ledger", "chronicle_entries", "verification_guardrails",
-            "allied_households", "reading_canon",
+            "allied_households", "reading_canon", "marriage_restraint_and_duty",
         ):
             if loaded.get(key):
                 data[key] = list(loaded[key])
@@ -837,7 +968,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     _style_banner(
         ws_pillars, len(pil_headers),
         f"{family_name} — Family Standards & Traditions",
-        "Build a family culture, not just a family tree. Concrete practices that turn values into generational habits.",
+        "Order of authority (above the pillars): " + get_order_of_authority(data)["statement"],
     )
     for col_idx, h in enumerate(pil_headers, start=1):
         c = ws_pillars.cell(row=4, column=col_idx, value=h)
@@ -882,6 +1013,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         "Child Name", "Birth Year", "Current Age", "Milestone Age",
         "Rite / Pace Check", "Target Year", "Years Until", "Status",
         "Milestone Focus & Notes",
+        "Restraint & Duty (v7)",
     ]
     _style_banner(
         ws_rites, len(rites_headers),
@@ -900,7 +1032,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         custom_note = str(ch.get("notes", "")).strip()
         for m_age, m_title, m_focus in get_rite_milestones(str(data.get("legacy_model", "blended"))):
             note_txt = m_focus if not custom_note else (f"{m_focus} ({custom_note})" if m_age == 7 else m_focus)
-            rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt))
+            rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt, get_rite_restraint(data, m_age)))
     rites_entries.sort(key=lambda x: (x[0], x[1], x[3]))
 
     rites_hdr_row = 6
@@ -944,7 +1076,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_rites.row_dimensions[rites_hdr_row].height = 24
 
     if rites_entries:
-        for idx, (_ty, cname, byear_i, m_age, m_title, m_focus) in enumerate(rites_entries):
+        for idx, (_ty, cname, byear_i, m_age, m_title, m_focus, m_restraint) in enumerate(rites_entries):
             r = rites_start + idx
             fill = zebra if idx % 2 == 1 else white_fill
             vals = [
@@ -957,6 +1089,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
                 f"=F{r}-YEAR('Family Dashboard'!$B$4)",
                 f"=IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\"))",
                 m_focus,
+                m_restraint,
             ]
             for col_idx, v in enumerate(vals, start=1):
                 cell = ws_rites.cell(row=r, column=col_idx, value=v)
@@ -985,6 +1118,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             f"=IF(ISNUMBER(F{r}),F{r}-YEAR('Family Dashboard'!$B$4),\"\")",
             f"=IF(ISNUMBER(G{r}),IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\")),\"\")",
             "Add children: [{name, birth_year}] to your family JSON to activate live milestone tracking.",
+            "Each rite also carries a restraint-and-duty element (see rites_of_passage_playbook.md).",
         ]
         for col_idx, v in enumerate(vals, start=1):
             cell = ws_rites.cell(row=r, column=col_idx, value=v)
@@ -995,11 +1129,12 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ws_rites.row_dimensions[r].height = 26
 
     ws_rites.freeze_panes = "A7"
-    ws_rites.auto_filter.ref = f"A6:I{rites_end}"
+    ws_rites.auto_filter.ref = f"A6:J{rites_end}"
     _auto_fit(ws_rites, min_width=12, max_width=46)
     ws_rites.column_dimensions["A"].width = 22
     ws_rites.column_dimensions["E"].width = 30
     ws_rites.column_dimensions["I"].width = 48
+    ws_rites.column_dimensions["J"].width = 44
 
     # ------------------------------------------------------------------
     # Tab 7: Methodology & Privacy Guide
@@ -1056,155 +1191,6 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_guide.column_dimensions["C"].width = 88
 
     # ------------------------------------------------------------------
-    # Tab 1: Family Dashboard (Live Cross-Sheet Formulas)
-    # ------------------------------------------------------------------
-    _style_banner(
-        ws_dash, 4,
-        f"{family_name} — Family Culture & Heritage Dashboard",
-        f"Motto: {data['motto']}",
-    )
-
-    ws_dash.cell(row=4, column=1, value="As-Of Date").font = bold_font
-    c_asof = ws_dash.cell(row=4, column=2, value=as_of)
-    c_asof.number_format = "yyyy-mm-dd"
-    c_asof.font = bold_font
-    c_asof.alignment = Alignment(horizontal="center", vertical="center")
-    c_asof.fill = PatternFill("solid", fgColor=CREAM_HEX)
-    c_asof.border = thin
-    ws_dash.cell(row=4, column=3, value="Live Reference Date for Outreach Cadence").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-    ws_dash.row_dimensions[4].height = 22
-
-    ws_dash.merge_cells("A6:D6")
-    s1 = ws_dash.cell(row=6, column=1, value="LINEAGE & EVIDENCE HEALTH")
-    s1.font = hdr_font
-    s1.fill = hdr_fill
-    s1.alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[6].height = 22
-
-    lin_kpis = [
-        ("Total Lineage Entries", f"=COUNTA('Lineage Evidence Ledger'!B{lin_start}:B{lin_end})", "0", "Ancestors & family members in evidence ledger"),
-        ("Proven Links (Direct Primary Source)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Proven\")", "0", "Backed by Tier 1-2 original or derivative records"),
-        ("Probable Links (Indirect Agreement)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Probable\")", "0", "Supported by 2+ independent indirect sources"),
-        ("Unverified Links (Research Queue)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Unverified\")", "0", "Leads only — do not teach as proven fact"),
-        ("Disproved Claims Flagged", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Disproved\")", "0", "Contradicted by higher-grade primary source"),
-        ("Lineage Verification Rate (Proven + Probable)", "=IF(B7=0,0,(B8+B9)/B7)", "0.0%", "Share of ledger backed by primary or corroborating records"),
-        ("Generations Covered", f"=IF(COUNT('Lineage Evidence Ledger'!C{lin_start}:C{lin_end})=0,0,MAX('Lineage Evidence Ledger'!C{lin_start}:C{lin_end}))", "0", "Highest generation number tracked in ledger"),
-    ]
-    for offset, (label, formula, num_fmt, note) in enumerate(lin_kpis):
-        r = 7 + offset
-        fill = zebra if offset % 2 == 1 else white_fill
-        c_l = ws_dash.cell(row=r, column=1, value=label)
-        c_v = ws_dash.cell(row=r, column=2, value=formula)
-        c_n = ws_dash.cell(row=r, column=3, value=note)
-        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        c_l.font = bold_font if offset in (0, 5) else body_font
-        c_v.font = bold_font
-        c_v.number_format = num_fmt
-        c_v.alignment = Alignment(horizontal="center", vertical="center")
-        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-        for col_i in range(1, 5):
-            cell = ws_dash.cell(row=r, column=col_i)
-            cell.fill = fill
-            cell.border = thin
-        ws_dash.row_dimensions[r].height = 22
-
-    ws_dash.merge_cells("A15:D15")
-    s2 = ws_dash.cell(row=15, column=1, value="EXTENDED FAMILY & COUSIN NETWORK")
-    s2.font = hdr_font
-    s2.fill = subhdr_fill
-    s2.alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[15].height = 22
-
-    kin_kpis = [
-        ("Living Kin & Cousins Tracked", f"=COUNTA('Cousin & Kin Network'!B{kin_start}:B{kin_end})", "0", "Extended family members in outreach directory"),
-        ("Current Contacts (On Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"CURRENT\")", "0", "Contacted within target cadence"),
-        ("Due Soon (>= 80% of Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"DUE SOON\")", "0", "Reach out in the next 1-2 weeks"),
-        ("Overdue Contacts (Action Needed)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"OVERDUE\")", "0", "Past target cadence — schedule a call or note"),
-        ("Kin Network Health Score", "=IF(B16=0,1,B17/B16)", "0.0%", "Percentage of living kin currently on cadence"),
-        ("Average Days Since Last Contact", f"=IF(COUNT('Cousin & Kin Network'!I{kin_start}:I{kin_end})=0,0,AVERAGE('Cousin & Kin Network'!I{kin_start}:I{kin_end}))", "0.0", "Mean days elapsed across tracked kin"),
-    ]
-    for offset, (label, formula, num_fmt, note) in enumerate(kin_kpis):
-        r = 16 + offset
-        fill = zebra if offset % 2 == 1 else white_fill
-        c_l = ws_dash.cell(row=r, column=1, value=label)
-        c_v = ws_dash.cell(row=r, column=2, value=formula)
-        c_n = ws_dash.cell(row=r, column=3, value=note)
-        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        c_l.font = bold_font if offset in (0, 4) else body_font
-        c_v.font = bold_font
-        c_v.number_format = num_fmt
-        c_v.alignment = Alignment(horizontal="center", vertical="center")
-        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-        for col_i in range(1, 5):
-            cell = ws_dash.cell(row=r, column=col_i)
-            cell.fill = fill
-            cell.border = thin
-        ws_dash.row_dimensions[r].height = 22
-
-    ws_dash.merge_cells("A23:D23")
-    s3 = ws_dash.cell(row=23, column=1, value="CULTURE, STANDARDS & ANNUAL RHYTHM")
-    s3.font = hdr_font
-    s3.fill = hdr_fill
-    s3.alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[23].height = 22
-
-    cult_kpis = [
-        ("Annual Calendar Events", f"=COUNTA('Annual Family Calendar'!D{cal_start}:D{cal_end})", "0", "Birthdays, ancestor anniversaries, traditions & reunions"),
-        ("Ancestor Anniversaries ('On This Day')", f"=COUNTIF('Annual Family Calendar'!C{cal_start}:C{cal_end},\"Ancestor Anniversary\")", "0", "Calendar moments to tell living ancestor stories"),
-        ("Core Family Pillars Defined", f"=COUNTA('Family Standards & Traditions'!A{pil_start}:A{pil_end})", "0", "Shared standards passed down across generations"),
-        ("Overall Culture Readiness", "=IF(AND(B24>0,B26>0,B16>=0),\"ACTIVE\",\"STARTER\")", "@", "ACTIVE once standards and calendar rhythm are populated"),
-    ]
-    for offset, (label, formula, num_fmt, note) in enumerate(cult_kpis):
-        r = 24 + offset
-        fill = zebra if offset % 2 == 1 else white_fill
-        c_l = ws_dash.cell(row=r, column=1, value=label)
-        c_v = ws_dash.cell(row=r, column=2, value=formula)
-        c_n = ws_dash.cell(row=r, column=3, value=note)
-        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        c_l.font = body_font
-        c_v.font = bold_font
-        if num_fmt != "@":
-            c_v.number_format = num_fmt
-        c_v.alignment = Alignment(horizontal="center", vertical="center")
-        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-        for col_i in range(1, 5):
-            cell = ws_dash.cell(row=r, column=col_i)
-            cell.fill = fill
-            cell.border = thin
-        ws_dash.row_dimensions[r].height = 22
-
-    ws_dash.merge_cells("A29:D29")
-    s4 = ws_dash.cell(row=29, column=1, value="RITES OF PASSAGE & PACE TRACKER")
-    s4.font = hdr_font
-    s4.fill = hdr_fill
-    s4.alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[29].height = 22
-
-    rites_kpis = [
-        ("Completed Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"COMPLETED\")", "0", "Rites and Pace Checks already completed"),
-        ("Active Milestones (<= 1 Year)", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"ACTIVE\")", "0", "Milestones occurring this year or next"),
-        ("Upcoming Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"UPCOMING\")", "0", "Future age-tiered rites scheduled ahead"),
-        ("Next Milestone Target Year", "='Rites & Pace Tracker'!H4", "0", "Earliest upcoming or active milestone year across tracked children"),
-    ]
-    for offset, (label, formula, num_fmt, note) in enumerate(rites_kpis):
-        r = 30 + offset
-        fill = zebra if offset % 2 == 1 else white_fill
-        c_l = ws_dash.cell(row=r, column=1, value=label)
-        c_v = ws_dash.cell(row=r, column=2, value=formula)
-        c_n = ws_dash.cell(row=r, column=3, value=note)
-        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        c_l.font = body_font
-        c_v.font = bold_font
-        c_v.number_format = num_fmt
-        c_v.alignment = Alignment(horizontal="center", vertical="center")
-        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-        for col_i in range(1, 5):
-            cell = ws_dash.cell(row=r, column=col_i)
-            cell.fill = fill
-            cell.border = thin
-        ws_dash.row_dimensions[r].height = 22
-
-    # ------------------------------------------------------------------
     # Tab 8: Patrimony & Household Ledger (v6 — Blank Values by Default)
     # ------------------------------------------------------------------
     pat_cfg = data.get("patrimony_ledger") or {}
@@ -1216,6 +1202,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         "ID", "Asset / Holding", "Asset Class",
         "Estimated Value (Blank Until Filled)", "Annual Stewardship Role",
         "Target Branch / Ownership", "Notes",
+        "Stated Purpose (v7)", "Prepared Steward (v7)",
     ]
     _style_banner(
         ws_patrimony, len(pat_headers),
@@ -1223,7 +1210,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         pat_disclaimer,
     )
 
-    ws_patrimony.merge_cells("A4:G4")
+    ws_patrimony.merge_cells("A4:I4")
     sec_a = ws_patrimony.cell(row=4, column=1, value="SECTION A: PATRIMONY VS. LIQUID-CASH AUDIT (Productive/Durable Assets vs. Consumable Liquidity)")
     sec_a.font = hdr_font
     sec_a.fill = subhdr_fill
@@ -1258,6 +1245,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             h_item.get("role", ""),
             h_item.get("target_owner", ""),
             h_item.get("notes", ""),
+            str(h_item.get("purpose") or h_item.get("stated_purpose") or "").strip() or V7_PURPOSE_PROMPT,
+            str(h_item.get("prepared_steward") or "").strip() or V7_STEWARD_PROMPT,
         ]
         fill = zebra if idx_h % 2 == 1 else white_fill
         for col_idx, val in enumerate(row_vals, start=1):
@@ -1291,13 +1280,14 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     c_pct.font = bold_font
     c_pct.number_format = "0.0%"
     ws_patrimony.cell(row=pat_sum_row, column=7, value=f'=SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})').number_format = "$#,##0"
-    for col_idx in range(1, 8):
+    for col_idx in range(1, 10):
         ws_patrimony.cell(row=pat_sum_row, column=col_idx).border = thin
+    ws_patrimony.cell(row=pat_sum_row, column=8, value="Purpose & steward: fill privately").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
     ws_patrimony.row_dimensions[pat_sum_row].height = 22
 
     # Section B: Allied Family Formation Support & Zero-Strings Reconciliation Ledger
     sec_b_row = pat_sum_row + 2
-    ws_patrimony.merge_cells(start_row=sec_b_row, start_column=1, end_row=sec_b_row, end_column=7)
+    ws_patrimony.merge_cells(start_row=sec_b_row, start_column=1, end_row=sec_b_row, end_column=9)
     sec_b = ws_patrimony.cell(
         row=sec_b_row,
         column=1,
@@ -1312,6 +1302,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         "ID", "Allied Household / Purpose", "Support Mode",
         "Commitment (Blank Until Filled)", "Up-Front Purpose Decided",
         "Zero-Strings / Sovereignty Check", "Status",
+        "Stated Purpose (v7)", "Prepared Steward (v7)",
     ]
     sup_hdr_row = sec_b_row + 1
     for col_idx, h in enumerate(sup_headers, start=1):
@@ -1340,6 +1331,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             s_item.get("upfront_purpose", ""),
             s_item.get("sovereignty_check", ""),
             s_item.get("status", "Planned"),
+            str(s_item.get("stated_purpose") or s_item.get("upfront_purpose") or "").strip() or V7_PURPOSE_PROMPT,
+            str(s_item.get("prepared_steward") or "").strip() or V7_STEWARD_PROMPT,
         ]
         fill = zebra if idx_s % 2 == 1 else white_fill
         for col_idx, val in enumerate(s_vals, start=1):
@@ -1367,48 +1360,170 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_patrimony.cell(row=sup_sum_row, column=5, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Arm*Length*")').font = bold_font
     ws_patrimony.cell(row=sup_sum_row, column=6, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Shared*")').font = bold_font
     ws_patrimony.cell(row=sup_sum_row, column=7, value="Clean / Arm's-Length / Shared").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-    for col_idx in range(1, 8):
+    for col_idx in range(1, 10):
         ws_patrimony.cell(row=sup_sum_row, column=col_idx).border = thin
     ws_patrimony.row_dimensions[sup_sum_row].height = 22
     ws_patrimony.freeze_panes = "A6"
     _auto_fit(ws_patrimony)
 
-    # Dashboard Section 5: Patrimony & Household Ledger KPIs
-    ws_dash.merge_cells("A35:D35")
-    s5 = ws_dash.cell(row=35, column=1, value="PATRIMONY & HOUSEHOLD LEDGER (PLANNING ONLY)")
-    s5.font = hdr_font
-    s5.fill = subhdr_fill
-    s5.alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[35].height = 22
+    # ------------------------------------------------------------------
+    # Tab 1: Family Dashboard (Live Cross-Sheet Formulas)
+    # v7 order: legacy first (order of authority, standards, rites, patrimony,
+    # calendar & kin), then LINEAGE & EVIDENCE HEALTH as the supporting check.
+    # All cross-sheet formulas reference sheet NAMES, so tab order is free.
+    # ------------------------------------------------------------------
+    _style_banner(
+        ws_dash, 4,
+        f"{family_name} — Family Legacy & Heritage Dashboard",
+        f"Motto: {data['motto']}",
+    )
 
-    pat_kpis = [
+    ws_dash.cell(row=4, column=1, value="As-Of Date").font = bold_font
+    c_asof = ws_dash.cell(row=4, column=2, value=as_of)
+    c_asof.number_format = "yyyy-mm-dd"
+    c_asof.font = bold_font
+    c_asof.alignment = Alignment(horizontal="center", vertical="center")
+    c_asof.fill = PatternFill("solid", fgColor=CREAM_HEX)
+    c_asof.border = thin
+    ws_dash.cell(row=4, column=3, value="Live Reference Date for Outreach Cadence").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+    ws_dash.row_dimensions[4].height = 22
+
+    dash_row = 6
+
+    def _dash_section(title: str, fill_hex_font=None) -> None:
+        nonlocal dash_row
+        ws_dash.merge_cells(start_row=dash_row, start_column=1, end_row=dash_row, end_column=4)
+        sc = ws_dash.cell(row=dash_row, column=1, value=title)
+        sc.font = hdr_font
+        sc.fill = subhdr_fill if fill_hex_font == "sub" else hdr_fill
+        sc.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+        ws_dash.row_dimensions[dash_row].height = 22
+        dash_row += 1
+
+    def _dash_rows(kpis: List[Tuple[str, Any, str, str]], bold_offsets: Tuple[int, ...] = ()) -> Dict[str, int]:
+        nonlocal dash_row
+        placed: Dict[str, int] = {}
+        for offset, (label, formula, num_fmt, note) in enumerate(kpis):
+            r = dash_row
+            placed[label] = r
+            fill = zebra if offset % 2 == 1 else white_fill
+            c_l = ws_dash.cell(row=r, column=1, value=label)
+            c_v = ws_dash.cell(row=r, column=2, value=formula)
+            c_n = ws_dash.cell(row=r, column=3, value=note)
+            ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
+            c_l.font = bold_font if offset in bold_offsets else body_font
+            c_v.font = bold_font
+            if num_fmt != "@":
+                c_v.number_format = num_fmt
+            c_v.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+            c_n.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+            for col_i in range(1, 5):
+                cell = ws_dash.cell(row=r, column=col_i)
+                cell.fill = fill
+                cell.border = thin
+            ws_dash.row_dimensions[r].height = 22
+            dash_row += 1
+        dash_row += 1  # blank spacer row
+        return placed
+
+    # Section: Order of Authority (v7)
+    ooa = get_order_of_authority(data)
+    _dash_section("ORDER OF AUTHORITY (ABOVE THE PILLARS)")
+    _dash_rows([
+        ("Highest Authority", ooa["highest_authority"], "@", "The authority the family answers to; it judges every other priority"),
+        ("Order When Priorities Conflict", " > ".join(f"{i}. {x}" for i, x in enumerate(ooa["order"], start=1)), "@", "Used whenever comfort, status, or capability pulls against the highest standard"),
+    ], bold_offsets=(0,))
+    ws_dash.row_dimensions[dash_row - 3].height = 34
+    ws_dash.row_dimensions[dash_row - 2].height = 34
+
+    # Section: Culture, Standards & Annual Rhythm
+    _dash_section("CULTURE, STANDARDS & ANNUAL RHYTHM")
+    cult_rows = _dash_rows([
+        ("Annual Calendar Events", f"=COUNTA('Annual Family Calendar'!D{cal_start}:D{cal_end})", "0", "Birthdays, ancestor anniversaries, traditions & reunions"),
+        ("Ancestor Anniversaries ('On This Day')", f"=COUNTIF('Annual Family Calendar'!C{cal_start}:C{cal_end},\"Ancestor Anniversary\")", "0", "Calendar moments to tell ancestor stories as lessons for the next generation"),
+        ("Core Family Pillars Defined", f"=COUNTA('Family Standards & Traditions'!A{pil_start}:A{pil_end})", "0", "Shared standards passed down across generations"),
+        ("Overall Culture Readiness", None, "@", "ACTIVE once standards and calendar rhythm are populated"),
+    ])
+    r_cal = cult_rows["Annual Calendar Events"]
+    r_pil = cult_rows["Core Family Pillars Defined"]
+
+    # Section: Rites of Passage
+    _dash_section("RITES OF PASSAGE & PACE TRACKER")
+    _dash_rows([
+        ("Completed Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"COMPLETED\")", "0", "Rites and Pace Checks already completed"),
+        ("Active Milestones (<= 1 Year)", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"ACTIVE\")", "0", "Milestones occurring this year or next"),
+        ("Upcoming Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"UPCOMING\")", "0", "Future age-tiered rites scheduled ahead"),
+        ("Next Milestone Target Year", "='Rites & Pace Tracker'!H4", "0", "Earliest upcoming or active milestone year across tracked children"),
+        ("Rites With a Restraint & Duty Element", f"=COUNTA('Rites & Pace Tracker'!J{rites_start}:J{rites_end})", "0", "Each rite pairs its achievement with a restraint-and-duty test"),
+    ])
+
+    # Section: Patrimony
+    _dash_section("PATRIMONY & HOUSEHOLD LEDGER (PLANNING ONLY)", "sub")
+    _dash_rows([
         ("Patrimony & Reserve Holdings Tracked", f"='Patrimony & Household Ledger'!B{pat_sum_row}", "0", "Rows in Section A (values left blank until filled privately)"),
         ("Patrimony Share of Valued Holdings", f"='Patrimony & Household Ledger'!F{pat_sum_row}", "0.0%", "Non-liquid productive/real patrimony share (0% if unvalued)"),
         ("Formation Support Protocols Defined", f"='Patrimony & Household Ledger'!B{sup_sum_row}", "0", "Clean Gift, Arm's-Length Deal, or Shared Patrimony rows"),
-    ]
-    for offset, (label, formula, num_fmt, note) in enumerate(pat_kpis):
-        r = 36 + offset
-        fill = zebra if offset % 2 == 1 else white_fill
-        c_l = ws_dash.cell(row=r, column=1, value=label)
-        c_v = ws_dash.cell(row=r, column=2, value=formula)
-        c_n = ws_dash.cell(row=r, column=3, value=note)
-        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        c_l.font = body_font
-        c_v.font = bold_font
-        c_v.number_format = num_fmt
-        c_v.alignment = Alignment(horizontal="center", vertical="center")
-        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-        for col_i in range(1, 5):
-            cell = ws_dash.cell(row=r, column=col_i)
-            cell.fill = fill
-            cell.border = thin
-        ws_dash.row_dimensions[r].height = 22
+        ("Holdings With a Stated Purpose", f"=SUMPRODUCT(('Patrimony & Household Ledger'!H{pat_start}:H{pat_end}<>\"\")*('Patrimony & Household Ledger'!H{pat_start}:H{pat_end}<>\"{V7_PURPOSE_PROMPT}\"))", "0", "Each holding tied to a stated purpose"),
+        ("Holdings With a Prepared Steward", f"=SUMPRODUCT(('Patrimony & Household Ledger'!I{pat_start}:I{pat_end}<>\"\")*('Patrimony & Household Ledger'!I{pat_start}:I{pat_end}<>\"{V7_STEWARD_PROMPT}\"))", "0", "Each holding tied to a steward prepared to carry it"),
+    ])
+
+    # Section: Extended family & kin
+    _dash_section("EXTENDED FAMILY & COUSIN NETWORK", "sub")
+    kin_rows = _dash_rows([
+        ("Living Kin & Cousins Tracked", f"=COUNTA('Cousin & Kin Network'!B{kin_start}:B{kin_end})", "0", "Extended family members in outreach directory"),
+        ("Current Contacts (On Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"CURRENT\")", "0", "Contacted within target cadence"),
+        ("Due Soon (>= 80% of Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"DUE SOON\")", "0", "Reach out in the next 1-2 weeks"),
+        ("Overdue Contacts (Action Needed)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"OVERDUE\")", "0", "Past target cadence — schedule a call or note"),
+        ("Kin Network Health Score", None, "0.0%", "Percentage of living kin currently on cadence"),
+        ("Average Days Since Last Contact", f"=IF(COUNT('Cousin & Kin Network'!I{kin_start}:I{kin_end})=0,0,AVERAGE('Cousin & Kin Network'!I{kin_start}:I{kin_end}))", "0.0", "Mean days elapsed across tracked kin"),
+    ], bold_offsets=(0, 4))
+    r_kin_total = kin_rows["Living Kin & Cousins Tracked"]
+    r_kin_current = kin_rows["Current Contacts (On Cadence)"]
+    ws_dash.cell(row=kin_rows["Kin Network Health Score"], column=2, value=f"=IF(B{r_kin_total}=0,1,B{r_kin_current}/B{r_kin_total})")
+    ws_dash.cell(
+        row=cult_rows["Overall Culture Readiness"], column=2,
+        value=f"=IF(AND(B{r_cal}>0,B{r_pil}>0,B{r_kin_total}>=0),\"ACTIVE\",\"STARTER\")",
+    )
+
+    # Section: Lineage (supporting check) — placed below the legacy sections
+    _dash_section("LINEAGE & EVIDENCE HEALTH (SUPPORTING CHECK FOR THE LEGACY)")
+    lin_rows = _dash_rows([
+        ("Total Lineage Entries", f"=COUNTA('Lineage Evidence Ledger'!B{lin_start}:B{lin_end})", "0", "Ancestors & family members in evidence ledger"),
+        ("Proven Links (Direct Primary Source)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Proven\")", "0", "Backed by Tier 1-2 original or derivative records"),
+        ("Probable Links (Indirect Agreement)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Probable\")", "0", "Supported by 2+ independent indirect sources"),
+        ("Unverified Links (Research Queue)", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Unverified\")", "0", "Leads only — do not teach as proven fact"),
+        ("Disproved Claims Flagged", f"=COUNTIF('Lineage Evidence Ledger'!E{lin_start}:E{lin_end},\"Disproved\")", "0", "Contradicted by higher-grade primary source"),
+        ("Lineage Verification Rate (Proven + Probable)", None, "0.0%", "Share of ledger backed by primary or corroborating records"),
+        ("Generations Covered", f"=IF(COUNT('Lineage Evidence Ledger'!C{lin_start}:C{lin_end})=0,0,MAX('Lineage Evidence Ledger'!C{lin_start}:C{lin_end}))", "0", "Highest generation number tracked in ledger"),
+    ], bold_offsets=(0, 5))
+    r_lin_total = lin_rows["Total Lineage Entries"]
+    r_lin_proven = lin_rows["Proven Links (Direct Primary Source)"]
+    r_lin_prob = lin_rows["Probable Links (Indirect Agreement)"]
+    ws_dash.cell(
+        row=lin_rows["Lineage Verification Rate (Proven + Probable)"], column=2,
+        value=f"=IF(B{r_lin_total}=0,0,(B{r_lin_proven}+B{r_lin_prob})/B{r_lin_total})",
+    )
 
     ws_dash.column_dimensions["A"].width = 44
-    ws_dash.column_dimensions["B"].width = 18
+    ws_dash.column_dimensions["B"].width = 22
     ws_dash.column_dimensions["C"].width = 34
     ws_dash.column_dimensions["D"].width = 24
     ws_dash.freeze_panes = "A6"
+
+    # v7: legacy tabs first, lineage as the supporting check near the end.
+    _tab_order = [
+        "Family Dashboard",
+        "Family Standards & Traditions",
+        "Rites & Pace Tracker",
+        "Patrimony & Household Ledger",
+        "Annual Family Calendar",
+        "Cousin & Kin Network",
+        "Lineage Evidence Ledger",
+        "Methodology & Privacy Guide",
+    ]
+    wb._sheets = [wb[name] for name in _tab_order]
+    wb.active = 0
 
     wb.save(out_path)
 
@@ -1459,7 +1574,7 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
     p_kicker = doc.add_paragraph()
     p_kicker.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_kicker.paragraph_format.space_after = Pt(2)
-    rk = p_kicker.add_run("FAMILY CHARTER & LIVING STANDARDS")
+    rk = p_kicker.add_run("LIVING LEGACY FAMILY CHARTER & STANDARDS")
     rk.font.name = "Calibri"
     rk.font.size = Pt(10)
     rk.font.bold = True
@@ -1520,6 +1635,52 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
             r_anc.font.size = Pt(9.5)
             r_anc.font.italic = True
             r_anc.font.color.rgb = muted_rgb
+
+    ooa = get_order_of_authority(data)
+    p_oa = doc.add_paragraph()
+    p_oa.paragraph_format.space_before = Pt(8)
+    p_oa.paragraph_format.space_after = Pt(2)
+    r_oa = p_oa.add_run("OUR ORDER OF AUTHORITY (ABOVE THE PILLARS)")
+    r_oa.font.name = "Calibri"
+    r_oa.font.size = Pt(11)
+    r_oa.font.bold = True
+    r_oa.font.color.rgb = navy_rgb
+
+    tbl_oa = doc.add_table(rows=1, cols=1)
+    cell_oa = tbl_oa.cell(0, 0)
+    _set_cell_shading(cell_oa, CREAM_HEX)
+    _set_cell_margins(cell_oa, top=90, bottom=90, left=160, right=160)
+    poa = cell_oa.paragraphs[0]
+    poa.paragraph_format.space_after = Pt(0)
+    roa1 = poa.add_run("Highest authority we answer to: ")
+    roa1.font.name = "Calibri"
+    roa1.font.size = Pt(9.5)
+    roa1.font.bold = True
+    roa1.font.color.rgb = navy_rgb
+    roa2 = poa.add_run(ooa["highest_authority"])
+    roa2.font.name = "Calibri"
+    roa2.font.size = Pt(9.5)
+    roa2.font.color.rgb = dark_rgb
+    poa2 = cell_oa.add_paragraph()
+    poa2.paragraph_format.space_after = Pt(0)
+    roa3 = poa2.add_run("When priorities conflict: ")
+    roa3.font.name = "Calibri"
+    roa3.font.size = Pt(9.5)
+    roa3.font.bold = True
+    roa3.font.color.rgb = navy_rgb
+    roa4 = poa2.add_run("  >  ".join(f"{i}. {x}" for i, x in enumerate(ooa["order"], start=1)))
+    roa4.font.name = "Calibri"
+    roa4.font.size = Pt(9.5)
+    roa4.font.color.rgb = dark_rgb
+    ooa_cfg = data.get("order_of_authority") or {}
+    if isinstance(ooa_cfg, dict) and str(ooa_cfg.get("statement") or "").strip():
+        poa3 = cell_oa.add_paragraph()
+        poa3.paragraph_format.space_after = Pt(0)
+        roa5 = poa3.add_run(str(ooa_cfg["statement"]).strip())
+        roa5.font.name = "Georgia"
+        roa5.font.size = Pt(9.5)
+        roa5.font.italic = True
+        roa5.font.color.rgb = dark_rgb
 
     p_sp = doc.add_paragraph()
     p_sp.paragraph_format.space_before = Pt(8)
@@ -1726,6 +1887,30 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
                     r_it.font.size = Pt(9.5)
                     r_it.font.color.rgb = dark_rgb
 
+    h_mr = doc.add_paragraph()
+    h_mr.paragraph_format.space_before = Pt(10)
+    h_mr.paragraph_format.space_after = Pt(4)
+    r_mr = h_mr.add_run("Marriage Standards — Restraint & Duty")
+    r_mr.font.name = "Georgia"
+    r_mr.font.size = Pt(14)
+    r_mr.font.bold = True
+    r_mr.font.color.rgb = navy_rgb
+    p_mr_i = doc.add_paragraph()
+    p_mr_i.paragraph_format.space_after = Pt(4)
+    r_mr_i = p_mr_i.add_run("How we weigh a prospective spouse, in order. This sits alongside the family's own marriage and formation standards.")
+    r_mr_i.font.name = "Calibri"
+    r_mr_i.font.size = Pt(9.5)
+    r_mr_i.font.italic = True
+    r_mr_i.font.color.rgb = muted_rgb
+    for idx_mr, it in enumerate(get_marriage_restraint(data), start=1):
+        p_it = doc.add_paragraph()
+        p_it.paragraph_format.space_after = Pt(2)
+        p_it.paragraph_format.left_indent = Inches(0.2)
+        r_it = p_it.add_run(f"{idx_mr}. {it}")
+        r_it.font.name = "Calibri"
+        r_it.font.size = Pt(9.5)
+        r_it.font.color.rgb = dark_rgb
+
     h_dig = doc.add_paragraph()
     h_dig.paragraph_format.space_after = Pt(6)
     r_dig = h_dig.add_run("Quarterly Extended-Family Digest Template")
@@ -1789,17 +1974,26 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
     doc.save(docx_path)
 
     md_lines: List[str] = [
-        f"# {family_name} — Family Charter & Ancestor Story Book",
+        f"# {family_name} — Family Legacy Charter & Story Book",
         "",
         f"> *“{motto}”*",
         "",
         f"**Mission:** {mission}",
         "",
+        "## Order of Authority (Above the Pillars)",
+        "",
+        f"- **Highest authority we answer to:** {ooa['highest_authority']}",
+        "- **When priorities conflict:** " + "  >  ".join(f"{i}. {x}" for i, x in enumerate(ooa["order"], start=1)),
+    ]
+    if isinstance(ooa_cfg, dict) and str(ooa_cfg.get("statement") or "").strip():
+        md_lines.append(f"- {str(ooa_cfg['statement']).strip()}")
+    md_lines.extend([
+        "",
         "## Core Pillars & Shared Standards",
         "",
         "| Pillar | Core Standard | Weekly Practice | Annual Tradition |",
         "|---|---|---|---|",
-    ]
+    ])
     for pil in pillars:
         md_lines.append(
             f"| **{pil.get('pillar', '')}** | {pil.get('standard', '')} | "
@@ -1845,6 +2039,11 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
                 for it in items:
                     md_lines.append(f"- {it}")
                 md_lines.append("")
+
+    md_lines.extend(["## Marriage Standards — Restraint & Duty", ""])
+    for idx_mr, it in enumerate(get_marriage_restraint(data), start=1):
+        md_lines.append(f"{idx_mr}. {it}")
+    md_lines.append("")
 
     md_lines.extend([
         "## Quarterly Extended-Family Digest Template",
@@ -2130,6 +2329,7 @@ def build_house_book_docx(
         ("Hollow Ritual Cut This Year: ", drift_audit.get("ritual_to_cut", "(Name one ritual to prune so the calendar stays real)")),
         ("Comfort Softening Our Edge: ", drift_audit.get("comfort_softening_edge", "(Name one comfort to push back against)")),
         ("Primary Focus for Next Year: ", drift_audit.get("next_year_focus", "(Set 1–2 concrete focuses for the coming year)")),
+        (V7_DRIFT_QUESTION + " ", get_drift_authority_answer(data)),
     ]:
         rl = p_da.add_run(lbl)
         rl.font.name = "Calibri"
@@ -2196,6 +2396,34 @@ def build_house_book_docx(
             p.runs[0].font.size = Pt(9.5)
             p.runs[0].font.color.rgb = dark_rgb
 
+    beyond = get_beyond_household(data)
+    if guardrails:
+        next_sec += 1
+    add_section_heading(f"{next_sec}. Beyond the Household (Local & Private)")
+    p_bp = doc.add_paragraph()
+    p_bp.paragraph_format.space_after = Pt(4)
+    r_bp = p_bp.add_run(beyond["privacy_note"])
+    r_bp.font.name = "Calibri"
+    r_bp.font.size = Pt(9)
+    r_bp.font.italic = True
+    r_bp.font.color.rgb = muted_rgb
+    for lbl_b, val_b in [
+        ("Church, Civic Body, or Service Commitment: ", beyond["church_civic_or_service"]),
+        ("Other Families We Serve Alongside: ", beyond["families_served_alongside"]),
+        ("Shared Service Commitment: ", beyond["shared_service_commitment"]),
+    ]:
+        p_b = doc.add_paragraph()
+        p_b.paragraph_format.space_after = Pt(3)
+        rb1 = p_b.add_run(lbl_b)
+        rb1.font.name = "Calibri"
+        rb1.font.size = Pt(10)
+        rb1.font.bold = True
+        rb1.font.color.rgb = forest_rgb
+        rb2 = p_b.add_run(val_b)
+        rb2.font.name = "Calibri"
+        rb2.font.size = Pt(10)
+        rb2.font.color.rgb = dark_rgb
+
     p_ft = doc.add_paragraph()
     p_ft.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_ft.paragraph_format.space_before = Pt(14)
@@ -2257,8 +2485,10 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
 ## How This 3-Layer Archive Is Organized
 1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
 2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `{legacy_model}`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
+   - **v6 living-household modules:** `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/{chronicle_year}/letters/sealed_letters_prompts_{chronicle_year}.md`, and `chronicle/{chronicle_year}/courtship_interview_guide.md`.
+   - **v7 additions (inside existing modules, no new files):** the Order of Authority above the pillars in `charter/`; a Restraint & Duty element for each rite in `rituals/rites_of_passage_playbook.md` and for the marriage standards in `rituals/alliance_house_and_marriage_formation.md`; the Drift Audit question on the highest standard in `rituals/drift_audit_and_collapse_ledger.md`; a stated purpose and prepared steward for each patrimony entry in `rituals/patrimony_and_stewardship_guide.md`; and the local, private **Beyond the Household** section in `chronicle/{chronicle_year}/house_book_{chronicle_year}.md`.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
-4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 7-tab Excel workbook, importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
+4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 8-tab Excel workbook (legacy tabs first: Dashboard, Standards & Traditions, Rites & Pace Tracker, Patrimony & Household Ledger; lineage kept as the supporting check), importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 {('5. **`houses/` (Federated Allied Houses):** Sovereign branch folders (`houses/<branch-slug>/`) owned by each married child and their spouse—shared Mother-House trunk, sovereign household branches, 1-page Allied House induction entries, and annual 1–2 page House Book co-authorship.') if legacy_model in ('alliance_house', 'blended') else ''}
 
 ## The 3-2-1 Durability Protocol
@@ -2306,6 +2536,13 @@ Do not let this become a museum. Review the Charter once a year, cut any ritual 
 ## Standard Age-Tiered Milestones
 """
         + "\n".join(f"- **Age {a} — {t}:** {f}" for a, t, f in active_milestones)
+        + """
+
+## Restraint & Duty at Each Rite (v7)
+Each rite pairs its achievement with a test of restraint and duty. Standing is shown by what a person will give up or carry, not only by what they achieve.
+
+"""
+        + "\n".join(f"- **Age {a} — {t}:** {get_rite_restraint(data, a)}" for a, t, f in active_milestones)
         + """
 
 ## Age-Indexed Pace Check Worksheet (Ages 13, 16, 18, 21, 25, 30)
@@ -2467,6 +2704,13 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
 ## 9. Allied Households & Family Formations Registry
 """
         + "\n".join(ah_rows)
+        + """
+
+## 10. Marriage Standards — Restraint & Duty (v7)
+How a prospective spouse is weighed, in order:
+
+"""
+        + "\n".join(f"{i}. {item}" for i, item in enumerate(get_marriage_restraint(data), start=1))
         + "\n",
         encoding="utf-8",
     )
@@ -2560,6 +2804,7 @@ Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% 
 2. **One Hollow Ritual Cut This Year:** {drift_audit.get('ritual_to_cut', 'TBD')}
 3. **One Current Comfort Softening Our Edge:** {drift_audit.get('comfort_softening_edge', 'TBD')}
 4. **Primary Focus for Next Year:** {drift_audit.get('next_year_focus', 'TBD')}
+5. **{V7_DRIFT_QUESTION}** {get_drift_authority_answer(data)}
 
 ---
 
@@ -2678,6 +2923,16 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         f"- **Hollow Ritual Cut:** {drift_audit.get('ritual_to_cut', 'TBD')}",
         f"- **Comfort Softening Our Edge:** {drift_audit.get('comfort_softening_edge', 'TBD')}",
         f"- **Next Year Focus:** {drift_audit.get('next_year_focus', 'TBD')}",
+        f"- **{V7_DRIFT_QUESTION}** {get_drift_authority_answer(data)}",
+    ])
+    beyond_md = get_beyond_household(data)
+    chron_lines.extend([
+        "",
+        "## Beyond the Household (Local & Private)",
+        f"*{beyond_md['privacy_note']}*",
+        f"- **Church, Civic Body, or Service Commitment:** {beyond_md['church_civic_or_service']}",
+        f"- **Other Families We Serve Alongside:** {beyond_md['families_served_alongside']}",
+        f"- **Shared Service Commitment:** {beyond_md['shared_service_commitment']}",
         "",
         "## Sealed Letters",
         f"Store dated annual letters from co-stewards to each other and each child in `chronicle/{chronicle_year}/letters/`.",
@@ -2721,6 +2976,13 @@ The tension between wanting to reward stewardship and refusing to control marrie
 ## 3. Using Tab 8 (Patrimony & Household Ledger)
 - All monetary columns in the workbook default to **blank** so no real family figures are ever guessed or exposed.
 - Review once a year at the Co-Steward Retreat to audit your Patrimony Share (%) and confirm every planned support row has an explicit Mode (1, 2, or 3).
+
+## 4. A Stated Purpose and a Prepared Steward for Each Entry (v7)
+Holdings are held in trust for formation and service, not as a score of wealth. In the Patrimony & Household Ledger, columns **Stated Purpose (v7)** and **Prepared Steward (v7)** tie each entry to:
+- **Stated purpose:** what this holding is for (for example, forming the next household, a productive enterprise, a place to gather, or local generosity).
+- **Prepared steward:** the person being prepared to carry it, and how they are being trained before any handoff.
+
+Favor what equips the next household to build and serve over passive wealth. The zero-strings gift rules in Section 2 are unchanged: purpose is decided up front, and once a clean gift is given it carries no strings. All money cells stay blank until filled privately.
 """,
         encoding="utf-8",
     )
@@ -2951,7 +3213,9 @@ def build_summary(
     outputs: Dict[str, str],
     ics_events: int,
     summary_path: Path,
+    base_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
+    base_dir = (base_dir or summary_path.parent).resolve()
     grade_counts = {"Proven": 0, "Probable": 0, "Unverified": 0, "Disproved": 0}
     max_gen = 0
     for item in data["lineage"]:
@@ -2980,20 +3244,43 @@ def build_summary(
 
     total_lin = len(data["lineage"])
     total_kin = len(data["cousins"])
+    holdings = (data.get("patrimony_ledger") or {}).get("holdings") or []
+    support = (data.get("patrimony_ledger") or {}).get("formation_support_entries") or []
+    ooa = get_order_of_authority(data)
+
+    def _rel(pth: Any) -> Any:
+        if not isinstance(pth, str) or not pth:
+            return pth
+        try:
+            return Path(os.path.relpath(Path(pth).resolve(), base_dir)).as_posix()
+        except ValueError:
+            # Different drive (Windows): fall back to the file name.
+            return Path(pth).name
+
+    rel_outputs: Dict[str, Any] = {}
+    for k, v in outputs.items():
+        if isinstance(v, dict):
+            rel_outputs[k] = {kk: ([_rel(x) for x in vv] if isinstance(vv, list) else _rel(vv)) for kk, vv in v.items()}
+        elif isinstance(v, list):
+            rel_outputs[k] = [_rel(x) for x in v]
+        else:
+            rel_outputs[k] = _rel(v)
+
+    # v7: legacy first, lineage after it as the supporting check. Keys are unchanged.
     summary = {
         "family_name": data["family_name"],
         "as_of_date": as_of.isoformat(),
-        "lineage_summary": {
-            "total_entries": total_lin,
-            "generations_covered": max_gen,
-            "grades": grade_counts,
-            "verification_rate": round((grade_counts["Proven"] + grade_counts["Probable"]) / total_lin, 4) if total_lin else 0.0,
-        },
-        "cousin_network_summary": {
-            "total_living_kin": total_kin,
-            "outreach_status": outreach,
-            "health_score": round(outreach["CURRENT"] / total_kin, 4) if total_kin else 1.0,
-            "overdue_contacts": overdue_names,
+        "legacy_summary": {
+            "highest_authority": ooa["highest_authority"],
+            "order_when_priorities_conflict": ooa["order"],
+            "pillars_defined": len(data["pillars"]),
+            "pillar_names": [str(pl.get("pillar", "")) for pl in data["pillars"]],
+            "co_stewards": len(data.get("co_stewards") or []),
+            "children_tracked": len(data.get("children") or []),
+            "legacy_model": str(data.get("legacy_model", "blended")),
+            "allied_households": len(data.get("allied_households") or []),
+            "patrimony_holdings": len(holdings),
+            "formation_support_entries": len(support),
         },
         "culture_summary": {
             "pillars_defined": len(data["pillars"]),
@@ -3015,7 +3302,20 @@ def build_summary(
             "has_marriage_formation_standards": bool(data.get("marriage_and_formation_standards")),
             "allied_households": len(data.get("allied_households") or []),
         },
-        "outputs": outputs,
+        "cousin_network_summary": {
+            "total_living_kin": total_kin,
+            "outreach_status": outreach,
+            "health_score": round(outreach["CURRENT"] / total_kin, 4) if total_kin else 1.0,
+            "overdue_contacts": overdue_names,
+        },
+        "lineage_summary": {
+            "total_entries": total_lin,
+            "generations_covered": max_gen,
+            "grades": grade_counts,
+            "verification_rate": round((grade_counts["Proven"] + grade_counts["Probable"]) / total_lin, 4) if total_lin else 0.0,
+        },
+        "outputs": rel_outputs,
+        "outputs_path_note": "Paths are relative to the folder containing this summary file.",
     }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
@@ -3096,7 +3396,12 @@ def main() -> int:
         outputs["archive_dir"] = archive_outputs["archive_dir"]
         outputs["archive_files"] = archive_outputs
         summary = build_summary(data, as_of, outputs, ics_count, summary_path)
-        shutil.copy2(summary_path, archive_target / "lineage" / summary_path.name)
+        # The archived copy lives in <archive>/lineage/, so its paths are relative to that folder.
+        build_summary(
+            data, as_of, outputs, ics_count,
+            archive_target / "lineage" / summary_path.name,
+            base_dir=archive_target / "lineage",
+        )
 
     print(json.dumps(summary, indent=2))
     return 0

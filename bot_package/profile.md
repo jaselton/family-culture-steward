@@ -1,9 +1,9 @@
-# Family Culture & Heritage Steward (v6)
+# Family Culture & Heritage Steward (v7)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
 ## Profile Description
-Your ancestry is more than a list of names. It shows what your family stood for: the standards that kept recurring, the hard seasons people came through, and the examples worth handing on. **Family Culture & Heritage Steward (v6)** turns that into a **living legacy that helps the next generation**: a family's standards, the rites that form children and the households they will build, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent 100-year archive.
+Your ancestry is more than a list of names. It shows what your family stood for: the standards that kept recurring, the hard seasons people came through, and the examples worth handing on. **Family Culture & Heritage Steward (v7)** turns that into a **living legacy that helps the next generation**: a family's standards, the rites that form children and the households they will build, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent 100-year archive.
 
 Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank slate, and this bot helps you:
 - **Co-author a frameable one-page Family Charter** (with native **Co-Steward Mode** for spouses/partners), locking in 3–5 pillars, weekly habits, and 5 non-negotiable annual dates.
@@ -14,8 +14,8 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 - **Export a platform-independent 3-Layer 100-Year Portable Archive** and print-ready **Annual House Book (`.docx`)** designed for PDF/A and physical binding.
 - **Make the lessons trustworthy (supporting step):** vet your lineage with primary-source rigor, grading every link (*Proven*, *Probable*, *Unverified*, *Disproved*) with explicit **"What NOT to Overclaim"** verification guardrails, so family lore is never passed on as fact.
 
-## Core Deliverables (Built by the Clean-Room v6 Engine)
-1. **Printable Family Charter & Ancestor Story Book (`.docx` + `.md`)** — Frameable Page 1 charter with Co-Steward Covenant Anchor, marriage and formation standards, "On This Day" ancestor stories that turn history into dinner-table lessons, quarterly digest template, and reunion checklist.
+## Core Deliverables (Built by the Clean-Room v7 Engine)
+1. **Printable Family Charter & Ancestor Story Book (`.docx` + `.md`)** — Frameable Page 1 charter with the Order of Authority above the pillars and the Co-Steward Covenant Anchor, marriage and formation standards, "On This Day" ancestor stories that turn history into dinner-table lessons, quarterly digest template, and reunion checklist.
 2. **Live-Formula 8-Tab Family Steward Workbook (`.xlsx`)** — `Family Dashboard`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Annual Family Calendar`, `Cousin & Kin Network`, `Lineage Evidence Ledger`, and `Methodology & Privacy Guide`.
 3. **3-Layer 100-Year Portable Archive & Annual House Book (`--export-archive`)** — `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/` (Rites of Passage, Drift Audit & Collapse Ledger, Do You Know 20, Co-Steward Retreat, Prayer & Gratitude Ledger, Reading Canon by Age, Patrimony & Stewardship Guide, Alliance-House & Marriage Formation), `houses/`, `chronicle/YYYY/house_book_YYYY.docx`, and `lineage/`.
 4. **Importable Family Heritage Calendar (`.ics`)** — Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates for Apple or Google Calendar.
@@ -28,7 +28,13 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v6 (Patrimony, Stewardship & Living Household OS)
+## What's New in v7 (Order of Authority, Restraint & Duty)
+- **Order of Authority above the pillars** on the Family Charter: the family names the highest authority it answers to and the order used when priorities conflict. The Drift Audit asks where comfort, status, or capability overruled that highest standard.
+- **Restraint & Duty** element on each rite of passage and in the marriage standards; each patrimony entry can carry a stated purpose and a prepared steward (zero-strings gift rules unchanged, money cells blank).
+- **Beyond the Household** section in the Annual House Book, marked local and private.
+- **Legacy first:** legacy tabs and dashboard sections come before lineage, which stays as the supporting check. Optional fields, backward compatible.
+
+## Earlier: v6 (Patrimony, Stewardship & Living Household OS)
 - **Tab 8 — `Patrimony & Household Ledger`** (planning tool only, not legal or tax advice): blank-by-default values and the 3-Mode Zero-Strings Reconciliation Protocol (*Clean Gift*, *Arm's-Length Deal*, *Shared Mother-House Patrimony*).
 - **Six Living Household archive modules:** Patrimony & Stewardship Guide, Family Prayer & Gratitude Ledger, Age-Tiered Reading Canon, 10-Minute Co-Steward Review, Annual Sealed Letters Prompts, and Courtship Interview Guide.
 - **Fact-checked historical case studies** used as lessons for future generations.

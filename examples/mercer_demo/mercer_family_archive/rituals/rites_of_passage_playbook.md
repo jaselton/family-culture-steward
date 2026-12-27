@@ -17,6 +17,17 @@
 - **Age 25 — Pace Check — Allied Household Launch:** Self-directed historical comparison brief + family-formation stewardship review (launching strong without entitlement, honoring new household leadership).
 - **Age 30 — Pace Check — Generational Stewardship:** Stewardship review: what you are building, mentoring, and handing on across allied households and cousins.
 
+## Restraint & Duty at Each Rite (v7)
+Each rite pairs its achievement with a test of restraint and duty. Standing is shown by what a person will give up or carry, not only by what they achieve.
+
+- **Age 7 — First Responsibility:** Keep a small promise and finish one household duty.
+- **Age 12 — Threshold of Young Adulthood:** Keep a promise that costs something.
+- **Age 16 — Stewardship, Public Voice & Marriage Discernment:** Take on a real service or civic duty alongside the achievement.
+- **Age 18 — Adult Council, Primary Sources & Household Readiness:** Accept the duty that comes with adult responsibility, and name one advantage you would refuse if it broke the family's highest standard.
+- **Age 21 — Adult Council, Archive Handoff & Courtship Readiness:** Receive what is handed over together with the duty attached to it, and say where you would refuse an advantage that breaks the family's standard.
+- **Age 25 — Pace Check — Allied Household Launch:** Build and serve a new household without entitlement, and honor that household's own leadership.
+- **Age 30 — Pace Check — Generational Stewardship:** Keep the duty that comes with what you steward, and mentor the next generation.
+
 ## Age-Indexed Pace Check Worksheet (Ages 13, 16, 18, 21, 25, 30)
 Pick one documented historical figure whose full life is settled—failures and flaws included—and answer in one page:
 1. **Context & Output:** What had this person built, endured, or taken responsibility for by my current age?
