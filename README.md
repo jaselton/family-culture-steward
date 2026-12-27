@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v10)
+# Family Culture & Heritage Steward (v11)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -147,6 +147,12 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v11 — Don't Abandon Your Hometown or Your Alma Mater (Optional)
+- **Skill content only:** `heritage-legacy-architecture` gains Section 13, an optional principle for any family: don't abandon your hometown or your alma mater, because they become part of your legacy whether you like it or not, and sometimes the hard option is to go back and reclaim them when they have gone astray. Reclaiming is described as civic and institutional engagement.
+- The section shows how the bot can help a family name those places and schools, say what each one gave them, decide how to stay engaged, face the hard option, and hand the principle on to children and the households they form.
+- The engine is unchanged, so generated outputs are unchanged. No new workbook tab and no new recurring slot.
+- **Template source:** version labels updated to v11 in the template README, the demo wording in `heritage-getting-started`, and the `heritage-legacy-architecture` description. The Engine Setup and Updates section and the template link are kept.
 
 ### v10 — Optional Multi-Generational Stewardship Ideas
 - **Skill content only:** `heritage-legacy-architecture` gains Section 12, five optional suggestions for families thinking beyond their own children to grandchildren and later generations, paraphrased from public posts by Johann Kurtz, author of *Leaving a Legacy*, with links to the posts: grandparents have a duty to posterity; a family home ready for grandchildren; planning for grandchildren, not only children; lasting families work, and their children work; and, if an inheritance is ever unequal, being clear why and saying so.
