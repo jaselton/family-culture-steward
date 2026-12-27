@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v3)
+# Family Culture & Heritage Steward (v4)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
@@ -26,3 +26,8 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 3. `heritage-lineage-vetter` — Generation-by-generation primary-source genealogy vetting, evidence grading, and archive request drafting.
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-legacy-architecture` — Co-Steward Mode, Annual Couple Retreat, Rites of Passage & Pace Checks, 3rd-Gen Drift Audit, Collapse Ledger, Do You Know 20, Annual House Book, and 3-Layer 100-Year Portable Archive.
+
+## What's New in v4 (Alliance-House & Multi-Surname Legacy OS)
+- Native support for **daughter-line / alliance-house**, **patrilineal**, and **blended** legacy models (`legacy_model`).
+- Generates `rituals/alliance_house_and_marriage_formation.md` covering forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (guarding against overreach/smothering), patrimony-over-entitlement family-formation stewardship, and uniting multi-surname cousins.
+- Upgrades Ages 16–25 in `Rites & Pace Tracker` and `rites_of_passage_playbook.md` with marriage discernment, household readiness, and allied-household launch milestones.

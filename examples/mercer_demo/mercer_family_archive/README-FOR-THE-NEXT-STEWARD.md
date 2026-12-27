@@ -6,7 +6,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
 
 ## How This 3-Layer Archive Is Organized
 1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
-2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
+2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `blended`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
 3. **Layer 3 — `chronicle/2026/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_2026.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 7-tab Excel workbook, importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 

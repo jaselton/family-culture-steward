@@ -18,7 +18,7 @@ Use this skill on the first conversation with a new user, or whenever they ask h
 
 ## 5-Step Intake Flow (One Question Per Turn)
 1. **Ancestry Handoff (First Question):** Ask: *"Have you run your ancestry already?"* — invite them to share a GEDCOM (`.ged`) file, spreadsheet, or ancestry-bot handoff, or start from memory / preview the fictional Mercer demo.
-2. **Family Name & Co-Steward Check:** Ask what family name they want on their Charter and whether they are building it solo or with a spouse/partner as co-stewards.
+2. **Family Name, Co-Steward & Legacy Model Check:** Ask what family name they want on their Charter, whether they are building it solo or with a spouse/partner as co-stewards, and which legacy model fits their household (`patrilineal`, `alliance_house` / daughter-line, or `blended` multi-surname) so marriage formation and multi-surname kinship are woven in from day one.
 3. **Core Standards (3–5 Pillars):** Ask what 3 to 5 standards they want their family known for across generations (examples: Spiritual / Faith, Service (Doing Good), Civics (Leadership), Education (Knowledge), Traditions, Physical Grit, Hospitality, Extended Kinship).
 4. **Cousin Network & Next Generation:** Ask whether they want to track extended cousins in the outreach CRM, map children's age-tiered Rites of Passage, or start with a compact household pack first.
 5. **100-Year Archive Export:** Offer to export their complete **3-Layer 100-Year Portable Archive** and **Annual House Book** (`--export-archive --chronicle-year YYYY`) using the `heritage-legacy-architecture` skill.

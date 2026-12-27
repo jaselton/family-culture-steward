@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: Builds a durable 100-year multi-generational family operating system: Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: Builds a durable 100-year multi-generational family operating system (v4 Alliance-House & Multi-Surname Legacy OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -50,3 +50,10 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
   --chronicle-year 2026
 ```
 This writes a platform-independent folder (`README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/house_book_YYYY.docx`, and `lineage/`) built for the **3-2-1 backup standard** (3 copies, 2 media, 1 printed & bound physical copy per year).
+
+## 6. Alliance-House & Multi-Surname Legacy (v4)
+Standard patrilineal dynasty playbooks fail families with all daughters—or any family whose grandchildren will carry multiple surnames. Configure `legacy_model` (`"alliance_house"` | `"patrilineal"` | `"blended"`), `marriage_and_formation_standards`, and `allied_households` in `family.json` to generate `rituals/alliance_house_and_marriage_formation.md` and upgrade Ages 16–25 milestones:
+- **Forming Children to Marry Well (Ages 4–25):** Modeling first (parents' united marriage sets the template), standing 1-on-1 parent-child dates & Age 12–13 challenge trips, and plainspoken vetting criteria (Ages 16–22: faith/character under pressure, work ethic & stewardship, treatment of parents/siblings, alignment with Core Pillars, zero tolerance for load-bearing lies).
+- **The In-Law Alliance Covenant ("Honor the New Head of House, Keep the Mother-House Table Wide Open"):** Guard explicitly against in-law overreach or smothering a son-in-law's or daughter-in-law's leadership; offer counsel when invited and keep the Mother-House warm and drama-free.
+- **Stewarding New Family Formations (Patrimony Over Entitlement):** Tie mentorship, housing, or capital help for young couples to real stewardship and the Household Ledger—never unstructured cash drift.
+- **Multi-Surname Clan Anchors:** Encourage the family surname as a grandchild middle name where welcomed (never demanded), and keep cousins across surnames united via the Annual Mother-House Gathering, Annual House Book, and portable archive.

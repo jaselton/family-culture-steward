@@ -59,15 +59,32 @@ STATUS_STYLES = {
     "UPCOMING": ("E8EEF5", "1B365D"),
 }
 
+VALID_LEGACY_MODELS = ("alliance_house", "patrilineal", "blended")
+
 DEFAULT_RITE_MILESTONES: List[Tuple[int, str, str]] = [
     (7, "First Responsibility", "Personal Scripture/canon starter, first household duty, one-on-one parent date."),
     (12, "Threshold of Young Adulthood", "Parent-child challenge trip, written letter of blessing & charge, keepsake, first Pace Check."),
-    (16, "Stewardship & Public Voice", "Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, Pace Check."),
-    (18, "Adult Council & Primary Sources", "Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, Pace Check."),
-    (21, "Adult Council & Archive Handoff", "Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff."),
-    (25, "Pace Check — Early Adulthood", "Self-directed historical comparison brief: one strength to adopt, one blind spot to avoid."),
-    (30, "Pace Check — Generational Stewardship", "Stewardship review: what you are building, mentoring, and handing on to the next generation."),
+    (16, "Stewardship, Public Voice & Marriage Discernment", "Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, plainspoken spouse-vetting standards, Pace Check."),
+    (18, "Adult Council, Primary Sources & Household Readiness", "Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, household stewardship readiness, Pace Check."),
+    (21, "Adult Council, Archive Handoff & Courtship Readiness", "Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff, pre-marriage & in-law alliance standards."),
+    (25, "Pace Check — Allied Household Launch", "Self-directed historical comparison brief + family-formation stewardship review (launching strong without entitlement, honoring new household leadership)."),
+    (30, "Pace Check — Generational Stewardship", "Stewardship review: what you are building, mentoring, and handing on across allied households and cousins."),
 ]
+
+
+def get_rite_milestones(legacy_model: str) -> List[Tuple[int, str, str]]:
+    """Return age-tiered rites tailored to legacy_model (alliance_house | patrilineal | blended)."""
+    if legacy_model == "alliance_house":
+        return [
+            (7, "First Responsibility", "Personal Scripture/canon starter, first household duty, standing one-on-one parent date."),
+            (12, "Threshold of Young Adulthood", "Parent-child challenge trip setting a high lifelong floor for devotion and strength, written letter of blessing & charge, keepsake, first Pace Check."),
+            (16, "Stewardship, Public Voice & Spouse-Vetting Standards", "Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, plainspoken marriage-discernment criteria, Pace Check."),
+            (18, "Adult Council, Primary Sources & Household Readiness", "Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, household & marriage discernment seminar, Pace Check."),
+            (21, "Adult Council, Archive Handoff & Alliance Readiness", "Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff, preparation to build an allied household."),
+            (25, "Pace Check — Allied Household Launch & Stewardship", "Self-directed historical comparison brief + launching or strengthening a new family formation (patrimony over entitlement, welcoming in-laws as allies)."),
+            (30, "Pace Check — Multi-Surname Clan Stewardship", "Stewardship review: uniting cousins across allied surnames, contributing to the Annual House Book, and mentoring the next generation."),
+        ]
+    return list(DEFAULT_RITE_MILESTONES)
 
 MONTH_MAP = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
@@ -307,18 +324,28 @@ def merge_family_data(
         "drift_audit": {},
         "chronicle_entries": [],
         "verification_guardrails": [],
+        # v4 backward-compatible Alliance-House & Multi-Surname Legacy extensions
+        "legacy_model": "blended",
+        "marriage_and_formation_standards": {},
+        "allied_households": [],
     }
 
     if json_path and json_path.exists():
         with json_path.open("r", encoding="utf-8") as f:
             loaded = json.load(f)
-        for key in ("family_name", "motto", "mission", "reunion_next", "charter_anchor", "drift_audit"):
+        for key in (
+            "family_name", "motto", "mission", "reunion_next",
+            "charter_anchor", "drift_audit", "marriage_and_formation_standards",
+        ):
             if loaded.get(key):
                 data[key] = loaded[key]
+        if loaded.get("legacy_model") in VALID_LEGACY_MODELS:
+            data["legacy_model"] = loaded["legacy_model"]
         for key in (
             "lineage", "cousins", "calendar_events", "pillars", "stories",
             "co_stewards", "non_negotiable_dates", "children",
             "collapse_ledger", "chronicle_entries", "verification_guardrails",
+            "allied_households",
         ):
             if loaded.get(key):
                 data[key] = list(loaded[key])
@@ -861,7 +888,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             continue
         byear_i = int(byear)
         custom_note = str(ch.get("notes", "")).strip()
-        for m_age, m_title, m_focus in DEFAULT_RITE_MILESTONES:
+        for m_age, m_title, m_focus in get_rite_milestones(str(data.get("legacy_model", "blended"))):
             note_txt = m_focus if not custom_note else (f"{m_focus} ({custom_note})" if m_age == 7 else m_focus)
             rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt))
     rites_entries.sort(key=lambda x: (x[0], x[1], x[3]))
@@ -1438,6 +1465,57 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
 
     # ---------------- FINAL SECTION: QUARTERLY DIGEST & REUNION CHECKLIST ----------------
     doc.add_page_break()
+    legacy_model = str(data.get("legacy_model", "blended"))
+    mfs = data.get("marriage_and_formation_standards") or {}
+    if legacy_model == "alliance_house" or mfs:
+        h_ah = doc.add_paragraph()
+        h_ah.paragraph_format.space_before = Pt(12)
+        h_ah.paragraph_format.space_after = Pt(4)
+        ah_title = (
+            "Alliance-House & Daughter-Line Legacy Covenant"
+            if legacy_model == "alliance_house"
+            else "Marriage Formation & Allied-Household Covenant"
+        )
+        r_ah = h_ah.add_run(ah_title)
+        r_ah.font.name = "Georgia"
+        r_ah.font.size = Pt(14)
+        r_ah.font.bold = True
+        r_ah.font.color.rgb = navy_rgb
+
+        if mfs.get("core_thesis"):
+            p_th = doc.add_paragraph()
+            p_th.paragraph_format.space_after = Pt(6)
+            r_th = p_th.add_run(str(mfs["core_thesis"]))
+            r_th.font.name = "Georgia"
+            r_th.font.size = Pt(10)
+            r_th.font.italic = True
+            r_th.font.color.rgb = dark_rgb
+
+        for sec_label, sec_key in (
+            ("Forming Children to Marry Well (Ages 4–25)", "forming_children_to_marry_well"),
+            ("The In-Law Alliance Covenant", "in_law_alliance_covenant"),
+            ("Stewarding New Family Formations", "family_formation_stewardship"),
+            ("Multi-Surname Clan Anchors", "multi_surname_clan_anchors"),
+        ):
+            items = mfs.get(sec_key) or []
+            if items:
+                p_sl = doc.add_paragraph()
+                p_sl.paragraph_format.space_before = Pt(4)
+                p_sl.paragraph_format.space_after = Pt(2)
+                r_sl = p_sl.add_run(sec_label)
+                r_sl.font.name = "Calibri"
+                r_sl.font.size = Pt(10.5)
+                r_sl.font.bold = True
+                r_sl.font.color.rgb = forest_rgb
+                for it in items:
+                    p_it = doc.add_paragraph()
+                    p_it.paragraph_format.space_after = Pt(2)
+                    p_it.paragraph_format.left_indent = Inches(0.2)
+                    r_it = p_it.add_run(f"• {it}")
+                    r_it.font.name = "Calibri"
+                    r_it.font.size = Pt(9.5)
+                    r_it.font.color.rgb = dark_rgb
+
     h_dig = doc.add_paragraph()
     h_dig.paragraph_format.space_after = Pt(6)
     r_dig = h_dig.add_run("Quarterly Extended-Family Digest Template")
@@ -1535,6 +1613,28 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
             if st.get("discussion_prompts"):
                 md_lines.append("- **Dinner-Table Prompts:** " + " / ".join(st["discussion_prompts"]))
             md_lines.append("")
+
+    if legacy_model == "alliance_house" or mfs:
+        ah_md_title = (
+            "## Alliance-House & Daughter-Line Legacy Covenant"
+            if legacy_model == "alliance_house"
+            else "## Marriage Formation & Allied-Household Covenant"
+        )
+        md_lines.extend([ah_md_title, ""])
+        if mfs.get("core_thesis"):
+            md_lines.extend([f"> *{mfs['core_thesis']}*", ""])
+        for sec_label, sec_key in (
+            ("Forming Children to Marry Well (Ages 4–25)", "forming_children_to_marry_well"),
+            ("The In-Law Alliance Covenant", "in_law_alliance_covenant"),
+            ("Stewarding New Family Formations", "family_formation_stewardship"),
+            ("Multi-Surname Clan Anchors", "multi_surname_clan_anchors"),
+        ):
+            items = mfs.get(sec_key) or []
+            if items:
+                md_lines.append(f"### {sec_label}")
+                for it in items:
+                    md_lines.append(f"- {it}")
+                md_lines.append("")
 
     md_lines.extend([
         "## Quarterly Extended-Family Digest Template",
@@ -1665,6 +1765,14 @@ def build_house_book_docx(
     drift_audit = data.get("drift_audit") or {}
     non_neg = data.get("non_negotiable_dates") or []
     guardrails = data.get("verification_guardrails") or []
+    legacy_model = str(data.get("legacy_model", "blended"))
+    mfs = data.get("marriage_and_formation_standards") or {}
+    allied_households = data.get("allied_households") or []
+    active_milestones = get_rite_milestones(legacy_model)
+    legacy_model = str(data.get("legacy_model", "blended"))
+    mfs = data.get("marriage_and_formation_standards") or {}
+    allied_households = data.get("allied_households") or []
+    active_milestones = get_rite_milestones(legacy_model)
 
     navy_rgb = RGBColor(0x1B, 0x36, 0x5D)
     forest_rgb = RGBColor(0x2D, 0x5A, 0x4A)
@@ -1866,6 +1974,11 @@ def build_portable_archive(
     non_neg = data.get("non_negotiable_dates") or []
     guardrails = data.get("verification_guardrails") or []
 
+    legacy_model = str(data.get("legacy_model", "blended"))
+    mfs = data.get("marriage_and_formation_standards") or {}
+    allied_households = data.get("allied_households") or []
+    active_milestones = get_rite_milestones(legacy_model)
+
     charter_dir = archive_dir / "charter"
     rituals_dir = archive_dir / "rituals"
     chron_dir = archive_dir / "chronicle" / str(chronicle_year)
@@ -1890,7 +2003,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
 
 ## How This 3-Layer Archive Is Organized
 1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
-2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
+2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `{legacy_model}`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 7-tab Excel workbook, importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 
@@ -1938,7 +2051,7 @@ Do not let this become a museum. Review the Charter once a year, cut any ritual 
 
 ## Standard Age-Tiered Milestones
 """
-        + "\n".join(f"- **Age {a} — {t}:** {f}" for a, t, f in DEFAULT_RITE_MILESTONES)
+        + "\n".join(f"- **Age {a} — {t}:** {f}" for a, t, f in active_milestones)
         + """
 
 ## Age-Indexed Pace Check Worksheet (Ages 13, 16, 18, 21, 25, 30)
@@ -1953,7 +2066,111 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
 - **One concrete story** (specific, not generic praise).
 - **One blessing or charge** for the year ahead.
 - **Zero clichés.**
+
+## Marriage Discernment & Family-Formation Checkpoints (Ages 16–25)
+- **Age 16:** Plainspoken conversation on spouse-vetting standards (character under pressure, work ethic, treatment of family, alignment with our Core Pillars).
+- **Age 18:** Household readiness & stewardship briefing—how a healthy marriage and home operate day-to-day.
+- **Age 21:** Pre-marriage & In-Law Alliance readiness—how to honor a new spouse's household leadership while keeping extended-family ties warm.
+- **Age 25:** Allied Household Launch—stewarding a new family formation without entitlement, contributing to the Annual House Book, and uniting cousins across surnames.
 """,
+        encoding="utf-8",
+    )
+
+    # 3b. Alliance-House & Marriage Formation Playbook (v4)
+    model_labels = {
+        "alliance_house": "Alliance-House / Daughter-Line Legacy (Multi-Surname Family Formations)",
+        "patrilineal": "Patrilineal Legacy (Surname Continuity + Allied In-Law Integration)",
+        "blended": "Blended Legacy (Multi-Branch & Multi-Surname Family Formations)",
+    }
+    model_label = model_labels.get(legacy_model, model_labels["blended"])
+    default_thesis = {
+        "alliance_house": (
+            f"When a family raises daughters and the {family_name} surname is unlikely to carry through the male line, "
+            "the center of gravity of 100-year legacy shifts deliberately: success is measured by forming faithful, "
+            "high-agency daughters who marry extraordinarily well, welcoming their husbands as honored allies, and "
+            "stewarding thriving new family formations whose children grow up as one tight-knit clan across new surnames."
+        ),
+        "patrilineal": (
+            f"Even where the {family_name} surname continues, legacy fails whenever spouses are treated as outsiders "
+            "or heirs are unprepared for marriage and household leadership. Every child—son or daughter—is formed to "
+            "marry well, honor their new household, and keep cousins united across branches."
+        ),
+        "blended": (
+            f"Durable 100-year families outgrow any single surname. The {family_name} measures generational success by "
+            "forming sons and daughters to marry extraordinarily well, welcoming sons-in-law and daughters-in-law as "
+            "true allies, and uniting multi-surname cousins around one living Charter and Mother-House table."
+        ),
+    }[legacy_model]
+
+    default_forming = [
+        "Modeling first: the parents' marriage is the primary template every child subconsciously measures future spouses against.",
+        "Standing 1-on-1 parent-child dates and Age 12–13 challenge trips so each child experiences devoted, steady love and sets a permanently high relational floor.",
+        "Plainspoken vetting criteria (Ages 16–22): faith and integrity under pressure, work ethic and stewardship, how they treat their own parents and siblings, capacity to lead/protect/build, alignment with the family's Core Pillars, and zero tolerance for load-bearing lies.",
+    ]
+    default_inlaw = [
+        "Honor the new head of house: never undermine, micromanage, or compete with a son-in-law's or daughter-in-law's leadership in their own home.",
+        "Guard explicitly against in-law overreach and smothering—offer counsel when invited, back the young couple publicly, and respect their household boundaries.",
+        "Keep the Mother-House table wide open: make the parents' home a warm, high-trust, drama-free anchor that young families genuinely want to return to.",
+    ]
+    default_stewardship = [
+        "Patrimony over entitlement: help young couples launch strong by tying any housing, capital, or mentorship support to demonstrated stewardship and the Household Ledger—never unstructured liquid-cash drift.",
+        "Invest in formation early (character, vocation, pre-marital counsel, practical household skills) rather than waiting for an estate transfer at age 70.",
+    ]
+    default_clan = [
+        f"Preserve the {family_name} heritage across new surnames—encourage the family surname as a middle name for grandchildren where welcomed, never demanded.",
+        "Anchor multi-surname cousins through one Annual Mother-House Gathering, the shared Annual House Book, and the family's portable digital archive.",
+    ]
+
+    thesis_txt = str(mfs.get("core_thesis") or default_thesis)
+    forming_items = mfs.get("forming_children_to_marry_well") or default_forming
+    inlaw_items = mfs.get("in_law_alliance_covenant") or default_inlaw
+    steward_items = mfs.get("family_formation_stewardship") or default_stewardship
+    clan_items = mfs.get("multi_surname_clan_anchors") or default_clan
+
+    ah_rows = []
+    if allied_households:
+        ah_rows.append("| Household / Branch | Couple / Child | Surname | Status | Target / Launch Year | Notes |")
+        ah_rows.append("|---|---|---|---|---|---|")
+        for hh in allied_households:
+            ah_rows.append(
+                f"| {hh.get('household_name', '')} | {hh.get('branch_couple', '')} | "
+                f"{hh.get('surname', 'TBD')} | {hh.get('status', 'Future Formation')} | "
+                f"{hh.get('launch_year', 'TBD')} | {hh.get('notes', '')} |"
+            )
+    else:
+        ah_rows.append("_No allied households recorded yet. Add `allied_households` entries in your family JSON as children prepare for or launch new family formations._")
+
+    alliance_md = rituals_dir / "alliance_house_and_marriage_formation.md"
+    alliance_md.write_text(
+        f"""# {family_name} — Alliance-House & Marriage Formation Playbook
+*Legacy Model: {model_label}*
+
+> *"{thesis_txt}"*
+
+## 1. Forming Children to Marry Well (Ages 4–25)
+"""
+        + "\n".join(f"- {item}" for item in forming_items)
+        + """
+
+## 2. The In-Law Alliance Covenant ("Honor the New Head of House, Keep the Mother-House Table Wide Open")
+"""
+        + "\n".join(f"- {item}" for item in inlaw_items)
+        + """
+
+## 3. Stewarding New Family Formations (Patrimony Over Entitlement)
+"""
+        + "\n".join(f"- {item}" for item in steward_items)
+        + """
+
+## 4. Multi-Surname Clan Anchors (Keeping Cousins United)
+"""
+        + "\n".join(f"- {item}" for item in clan_items)
+        + """
+
+## 5. Allied Households & Family Formations Registry
+"""
+        + "\n".join(ah_rows)
+        + "\n",
         encoding="utf-8",
     )
 
@@ -2123,6 +2340,7 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         "charter_md": str(charter_md_dest),
         "charter_docx": str(charter_docx_dest),
         "rites_playbook_md": str(rites_md),
+        "alliance_house_md": str(alliance_md),
         "drift_and_collapse_md": str(drift_md),
         "do_you_know_20_md": str(dyk_md),
         "co_steward_retreat_md": str(retreat_md),
@@ -2196,6 +2414,11 @@ def build_summary(
             "collapse_ledger_entries": len(data.get("collapse_ledger") or []),
             "chronicle_entries": len(data.get("chronicle_entries") or []),
             "verification_guardrails": len(data.get("verification_guardrails") or []),
+        },
+        "v4_summary": {
+            "legacy_model": str(data.get("legacy_model", "blended")),
+            "has_marriage_formation_standards": bool(data.get("marriage_and_formation_standards")),
+            "allied_households": len(data.get("allied_households") or []),
         },
         "outputs": outputs,
     }

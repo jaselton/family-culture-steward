@@ -34,6 +34,26 @@ At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse co
 - **Family Lore (Unverified Tradition):** Cousins recall Walter keeping a jar of spare bike bolts under the front counter specifically for neighborhood kids.
 - **Dinner-Table Prompts:** What is the hardest thing you have had to stay calm through? / Why is teaching someone to fix a problem better than just doing it for them?
 
+## Marriage Formation & Allied-Household Covenant
+
+> *Durable 100-year families outgrow any single surname. The Mercer Family measures generational success by forming Clara and Owen to marry extraordinarily well, welcoming future spouses as honored allies, and uniting multi-surname cousins around one Mother-House table.*
+
+### Forming Children to Marry Well (Ages 4–25)
+- Modeling first: parents' united marriage is the primary template children subconsciously measure future spouses against.
+- Standing 1-on-1 parent-child dates and Age 12–13 challenge trips set a permanently high relational floor.
+- Plainspoken vetting criteria (Ages 16–22): character under pressure, work ethic and stewardship, treatment of parents/siblings, alignment with Core Pillars, and zero tolerance for load-bearing lies.
+
+### The In-Law Alliance Covenant
+- Honor the new head of house: guard explicitly against in-law overreach or smothering a young couple's leadership.
+- Offer counsel when invited, back sons-in-law and daughters-in-law publicly, and keep the Mother-House table warm and drama-free.
+
+### Stewarding New Family Formations
+- Patrimony over entitlement: tie any housing, capital, or mentorship help for young couples to real stewardship and the Household Ledger rather than unstructured cash drift.
+
+### Multi-Surname Clan Anchors
+- Welcome 'Mercer' as a family middle name for grandchildren where desired, never demanded.
+- Unite cousins across surnames through the Annual Mother-House Gathering, Annual House Book, and portable digital archive.
+
 ## Quarterly Extended-Family Digest Template
 
 - **Subject Line:** Mercer Family Dispatch — Q4 2026: Milestones, Stories & Next Gathering

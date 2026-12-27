@@ -11,11 +11,11 @@
 ## Standard Age-Tiered Milestones
 - **Age 7 — First Responsibility:** Personal Scripture/canon starter, first household duty, one-on-one parent date.
 - **Age 12 — Threshold of Young Adulthood:** Parent-child challenge trip, written letter of blessing & charge, keepsake, first Pace Check.
-- **Age 16 — Stewardship & Public Voice:** Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, Pace Check.
-- **Age 18 — Adult Council & Primary Sources:** Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, Pace Check.
-- **Age 21 — Adult Council & Archive Handoff:** Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff.
-- **Age 25 — Pace Check — Early Adulthood:** Self-directed historical comparison brief: one strength to adopt, one blind spot to avoid.
-- **Age 30 — Pace Check — Generational Stewardship:** Stewardship review: what you are building, mentoring, and handing on to the next generation.
+- **Age 16 — Stewardship, Public Voice & Marriage Discernment:** Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, plainspoken spouse-vetting standards, Pace Check.
+- **Age 18 — Adult Council, Primary Sources & Household Readiness:** Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, household stewardship readiness, Pace Check.
+- **Age 21 — Adult Council, Archive Handoff & Courtship Readiness:** Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff, pre-marriage & in-law alliance standards.
+- **Age 25 — Pace Check — Allied Household Launch:** Self-directed historical comparison brief + family-formation stewardship review (launching strong without entitlement, honoring new household leadership).
+- **Age 30 — Pace Check — Generational Stewardship:** Stewardship review: what you are building, mentoring, and handing on across allied households and cousins.
 
 ## Age-Indexed Pace Check Worksheet (Ages 13, 16, 18, 21, 25, 30)
 Pick one documented historical figure whose full life is settled—failures and flaws included—and answer in one page:
@@ -29,3 +29,9 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
 - **One concrete story** (specific, not generic praise).
 - **One blessing or charge** for the year ahead.
 - **Zero clichés.**
+
+## Marriage Discernment & Family-Formation Checkpoints (Ages 16–25)
+- **Age 16:** Plainspoken conversation on spouse-vetting standards (character under pressure, work ethic, treatment of family, alignment with our Core Pillars).
+- **Age 18:** Household readiness & stewardship briefing—how a healthy marriage and home operate day-to-day.
+- **Age 21:** Pre-marriage & In-Law Alliance readiness—how to honor a new spouse's household leadership while keeping extended-family ties warm.
+- **Age 25:** Allied Household Launch—stewarding a new family formation without entitlement, contributing to the Annual House Book, and uniting cousins across surnames.

@@ -1,10 +1,16 @@
-# Family Culture & Heritage Steward (v3)
+# Family Culture & Heritage Steward (v4)
 
 **Durable Multi-Generational Legacy Operating System** — a clean-room Python engine and 5-skill AI bot package that turns verified family genealogy (GEDCOM or JSON/CSV) into a living family culture and platform-independent **100-year portable archive**.
 
 Built to take the handoff from an ancestry bot or family-tree research and build on top of it: moving from static dates on a pedigree chart to shared standards, honest oscillating narratives, age-tiered rites of passage, extended-cousin outreach, and an annual bound House Book.
 
-## What's New in v3
+## What's New in v4 — Alliance-House & Multi-Surname Legacy OS
+- **Daughter-Line, Patrilineal & Blended Legacy Models (`legacy_model`):** First-class support for `"alliance_house"` (all-daughter / multi-surname households), `"patrilineal"`, and `"blended"` family architectures—recognizing that durable 100-year families outgrow any single surname.
+- **Alliance-House & Marriage Formation Playbook (`rituals/alliance_house_and_marriage_formation.md`):** Automatically exported inside `--export-archive` with four concrete operating pillars: forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (honoring the new head of house without overreach or smothering), stewarding new family formations (patrimony over entitlement), and uniting multi-surname cousins around one Mother-House table.
+- **Upgraded Ages 16–25 Rites & Pace Milestones:** Weaves plainspoken spouse-vetting standards, household readiness, pre-marriage alliance preparation, and allied-household launch checkpoints into `Rites & Pace Tracker` (7-tab `.xlsx`, 0 LibreOffice formula errors) and `rites_of_passage_playbook.md`.
+- **Allied Households Registry & Charter Covenant:** Track future and current married children's family formations (`allied_households`) and embed your `marriage_and_formation_standards` directly into the Charter & Story Book.
+
+## What's Included from v3
 - **3-Layer 100-Year Portable Archive (`--export-archive`):** Generates `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/`, and `lineage/` in open, human-readable formats built for the 3-2-1 backup standard.
 - **Annual House Book (`--chronicle-year YYYY`):** Compiles the year's Chronicle highlights, non-negotiable dates, Collapse Ledger, Annual Drift Audit, and verification guardrails into a print-ready `house_book_YYYY.docx` and `.md`.
 - **7th Live-Formula Excel Tab (`Rites & Pace Tracker`):** Dynamically tracks children's age-tiered rites and Age-Indexed Pace Checks (Ages 7, 12, 16, 18, 21, 25, 30) with zero formula errors in LibreOffice Calc.
@@ -25,7 +31,7 @@ Built to take the handoff from an ancestry bot or family-tree research and build
 
 ```text
 engine/
-  family_culture_engine.py          # Clean-room v3 CLI engine (zero hardcoded family data)
+  family_culture_engine.py          # Clean-room v4 CLI engine (zero hardcoded family data)
 bot_package/
   profile.md                        # Bot profile description
   heritage-getting-started.md       # Skill 1: Ancestry handoff + Co-Steward onboarding
@@ -38,7 +44,7 @@ tests/
   run_validation.py                 # 7-tab LibreOffice formula recalc + archive + .ics/.docx validator
   privacy_scan.py                   # Recursive clean-room privacy scanner (including .xlsx/.docx XML)
 examples/
-  mercer_demo/                      # Pre-generated fictional Mercer Family v3 sample outputs
+  mercer_demo/                      # Pre-generated fictional Mercer Family v4 sample outputs
 ```
 
 ## Quick Start
@@ -49,7 +55,7 @@ Install Python dependencies:
 pip install -r requirements.txt
 ```
 
-Run the full fictional **Mercer Family** v3 demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
+Run the full fictional **Mercer Family** v4 demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -88,6 +94,7 @@ Optional flags: `--family-csv` adds a living-kin list, `--as-of YYYY-MM-DD` fixe
 
 ```bash
 python3 tests/run_validation.py
+python3 tests/privacy_scan.py
 ```
 
 `run_validation.py` runs both fictional benchmarks, recalculates every 7-tab workbook in LibreOffice headless to verify **0 formula errors**, checks RFC 5545 `.ics` compliance, validates Charter and House Book `.docx` files, and verifies all 3 archive layers.
