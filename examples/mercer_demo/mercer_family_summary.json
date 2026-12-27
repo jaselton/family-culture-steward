@@ -1,0 +1,41 @@
+{
+  "family_name": "Mercer Family",
+  "as_of_date": "2026-12-26",
+  "lineage_summary": {
+    "total_entries": 14,
+    "generations_covered": 5,
+    "grades": {
+      "Proven": 3,
+      "Probable": 1,
+      "Unverified": 9,
+      "Disproved": 1
+    },
+    "verification_rate": 0.2857
+  },
+  "cousin_network_summary": {
+    "total_living_kin": 6,
+    "outreach_status": {
+      "CURRENT": 3,
+      "DUE SOON": 1,
+      "OVERDUE": 2
+    },
+    "health_score": 0.5,
+    "overdue_contacts": [
+      "Caleb Mercer",
+      "Owen Mercer"
+    ]
+  },
+  "culture_summary": {
+    "pillars_defined": 5,
+    "ancestor_stories": 2,
+    "calendar_events": 18,
+    "ics_events_exported": 18
+  },
+  "outputs": {
+    "workbook_xlsx": "examples/mercer_demo/mercer_family_family_steward.xlsx",
+    "charter_docx": "examples/mercer_demo/mercer_family_family_charter_and_stories.docx",
+    "charter_md": "examples/mercer_demo/mercer_family_family_charter_and_stories.md",
+    "calendar_ics": "examples/mercer_demo/mercer_family_family_heritage.ics",
+    "summary_json": "examples/mercer_demo/mercer_family_summary.json"
+  }
+}

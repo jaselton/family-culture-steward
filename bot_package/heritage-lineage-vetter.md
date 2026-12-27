@@ -1,0 +1,39 @@
+---
+name: heritage-lineage-vetter
+description: Evidence-first genealogy vetting. Audits a GEDCOM or family line one generation at a time against primary sources, grades every link (Proven, Probable, Unverified, Disproved), prevents hallucinated ancestors, and drafts archive or county-clerk record requests.
+---
+
+# Heritage Lineage Vetter
+
+Use this skill whenever the user uploads a GEDCOM (`.ged`), asks to verify an ancestor or pedigree claim, wants to separate real records from online tree myths, or needs help ordering primary records from county clerks or archives.
+
+## Core Rule: Prove Link by Link, Nearest Generation First
+Work **one generation at a time**, starting from the youngest/nearest unsettled generation and moving backward only after the link below is settled or explicitly parked. Never jump straight to 1600s or "famous ancestor" claims while a great-grandparent link is still unverified.
+
+## Evidence Grading Rubric
+Assign every ancestor link one of four exact grades in the Lineage Evidence Ledger:
+- **Proven** — The child-to-parent link rests on at least one Tier 1 original record or Tier 2 reliable derivative that explicitly names the relationship (birth/baptism certificate, marriage record naming parents, will/probate packet, pension file, death certificate naming parents) with no unresolved conflict.
+- **Probable** — Two or more independent indirect sources agree (e.g., multiple census households, land deeds, cited scholarly compiled genealogy) without an explicit parent-child statement.
+- **Unverified** — Rests only on online member trees, unsourced gravesite bios, family lore, or has not yet been searched. Treat strictly as a research lead, never as proven fact.
+- **Disproved** — A higher-grade primary source directly contradicts the claimed link. Document the contradiction clearly so relatives stop repeating the error.
+
+## 5-Tier Source Hierarchy
+1. **Tier 1 (Original Record Image):** Civil vital record, parish register, probate/will, land deed, military muster/pension file, original census image.
+2. **Tier 2 (Reliable Derivative):** Official state/county vital index or published transcript of original records.
+3. **Tier 3 (Scholarly Compiled Work):** Peer-reviewed genealogical journals or thoroughly cited compiled genealogies.
+4. **Tier 4 (Older Uncited Compilations):** 19th-century county histories or uncited family books — clues only, requiring primary confirmation.
+5. **Tier 5 (Member Trees & Oral Lore):** Online user trees, unsourced memorial text, family legends — leads only, never proof.
+
+## Research & Citation Discipline
+- **Never hallucinate ancestors, dates, or citations.** If a record is not verified, say so plainly and mark it `Unverified`.
+- **Do not reject a match solely over a 1-year census age discrepancy** (census takers frequently rounded ages or recorded age as of census day).
+- **Provide paste-ready citations** (repository, collection, jurisdiction, volume/page or ED/sheet, date, and URL if public) so the family archive stays verifiable.
+- **Prioritize high-leverage gaps:** Within the same generation, vet the weak link that supports the most downstream ancestors first.
+
+## Drafting Archive & County-Clerk Requests
+When a key link needs an offline record (original birth/death certificate, probate packet, military personnel file, or county deed):
+- Draft a concise, polite, ready-to-send email or letter addressed to the appropriate county clerk, state archive, or national archive (e.g., NARA), listing exact names, approximate dates, jurisdictions, and willingness to pay standard copy fees.
+- **Never send the request automatically.** Present the complete draft for the user to review and send themselves.
+
+## Updating the Family Workbook
+After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `./engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.

@@ -1,0 +1,210 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Family Culture & Heritage Steward//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mercer Family Heritage Calendar
+BEGIN:VEVENT
+UID:mercer_family-0001-0101@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260101
+RRULE:FREQ=YEARLY
+SUMMARY:New Year Family Charter Reading
+DESCRIPTION:Category: Annual Tradition | Origin Year: 2020 | Tradition / Pr
+ ompt: Read our one-page charter aloud and pick one family goal for the yea
+ r.
+CATEGORIES:Annual Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0002-0127@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260127
+RRULE:FREQ=YEARLY
+SUMMARY:Evelyn Brooks — Birth Anniversary
+DESCRIPTION:Category: Ancestor Anniversary | Origin Year: 1925 | Tradition 
+ / Prompt: Share one verified fact or story about Evelyn Brooks at dinner.
+CATEGORIES:Ancestor Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0003-0205@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260205
+RRULE:FREQ=YEARLY
+SUMMARY:Caleb Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1984 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Caleb Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0004-0311@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260311
+RRULE:FREQ=YEARLY
+SUMMARY:Thomas Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1950 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Thomas Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0005-0424@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260424
+RRULE:FREQ=YEARLY
+SUMMARY:Ruth Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1957 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Ruth Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0006-0514@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260514
+RRULE:FREQ=YEARLY
+SUMMARY:Arthur Mercer — Birth Anniversary
+DESCRIPTION:Category: Ancestor Anniversary | Origin Year: 1894 | Tradition 
+ / Prompt: Share one verified fact or story about Arthur Mercer at dinner.
+CATEGORIES:Ancestor Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0007-0608@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260608
+RRULE:FREQ=YEARLY
+SUMMARY:Thomas Mercer & Margaret Hall — Wedding Anniversary
+DESCRIPTION:Category: Wedding Anniversary | Origin Year: 1978 | Tradition /
+  Prompt: Remember the marriage of Thomas Mercer & Margaret Hall (Louisvill
+ e\, Kentucky\, USA).
+CATEGORIES:Wedding Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0008-0612@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260612
+RRULE:FREQ=YEARLY
+SUMMARY:Arthur Mercer & Clara Vance — Wedding Anniversary
+DESCRIPTION:Category: Wedding Anniversary | Origin Year: 1920 | Tradition /
+  Prompt: Remember the marriage of Arthur Mercer & Clara Vance (Columbus\, 
+ Ohio\, USA).
+CATEGORIES:Wedding Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0009-0618@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260618
+RRULE:FREQ=YEARLY
+SUMMARY:Walter Mercer — Birth Anniversary
+DESCRIPTION:Category: Ancestor Anniversary | Origin Year: 1922 | Tradition 
+ / Prompt: Share one verified fact or story about Walter Mercer at dinner.
+CATEGORIES:Ancestor Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0010-0712@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260712
+RRULE:FREQ=YEARLY
+SUMMARY:Samuel Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1982 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Samuel Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0011-0717@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260717
+RRULE:FREQ=YEARLY
+SUMMARY:Mercer Biennial Family Reunion
+DESCRIPTION:Category: Reunion | Origin Year: 2027 | Tradition / Prompt: Thr
+ ee branches together in Hocking Hills for hikes\, elder interviews\, and c
+ ampfire stories.
+CATEGORIES:Reunion
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0012-0819@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260819
+RRULE:FREQ=YEARLY
+SUMMARY:Walter Mercer & Evelyn Brooks — Wedding Anniversary
+DESCRIPTION:Category: Wedding Anniversary | Origin Year: 1947 | Tradition /
+  Prompt: Remember the marriage of Walter Mercer & Evelyn Brooks (Lexington
+ \, Kentucky\, USA).
+CATEGORIES:Wedding Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0013-0829@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260829
+RRULE:FREQ=YEARLY
+SUMMARY:Hannah Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1985 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Hannah Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0014-0919@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20260919
+RRULE:FREQ=YEARLY
+SUMMARY:Margaret Hall — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1952 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Margaret Hall.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0015-1003@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20261003
+RRULE:FREQ=YEARLY
+SUMMARY:Clara Vance — Birth Anniversary
+DESCRIPTION:Category: Ancestor Anniversary | Origin Year: 1898 | Tradition 
+ / Prompt: Share one verified fact or story about Clara Vance at dinner.
+CATEGORIES:Ancestor Anniversary
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0016-1016@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20261016
+RRULE:FREQ=YEARLY
+SUMMARY:Lydia Mercer-Grant — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1987 | Tradition / Prompt: Ca
+ ll or send a handwritten note to Lydia Mercer-Grant.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0017-1018@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20261018
+RRULE:FREQ=YEARLY
+SUMMARY:Autumn Ridge Hike
+DESCRIPTION:Category: Annual Tradition | Origin Year: 2018 | Tradition / Pr
+ ompt: Pack thermoses and hit the trail together — rain or shine.
+CATEGORIES:Annual Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0018-1106@family-heritage-steward
+DTSTAMP:20261227T051229Z
+DTSTART;VALUE=DATE:20261106
+RRULE:FREQ=YEARLY
+SUMMARY:David Mercer — Birthday
+DESCRIPTION:Category: Birthday | Origin Year: 1954 | Tradition / Prompt: Ca
+ ll or send a handwritten note to David Mercer.
+CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

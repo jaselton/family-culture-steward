@@ -1,0 +1,42 @@
+{
+  "family_name": "Oakridge Family",
+  "motto": "Start small, build steady, remember who we are.",
+  "mission": "A starter family archive for the Oakridge household as we begin documenting our standards and history.",
+  "lineage": [
+    {
+      "id": "OAK-001",
+      "name": "Daniel Oakridge",
+      "generation": 1,
+      "link_tested": "Daniel Oakridge (starter root)",
+      "grade": "Proven",
+      "birth": "10 APR 1988 — Austin, Texas, USA",
+      "death": "",
+      "citation": "Personal vital record on file.",
+      "source_tier": 1,
+      "next_record": "Add parents and grandparents (Generation 2 & 3).",
+      "notes": "Starter profile."
+    }
+  ],
+  "cousins": [],
+  "calendar_events": [
+    {
+      "month": 4,
+      "day": 10,
+      "type": "Birthday",
+      "title": "Daniel Oakridge — Birthday",
+      "person_or_pillar": "Daniel Oakridge",
+      "year_origin": "1988",
+      "prompt": "Family dinner and favorite homemade dessert."
+    },
+    {
+      "month": 11,
+      "day": 25,
+      "type": "Annual Tradition",
+      "title": "Gratitude Letter Night",
+      "person_or_pillar": "Faith & Character",
+      "year_origin": "2026",
+      "prompt": "Each person writes one thank-you letter to a mentor or elder."
+    }
+  ],
+  "stories": []
+}

@@ -1,0 +1,32 @@
+# Private family data and exports: never commit real family records
+private/
+families/
+family-data/
+*.ged
+!tests/fixtures/*.ged
+*.gedcom
+
+# Generated deliverables
+output/
+outputs/
+tests/validation_outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
