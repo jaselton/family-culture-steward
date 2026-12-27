@@ -4,14 +4,18 @@ Clean-room engine, skills, and sample fixtures for the **[Family Culture & Herit
 
 Most family trees end up in a drawer once the novelty of "who were my great-grandparents?" wears off. This project takes genealogy one step further: it turns verified family history into a living family culture.
 
-## Getting started
+> "In order to build a legacy, you have to know a little about where you are starting from."
 
-On a first conversation the bot asks one question at a time:
+## Start with the ancestry handoff
 
-1. **Family Name & Mode**: the family name for the charter (for example, "The Alvarez Family"), or a preview of the fictional Mercer Family sample pack.
-2. **Starting Records**: whether you already have a GEDCOM (`.ged`) file, spreadsheet, or old family notes and letters, or are starting fresh from memory.
-3. **Core Standards (3–5 Pillars)**: the 3 to 5 standards you want your family known for across generations.
-4. **Cousin & Kin Network**: whether to map extended cousins, aunts, and uncles, or start with the immediate household.
+The bot is designed to pick up where ancestry research leaves off. On a first conversation it opens with one question:
+
+> **"Have you run your ancestry already?"**
+
+- **If yes**, share the handoff from your ancestry bot, a GEDCOM (`.ged`) export, a spreadsheet, or family notes, and the steward builds directly on top of it.
+- **If no**, start from memory, or preview the fictional Mercer Family sample pack first.
+
+After the handoff, onboarding asks one question at a time: the family name for the charter, 3 to 5 core standards, and whether to map the extended cousin network or start with the immediate household.
 
 ## What it produces
 
@@ -66,7 +70,7 @@ python3 engine/family_culture_engine.py \
   --outdir output/oakridge_demo
 ```
 
-Build your own family pack the same way, pointing `--gedcom` at your export and `--family-json` at your family file:
+Build on your own ancestry handoff the same way, pointing `--gedcom` at your export and `--family-json` at your family file:
 
 ```bash
 python3 engine/family_culture_engine.py \
