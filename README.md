@@ -8,7 +8,7 @@ Ancestry is where this starts. What a family's history shows (the recurring stan
 
 ![Fictional Mercer Family Charter: what the family stood for, written down for the next generation, on one frameable page with the motto and five pillars](docs/images/img1_charter.png)
 
-![Fictional Mercer Family 8-tab workbook: Family Standards & Traditions with the five pillars and their standards](docs/images/img2_workbook.png)
+![Fictional Mercer Family 8-tab workbook: Family Standards & Traditions with weekly practices, annual traditions, and rites of passage](docs/images/img2_workbook.png)
 
 ![Fictional Mercer Family 100-year portable archive folder tree](docs/images/img3_archive.png)
 
