@@ -312,7 +312,7 @@ def validate_v9(out_dir: Path, slug: str, expect_archive: bool) -> Tuple[bool, d
         )
         checks["archive_history_guide_docx"] = dx_path.exists() and "What Our History Gives the Next Generation" in _docx_text(dx_path)
         checks["archive_history_guide_uses_stories"] = "Arthur Mercer" in md and "Small-Shop Supply-Chain Setback" in md
-        checks["archive_history_guide_open_prompts"] = "(Write the lesson this gives the next generation" in md
+        checks["archive_history_guide_open_prompts"] = ("(Write the lesson this gives the next generation" in md) or ("Draft for the family to confirm" in md)
         readme = (arch / "README-FOR-THE-NEXT-STEWARD.md").read_text(encoding="utf-8")
         checks["archive_readme_v9"] = "v9 addition" in readme and "what_our_history_gives_the_next_generation.md" in readme
     return all(checks.values()), checks

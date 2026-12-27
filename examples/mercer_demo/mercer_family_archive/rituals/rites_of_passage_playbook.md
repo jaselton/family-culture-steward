@@ -46,3 +46,14 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
 - **Age 18:** Household readiness & stewardship briefing—how a healthy marriage and home operate day-to-day.
 - **Age 21:** Pre-marriage & In-Law Alliance readiness—how to honor a new spouse's household leadership while keeping extended-family ties warm.
 - **Age 25:** Allied Household Launch—stewarding a new family formation without entitlement, contributing to the Annual House Book, and uniting cousins across surnames.
+
+## What Do You Live For? What Would You Die For?
+
+Fictional Mercer demo answers, shown only as an example. A real family answers in its own words.
+
+At the existing Age 18 rite, a young adult answers both questions in their own words. At Age 16, a young person may answer only "What do you live for?" Do not put the die-for question to young children.
+
+- **Age 16 — What do you live for?** (Open prompt: the young adult answers in their own words.)
+- **Age 18 — What do you live for?** (Open prompt: the young adult answers in their own words.)
+- **Age 18 — What would you die for?** (Open prompt: the young adult answers in their own words.)
+

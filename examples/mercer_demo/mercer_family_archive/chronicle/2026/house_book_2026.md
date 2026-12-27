@@ -27,5 +27,11 @@
 - **Other Families We Serve Alongside:** (Name the other families this household serves alongside.)
 - **Shared Service Commitment:** (Name one shared service commitment, if any.)
 
+## What Do You Live For? What Would You Die For?
+Revisit both questions at the annual renewal. Each person answers in their own words. No new recurring slot.
+- **What do you live for?** Fictional demo answer: We live for honest work, an open table, and the cousins who come after us.
+- **What would you die for?** Fictional demo answer: We would give our lives for our children and for the truth we owe them.
+- **Renewal note:** Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it.
+
 ## Sealed Letters
 Store dated annual letters from co-stewards to each other and each child in `chronicle/2026/letters/`.

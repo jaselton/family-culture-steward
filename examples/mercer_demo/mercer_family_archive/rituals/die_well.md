@@ -37,3 +37,21 @@ This short module helps the household prepare, while there is time, for a death 
 Private household planning notes only. This is not legal, medical, or estate-planning advice. Record where documents are kept, never their contents, and work out the documents themselves privately with qualified professionals.
 
 The same items appear as Section C of the `Patrimony & Household Ledger` in the workbook.
+
+## What Do You Live For? What Would You Die For?
+
+Fictional Mercer demo answers, shown only as an example. A real family answers in its own words.
+
+**Co-stewards, when building the charter, in your own words:**
+
+- What do you live for? Fictional demo answer: We live for honest work, an open table, and the cousins who come after us.
+- What would you die for? Fictional demo answer: We would give our lives for our children and for the truth we owe them.
+
+**Young adults, at the existing Age 18 rite, in their own words.** At Age 16, a young person may answer only "What do you live for?" The question "What would you die for?" waits until Age 18. Do not put the die-for question to young children.
+
+- What do you live for? (Open prompt: the young adult answers in their own words.)
+- What would you die for? (Open prompt: the young adult answers in their own words.)
+
+**Revisit at the annual renewal, at a gathering the family already keeps. No new recurring slot.**
+
+- Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it.

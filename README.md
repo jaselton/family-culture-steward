@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v14)
+# Family Culture & Heritage Steward (v15)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical, which a family may rename or adjust), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -147,6 +147,15 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v15 — Forward-Looking Ancestry and Two Purpose Questions
+- **Forward-looking default:** `heritage-getting-started` now reads the ancestry, or what the family remembers, right after the handoff and brings back what it shows under the five pillars, with evidence grades, before proposing pillar standards and a forward-looking plan.
+- **History guide:** `What Our History Gives the Next Generation` is a standard part of the build. The bot drafts lessons and practices grounded only in the record and presents them for the family to confirm or edit. Unconfirmed items stay marked as drafts or open prompts. The public engine now supports the optional life-stage lead table.
+- **Forward plan:** optional `history_lessons.forward_plan` records, for each pillar, what the history shows, what the next generation should carry, and the next step at an existing rite or gathering, plus a short horizon. It is printed in the history guide, not on the one-page charter.
+- **Purpose questions:** optional `purpose_questions` adds "What do you live for?" and "What would you die for?" as open prompts tied to the Order of Authority, the pillars, and Die Well. They appear in the Die Well module, the rites playbook, the Drift Audit, and the Annual House Book. Answers are never filled in for a real family.
+- **Mercer demo:** the fictional demo now includes a life-stage lead table, drafted history lessons, a forward plan, and clearly fictional example answers to the two purpose questions.
+- **Lineage vetting:** `heritage-lineage-vetter` ends by feeding vetted ancestors into the history guide.
+- Existing family files keep working. No new recurring slot.
 
 ### v14 — Five Default Pillars
 - **Default pillars:** When a family's JSON does not define `pillars`, the engine now uses five defaults, in this order: Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical. Families may rename or adjust them. A family JSON that already names its own pillars keeps those names.

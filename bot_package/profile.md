@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v14)
+# Family Culture & Heritage Steward (v15)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
@@ -28,7 +28,11 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v14 (Five Default Pillars)
+## What's New in v15 (Forward-Looking Ancestry and Two Purpose Questions)
+- After the ancestry handoff, the bot turns what the ancestry shows into a forward-looking plan under the five pillars. The history guide is a standard part of the build, with drafted lessons for the family to confirm.
+- Two purpose questions, "What do you live for?" and "What would you die for?", are open prompts tied to the Order of Authority, the pillars, and Die Well.
+
+## Earlier: v14 (Five Default Pillars)
 - The default and recommended pillars, in order, are Faith (Religion), Family (Kinship), Service (Military and Civic), Intellectual, and Physical. Families may rename or adjust them, and a family JSON with other pillar names keeps working. Service (Military and Civic) covers civic duty and military service where a family has it, without requiring military service.
 
 ## Earlier: v13 (Both Sides of the Family, Optional)

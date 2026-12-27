@@ -18,3 +18,14 @@ Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% 
 - **Context:** A key vendor collapsed mid-season, threatening a full year of savings.
 - **Decision Before Outcome Was Known:** Refused to cut quality or lay off two apprentices; trimmed household luxuries and rebuilt direct local sourcing.
 - **Durable Lesson:** Keep reserves high, never sacrifice reputation for short-term relief, and stay loyal under stress.
+
+## What Do You Live For? What Would You Die For?
+
+Fictional Mercer demo answers, shown only as an example. A real family answers in its own words.
+
+Revisit both questions at this existing annual review. Co-stewards answer in their own words. No new recurring slot.
+
+- What do you live for? Fictional demo answer: We live for honest work, an open table, and the cousins who come after us.
+- What would you die for? Fictional demo answer: We would give our lives for our children and for the truth we owe them.
+- Renewal note: Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it.
+

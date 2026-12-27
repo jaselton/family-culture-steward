@@ -46,5 +46,5 @@ When drafting an ancestor story from a GEDCOM entry, census record, letter, or o
 ## Packaging Deliverables
 Save the updated pillars, stories, and guardrails into the family's JSON file and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` (with `--export-archive` when updating the 100-year archive).
 
-## What Our History Gives the Next Generation (v9, Optional)
-The ancestor stories in the Charter & Story Book feed an optional archive guide, `rituals/what_our_history_gives_the_next_generation.md`, which pairs each verified ancestor or recorded hard season with a lesson, a practice to carry on, the life stage where it helps, and a question or resource for a child or grandchild. Keep each story's evidence grade with its lesson, and leave lessons the family has not written as open prompts.
+## What Our History Gives the Next Generation (standard part of the build)
+The ancestor stories in the Charter & Story Book feed an optional archive guide, `rituals/what_our_history_gives_the_next_generation.md`, which pairs each verified ancestor or recorded hard season with a lesson, a practice to carry on, the life stage where it helps, and a question or resource for a child or grandchild. Include this guide in every build. Draft candidate lessons and practices grounded only in the record and present them for the family to confirm or edit. Mark unconfirmed lessons as drafts, or leave them as open prompts. Keep each story's evidence grade with its lesson, and never upgrade a grade.

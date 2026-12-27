@@ -403,6 +403,8 @@ def get_history_lessons(data: Dict[str, Any]) -> Dict[str, Any]:
         "entries": entries,
         "life_stages": stages,
         "auto": auto,
+        "lead_heading": _v9_text(cfg.get("lead_heading")),
+        "lead": [str(v).strip() for v in cfg.get("lead")] if isinstance(cfg.get("lead"), list) else _as_text_list(cfg.get("lead")),
     }
 
 
@@ -415,15 +417,21 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
     family_name = data["family_name"]
     g = get_history_lessons(data)
     lines = [
-        f"# {family_name} — {g['title']} (v9, Optional)",
+        f"# {family_name} — {g['title']} (standard part of the build)",
         "",
         f"*{g['intro']}*",
         "",
+    ]
+    if g["lead"]:
+        lines.extend([f"## {g['lead_heading'] or 'Lessons by Life Stage'}", ""])
+        lines.extend(g["lead"])
+        lines.append("")
+    lines.extend([
         "## How to Use This Guide",
         "",
         g["how_to_use"],
         "",
-    ]
+    ])
     if not g["entries"]:
         lines.extend([
             "_No ancestor stories or hard seasons are recorded yet. Add one verified ancestor story, then write the lesson, the practice, the life stage, and a question for the next generation._",
@@ -470,6 +478,7 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
         lines.extend(["### Not yet assigned to a life stage", ""])
         lines.extend(f"- {e['source']}" for e in unassigned)
         lines.append("")
+    lines.extend(forward_plan_lines(data))
     lines.extend([
         "## Guardrail",
         "",
@@ -477,6 +486,20 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
         "",
     ])
     return "\n".join(lines)
+
+
+def _v12_flush_table(doc: Any, rows: List[List[str]]) -> None:
+    """Render collected markdown table rows as a Word table (v12, only used when a table is present)."""
+    table = doc.add_table(rows=len(rows), cols=max(len(r) for r in rows))
+    table.style = "Table Grid"
+    for ri, r in enumerate(rows):
+        for ci, c in enumerate(r):
+            cell = table.cell(ri, ci)
+            cell.text = ""
+            for idx, part in enumerate(c.split("**")):
+                if part:
+                    run = cell.paragraphs[0].add_run(part)
+                    run.bold = idx % 2 == 1 or ri == 0
 
 
 def write_history_lessons_docx(data: Dict[str, Any], path: Path) -> None:
@@ -491,6 +514,20 @@ def write_history_lessons_docx(data: Dict[str, Any], path: Path) -> None:
             text = line.lstrip("#").strip()
             doc.add_heading(text, level=min(level, 3) if level > 1 else 0)
             continue
+        if line.startswith("|") and line.endswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if all(c and set(c) <= set("-: ") for c in cells):
+                continue
+            rows = getattr(doc, "_v12_table_rows", None)
+            if rows is None:
+                rows = []
+                doc._v12_table_rows = rows
+            rows.append(cells)
+            continue
+        rows = getattr(doc, "_v12_table_rows", None)
+        if rows:
+            _v12_flush_table(doc, rows)
+            doc._v12_table_rows = None
         bullet = line.startswith("- ")
         if bullet:
             line = line[2:]
@@ -506,7 +543,159 @@ def write_history_lessons_docx(data: Dict[str, Any], path: Path) -> None:
         if line.startswith("*") and line.endswith("*") and "**" not in line:
             for run in p.runs:
                 run.italic = True
+    rows = getattr(doc, "_v12_table_rows", None)
+    if rows:
+        _v12_flush_table(doc, rows)
     doc.save(str(path))
+
+
+
+# ---------------------------------------------------------------------------
+# v15: forward-looking plan and the two purpose questions.
+# Optional JSON fields:
+#   history_lessons.forward_plan: horizon, pillars[{pillar, history_shows,
+#     carry_forward, next_step}], status
+#   purpose_questions: intro, co_stewards_live_for, co_stewards_die_for,
+#     young_adult_live_for, young_adult_die_for, renewal
+# Missing fields become open prompts. Answers are never filled in for a family.
+# Existing family files keep working.
+# ---------------------------------------------------------------------------
+V15_OPEN = "(Open prompt: the family answers in its own words.)"
+V15_DRAFT = "(Draft prompt: the family confirms or edits this.)"
+
+
+def get_forward_plan(data: Dict[str, Any]) -> Dict[str, Any]:
+    cfg = data.get("history_lessons") or {}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    fp = cfg.get("forward_plan") or data.get("forward_plan") or {}
+    if not isinstance(fp, dict):
+        fp = {}
+    rows = []
+    raw_rows = fp.get("pillars") if isinstance(fp.get("pillars"), list) else []
+    by_name = {}
+    for row in raw_rows:
+        if isinstance(row, dict) and _v9_text(row.get("pillar")):
+            by_name[_v9_text(row.get("pillar"))] = row
+    pillars = data.get("pillars") or []
+    names = [_v9_text(p.get("pillar")) for p in pillars if isinstance(p, dict) and _v9_text(p.get("pillar"))]
+    for name in by_name:
+        if name not in names:
+            names.append(name)
+    lessons = get_history_lessons(data)
+    for name in names:
+        row = by_name.get(name) or {}
+        shows = _v9_text(row.get("history_shows"))
+        if not shows:
+            bits = []
+            for e in lessons["entries"]:
+                if e.get("pillar") == name and e.get("lesson") and e["lesson"] != V9_LESSON_PROMPT:
+                    bits.append(f"{e['source']}: {e['lesson']}")
+            shows = " ".join(bits) if bits else V15_OPEN
+        carry = _v9_text(row.get("carry_forward"))
+        if not carry:
+            for p in pillars:
+                if isinstance(p, dict) and _v9_text(p.get("pillar")) == name and _v9_text(p.get("standard")):
+                    carry = _v9_text(p.get("standard")) + " " + V15_DRAFT
+                    break
+            carry = carry or V15_OPEN
+        step = _v9_text(row.get("next_step")) or V15_OPEN
+        rows.append({
+            "pillar": name,
+            "history_shows": shows,
+            "carry_forward": carry,
+            "next_step": step,
+        })
+    return {
+        "horizon": _v9_text(fp.get("horizon")) or "(Open prompt: what do we hope our children and grandchildren will be known for?)",
+        "rows": rows,
+        "status": _v9_text(fp.get("status")),
+    }
+
+
+def forward_plan_lines(data: Dict[str, Any]) -> List[str]:
+    fp = get_forward_plan(data)
+    lines = [
+        "## Forward-Looking Plan",
+        "",
+        "Ancestry is the source. For each pillar, this plan sets what the family's history shows beside what the family wants the next generation to carry, and one next step at a rite or gathering the family already keeps. Drafts and open prompts stay marked until the family confirms them.",
+        "",
+    ]
+    if fp["status"]:
+        lines.extend([f"*Status: {fp['status']}*", ""])
+    lines.extend([
+        "| Pillar | What our history shows | What we want the next generation to carry | Next step at an existing rite or gathering |",
+        "|---|---|---|---|",
+    ])
+    for row in fp["rows"]:
+        lines.append("| " + " | ".join([row["pillar"], row["history_shows"], row["carry_forward"], row["next_step"]]) + " |")
+    lines.extend([
+        "",
+        "**Horizon for the next generation:** " + fp["horizon"],
+        "",
+    ])
+    return lines
+
+
+def get_purpose_questions(data: Dict[str, Any]) -> Dict[str, str]:
+    cfg = data.get("purpose_questions") or {}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    def val(key: str) -> str:
+        return _v9_text(cfg.get(key)) or V15_OPEN
+    return {
+        "intro": _v9_text(cfg.get("intro")) or (
+            "Two foundational purpose questions, tied to the Order of Authority and the pillars: "
+            "What do you live for? What would you die for? They belong with Die Well, because living well now and dying well belong together. "
+            "Each person answers in their own words."
+        ),
+        "co_stewards_live_for": val("co_stewards_live_for"),
+        "co_stewards_die_for": val("co_stewards_die_for"),
+        "young_adult_live_for": val("young_adult_live_for"),
+        "young_adult_die_for": val("young_adult_die_for"),
+        "renewal": val("renewal"),
+    }
+
+
+def purpose_question_lines(data: Dict[str, Any], audience: str) -> List[str]:
+    pq = get_purpose_questions(data)
+    lines = ["## What Do You Live For? What Would You Die For?", "", pq["intro"], ""]
+    if audience in ("die_well", "all"):
+        lines.extend([
+            "**Co-stewards, when building the charter, in your own words:**",
+            "",
+            f"- What do you live for? {pq['co_stewards_live_for']}",
+            f"- What would you die for? {pq['co_stewards_die_for']}",
+            "",
+            "**Young adults, at the existing Age 18 rite, in their own words.** At Age 16, a young person may answer only \"What do you live for?\" The question \"What would you die for?\" waits until Age 18. Do not put the die-for question to young children.",
+            "",
+            f"- What do you live for? {pq['young_adult_live_for']}",
+            f"- What would you die for? {pq['young_adult_die_for']}",
+            "",
+            "**Revisit at the annual renewal, at a gathering the family already keeps. No new recurring slot.**",
+            "",
+            f"- {pq['renewal']}",
+            "",
+        ])
+    elif audience == "rites":
+        lines.extend([
+            "At the existing Age 18 rite, a young adult answers both questions in their own words. At Age 16, a young person may answer only \"What do you live for?\" Do not put the die-for question to young children.",
+            "",
+            f"- **Age 16 — What do you live for?** {pq['young_adult_live_for']}",
+            f"- **Age 18 — What do you live for?** {pq['young_adult_live_for']}",
+            f"- **Age 18 — What would you die for?** {pq['young_adult_die_for']}",
+            "",
+        ])
+    elif audience == "renewal":
+        lines.extend([
+            "Revisit both questions at this existing annual review. Co-stewards answer in their own words. No new recurring slot.",
+            "",
+            f"- What do you live for? {pq['co_stewards_live_for']}",
+            f"- What would you die for? {pq['co_stewards_die_for']}",
+            f"- Renewal note: {pq['renewal']}",
+            "",
+        ])
+    return lines
 
 
 def slugify(name: str) -> str:
@@ -757,6 +946,8 @@ def merge_family_data(
         "die_well": {},
         # v9 optional "What Our History Gives the Next Generation" guide
         "history_lessons": {},
+        # v15 optional purpose questions
+        "purpose_questions": {},
     }
 
     if json_path and json_path.exists():
@@ -769,6 +960,7 @@ def merge_family_data(
             "order_of_authority", "rite_restraint_and_duty", "beyond_the_household",
             "die_well",
             "history_lessons",
+            "purpose_questions",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -2801,6 +2993,14 @@ def build_house_book_docx(
         rb2.font.size = Pt(10)
         rb2.font.color.rgb = dark_rgb
 
+    pq = get_purpose_questions(data)
+    add_section_heading("What Do You Live For? What Would You Die For?")
+    p_pq = doc.add_paragraph()
+    p_pq.add_run("Revisit both questions at the annual renewal. Each person answers in their own words. No new recurring slot.\n")
+    p_pq.add_run(f"What do you live for? {pq['co_stewards_live_for']}\n")
+    p_pq.add_run(f"What would you die for? {pq['co_stewards_die_for']}\n")
+    p_pq.add_run(f"Renewal note: {pq['renewal']}")
+
     p_ft = doc.add_paragraph()
     p_ft.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_ft.paragraph_format.space_before = Pt(14)
@@ -2942,7 +3142,10 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
 - **Age 18:** Household readiness & stewardship briefing—how a healthy marriage and home operate day-to-day.
 - **Age 21:** Pre-marriage & In-Law Alliance readiness—how to honor a new spouse's household leadership while keeping extended-family ties warm.
 - **Age 25:** Allied Household Launch—stewarding a new family formation without entitlement, contributing to the Annual House Book, and uniting cousins across surnames.
-""",
+"""
+        + "\n"
+        + "\n".join(purpose_question_lines(data, "rites"))
+        + "\n",
         encoding="utf-8",
     )
 
@@ -3193,6 +3396,7 @@ Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% 
 {chr(10).join(cl_blocks)}""",
         encoding="utf-8",
     )
+    drift_md.write_text(drift_md.read_text(encoding="utf-8").rstrip() + "\n\n" + "\n".join(purpose_question_lines(data, "renewal")) + "\n", encoding="utf-8")
 
     dyk_md = rituals_dir / "do_you_know_20_questions.md"
     dyk_md.write_text(
@@ -3312,6 +3516,12 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         f"- **Church, Civic Body, or Service Commitment:** {beyond_md['church_civic_or_service']}",
         f"- **Other Families We Serve Alongside:** {beyond_md['families_served_alongside']}",
         f"- **Shared Service Commitment:** {beyond_md['shared_service_commitment']}",
+        "",
+        "## What Do You Live For? What Would You Die For?",
+        "Revisit both questions at the annual renewal. Each person answers in their own words. No new recurring slot.",
+        f"- **What do you live for?** {get_purpose_questions(data)['co_stewards_live_for']}",
+        f"- **What would you die for?** {get_purpose_questions(data)['co_stewards_die_for']}",
+        f"- **Renewal note:** {get_purpose_questions(data)['renewal']}",
         "",
         "## Sealed Letters",
         f"Store dated annual letters from co-stewards to each other and each child in `chronicle/{chronicle_year}/letters/`.",
@@ -3568,6 +3778,7 @@ Favor what equips the next household to build and serve over passive wealth. The
         "The same items appear as Section C of the `Patrimony & Household Ledger` in the workbook.",
         "",
     ])
+    dw_lines.extend(purpose_question_lines(data, "die_well"))
     die_well_md.write_text("\n".join(dw_lines), encoding="utf-8")
 
     # v9: optional "What Our History Gives the Next Generation" guide
