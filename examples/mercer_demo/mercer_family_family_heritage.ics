@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:Mercer Family Heritage Calendar
 BEGIN:VEVENT
 UID:mercer_family-0001-0101@family-heritage-steward
-DTSTAMP:20261227T051229Z
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260101
 RRULE:FREQ=YEARLY
 SUMMARY:New Year Family Charter Reading
@@ -17,8 +17,19 @@ CATEGORIES:Annual Tradition
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0002-0127@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0002-0103@family-heritage-steward
+DTSTAMP:20261227T053920Z
+DTSTART;VALUE=DATE:20260103
+RRULE:FREQ=YEARLY
+SUMMARY:Annual Charter Reading & House Book Sealing
+DESCRIPTION:Category: Family Tradition | Tradition / Prompt: First weekend 
+ of January: read the Charter aloud and seal the prior year's House Book.
+CATEGORIES:Family Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0003-0127@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260127
 RRULE:FREQ=YEARLY
 SUMMARY:Evelyn Brooks — Birth Anniversary
@@ -28,8 +39,8 @@ CATEGORIES:Ancestor Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0003-0205@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0004-0205@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260205
 RRULE:FREQ=YEARLY
 SUMMARY:Caleb Mercer — Birthday
@@ -39,8 +50,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0004-0311@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0005-0311@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260311
 RRULE:FREQ=YEARLY
 SUMMARY:Thomas Mercer — Birthday
@@ -50,8 +61,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0005-0424@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0006-0424@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260424
 RRULE:FREQ=YEARLY
 SUMMARY:Ruth Mercer — Birthday
@@ -61,8 +72,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0006-0514@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0007-0514@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260514
 RRULE:FREQ=YEARLY
 SUMMARY:Arthur Mercer — Birth Anniversary
@@ -72,8 +83,19 @@ CATEGORIES:Ancestor Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0007-0608@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0008-0518@family-heritage-steward
+DTSTAMP:20261227T053920Z
+DTSTART;VALUE=DATE:20260518
+RRULE:FREQ=YEARLY
+SUMMARY:Spring Family Service Day
+DESCRIPTION:Category: Family Tradition | Tradition / Prompt: Hands-on local
+  community service project together.
+CATEGORIES:Family Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0009-0608@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260608
 RRULE:FREQ=YEARLY
 SUMMARY:Thomas Mercer & Margaret Hall — Wedding Anniversary
@@ -84,8 +106,8 @@ CATEGORIES:Wedding Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0008-0612@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0010-0612@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260612
 RRULE:FREQ=YEARLY
 SUMMARY:Arthur Mercer & Clara Vance — Wedding Anniversary
@@ -96,8 +118,8 @@ CATEGORIES:Wedding Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0009-0618@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0011-0618@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260618
 RRULE:FREQ=YEARLY
 SUMMARY:Walter Mercer — Birth Anniversary
@@ -107,8 +129,8 @@ CATEGORIES:Ancestor Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0010-0712@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0012-0712@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260712
 RRULE:FREQ=YEARLY
 SUMMARY:Samuel Mercer — Birthday
@@ -118,8 +140,19 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0011-0717@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0013-0712@family-heritage-steward
+DTSTAMP:20261227T053920Z
+DTSTART;VALUE=DATE:20260712
+RRULE:FREQ=YEARLY
+SUMMARY:Summer Backcountry Challenge Hike
+DESCRIPTION:Category: Family Tradition | Tradition / Prompt: Annual multi-g
+ enerational trail day.
+CATEGORIES:Family Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0014-0717@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260717
 RRULE:FREQ=YEARLY
 SUMMARY:Mercer Biennial Family Reunion
@@ -130,8 +163,8 @@ CATEGORIES:Reunion
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0012-0819@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0015-0819@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260819
 RRULE:FREQ=YEARLY
 SUMMARY:Walter Mercer & Evelyn Brooks — Wedding Anniversary
@@ -142,8 +175,8 @@ CATEGORIES:Wedding Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0013-0829@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0016-0829@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260829
 RRULE:FREQ=YEARLY
 SUMMARY:Hannah Mercer — Birthday
@@ -153,8 +186,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0014-0919@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0017-0919@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20260919
 RRULE:FREQ=YEARLY
 SUMMARY:Margaret Hall — Birthday
@@ -164,8 +197,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0015-1003@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0018-1003@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20261003
 RRULE:FREQ=YEARLY
 SUMMARY:Clara Vance — Birth Anniversary
@@ -175,8 +208,19 @@ CATEGORIES:Ancestor Anniversary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0016-1016@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0019-1015@family-heritage-steward
+DTSTAMP:20261227T053920Z
+DTSTART;VALUE=DATE:20261015
+RRULE:FREQ=YEARLY
+SUMMARY:Forebears & Stories Evening
+DESCRIPTION:Category: Family Tradition | Tradition / Prompt: Verified ances
+ tor stories and Do You Know? table conversations.
+CATEGORIES:Family Tradition
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0020-1016@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20261016
 RRULE:FREQ=YEARLY
 SUMMARY:Lydia Mercer-Grant — Birthday
@@ -186,8 +230,8 @@ CATEGORIES:Birthday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0017-1018@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0021-1018@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20261018
 RRULE:FREQ=YEARLY
 SUMMARY:Autumn Ridge Hike
@@ -197,14 +241,25 @@ CATEGORIES:Annual Tradition
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mercer_family-0018-1106@family-heritage-steward
-DTSTAMP:20261227T051229Z
+UID:mercer_family-0022-1106@family-heritage-steward
+DTSTAMP:20261227T053920Z
 DTSTART;VALUE=DATE:20261106
 RRULE:FREQ=YEARLY
 SUMMARY:David Mercer — Birthday
 DESCRIPTION:Category: Birthday | Origin Year: 1954 | Tradition / Prompt: Ca
  ll or send a handwritten note to David Mercer.
 CATEGORIES:Birthday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mercer_family-0023-1205@family-heritage-steward
+DTSTAMP:20261227T053920Z
+DTSTART;VALUE=DATE:20261205
+RRULE:FREQ=YEARLY
+SUMMARY:Annual Co-Steward Retreat & Drift Audit
+DESCRIPTION:Category: Family Tradition | Tradition / Prompt: 2-night couple
+  retreat: 70% rest\, 30% Charter review & Drift Audit.
+CATEGORIES:Family Tradition
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

@@ -1,67 +1,67 @@
-# Family Culture & Heritage Steward
+# Family Culture & Heritage Steward (v3)
 
-Clean-room engine, skills, and sample fixtures for the **[Family Culture & Heritage Steward](https://x.ai/bot/BJ8l1pap-qcqpNEOcbr6J)** Grok Bot.
+**Durable Multi-Generational Legacy Operating System** — a clean-room Python engine and 5-skill AI bot package that turns verified family genealogy (GEDCOM or JSON/CSV) into a living family culture and platform-independent **100-year portable archive**.
 
-Most family trees end up in a drawer once the novelty of "who were my great-grandparents?" wears off. This project takes genealogy one step further: it turns verified family history into a living family culture.
+Built to take the handoff from an ancestry bot or family-tree research and build on top of it: moving from static dates on a pedigree chart to shared standards, honest oscillating narratives, age-tiered rites of passage, extended-cousin outreach, and an annual bound House Book.
 
-> "In order to build a legacy, you have to know a little about where you are starting from."
+## What's New in v3
+- **3-Layer 100-Year Portable Archive (`--export-archive`):** Generates `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/`, and `lineage/` in open, human-readable formats built for the 3-2-1 backup standard.
+- **Annual House Book (`--chronicle-year YYYY`):** Compiles the year's Chronicle highlights, non-negotiable dates, Collapse Ledger, Annual Drift Audit, and verification guardrails into a print-ready `house_book_YYYY.docx` and `.md`.
+- **7th Live-Formula Excel Tab (`Rites & Pace Tracker`):** Dynamically tracks children's age-tiered rites and Age-Indexed Pace Checks (Ages 7, 12, 16, 18, 21, 25, 30) with zero formula errors in LibreOffice Calc.
+- **Native Co-Steward Mode:** Equal partner authorship (`co_stewards`), Covenant Anchor on Page 1 of the Charter, and a 70/30 Annual Co-Steward Retreat playbook.
+- **5th Bundled Skill (`heritage-legacy-architecture`):** Guides families through Co-Steward Mode, Rites of Passage & Pace Checks, the Annual 3rd-Gen Drift Audit, the Collapse Ledger, and the Emory "Do You Know?" 20-Question Audit.
 
-## Start with the ancestry handoff
+## Core Deliverables
 
-The bot is designed to pick up where ancestry research leaves off. On a first conversation it opens with one question:
+| Deliverable | Format | Contents |
+| :--- | :--- | :--- |
+| **Family Steward Workbook** | `.xlsx` (7 tabs, live formulas) | `Family Dashboard`, `Lineage Evidence Ledger`, `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Methodology & Privacy Guide` |
+| **Family Charter & Story Book** | `.docx` + `.md` | Frameable Page 1 Charter (with Co-Steward Anchor), "On This Day" ancestor stories, quarterly digest template, reunion checklist |
+| **Family Heritage Calendar** | `.ics` (RFC 5545) | Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates |
+| **3-Layer Portable Archive** | Directory bundle (`--export-archive`) | `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/house_book_YYYY.docx`, `lineage/` |
+| **Machine-Readable Summary** | `.json` | Verification rates, outreach health, overdue kin, and v3 milestone counts |
 
-> **"Have you run your ancestry already?"**
+## Repository Structure
 
-- **If yes**, share the handoff from your ancestry bot, a GEDCOM (`.ged`) export, a spreadsheet, or family notes, and the steward builds directly on top of it.
-- **If no**, start from memory, or preview the fictional Mercer Family sample pack first.
-
-After the handoff, onboarding asks one question at a time: the family name for the charter, 3 to 5 core standards, and whether to map the extended cousin network or start with the immediate household.
-
-## What it produces
-
-The engine writes four deliverables for a family:
-
-| Deliverable | File | Contents |
-| --- | --- | --- |
-| Family Steward Workbook | `.xlsx` | 6 tabs with live Excel formulas: Family Dashboard, Lineage Evidence Ledger, Cousin & Kin Network, Annual Family Calendar, Family Standards & Traditions, Methodology & Privacy Guide. |
-| Family Charter & Ancestor Story Book | `.docx` and `.md` | A frameable one-page Family Charter, "On This Day" ancestor stories that separate verified facts from family lore, a quarterly cousin digest template, and a reunion checklist. |
-| Heritage Calendar | `.ics` | Annual recurring birthdays, ancestor anniversaries, and family traditions, ready to import into Apple Calendar or Google Calendar. |
-| Structured Summary | `.json` | A machine-readable snapshot of lineage grades, verification rates, kin-network health, and overdue check-ins. |
-
-Lineage links are graded **Proven**, **Probable**, **Unverified**, or **Disproved**. The skills never invent ancestors, dates, or citations.
-
-## Repository layout
-
-```
-engine/family_culture_engine.py   Clean-room generator (Python 3, openpyxl, python-docx)
-bot_package/                      Bot profile and the four heritage skills
-  profile.md
-  heritage-getting-started.md
-  heritage-charter-and-stories.md
-  heritage-lineage-vetter.md
-  heritage-cousin-network.md
-tests/fixtures/                   Fictional Mercer Family and Oakridge starter fixtures
-tests/run_validation.py           Validation suite for both fictional benchmarks
-examples/                         Pre-generated Mercer Family demo outputs
+```text
+engine/
+  family_culture_engine.py          # Clean-room v3 CLI engine (zero hardcoded family data)
+bot_package/
+  profile.md                        # Bot profile description
+  heritage-getting-started.md       # Skill 1: Ancestry handoff + Co-Steward onboarding
+  heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
+  heritage-lineage-vetter.md        # Skill 3: Primary-source genealogy vetting & grading
+  heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
+  heritage-legacy-architecture.md   # Skill 5 (v3): 100-year archive, Rites, Drift Audit & House Book
+tests/
+  fixtures/                         # Fictional demo families only (Mercer & Oakridge)
+  run_validation.py                 # 7-tab LibreOffice formula recalc + archive + .ics/.docx validator
+  privacy_scan.py                   # Recursive clean-room privacy scanner (including .xlsx/.docx XML)
+examples/
+  mercer_demo/                      # Pre-generated fictional Mercer Family v3 sample outputs
 ```
 
-## Quick start
+## Quick Start
+
+Install Python dependencies:
 
 ```bash
-python3 -m pip install openpyxl python-docx
+pip install -r requirements.txt
 ```
 
-Run the fictional **Mercer Family** demo (a four-generation GEDCOM plus family JSON):
+Run the full fictional **Mercer Family** v3 demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
 
 ```bash
 python3 engine/family_culture_engine.py \
   --family-name "Mercer Family" \
   --gedcom tests/fixtures/mercer_family.ged \
   --family-json tests/fixtures/mercer_family.json \
-  --outdir output/mercer_demo
+  --outdir output/mercer_demo \
+  --export-archive \
+  --chronicle-year 2026
 ```
 
-Run the smaller **Oakridge** starter (family JSON only, no GEDCOM):
+Run the smaller **Oakridge** starter (JSON only, backward-compatible mode):
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -70,33 +70,34 @@ python3 engine/family_culture_engine.py \
   --outdir output/oakridge_demo
 ```
 
-Build on your own ancestry handoff the same way, pointing `--gedcom` at your export and `--family-json` at your family file:
+Build on your own ancestry handoff:
 
 ```bash
 python3 engine/family_culture_engine.py \
   --family-name "<Family Name>" \
   --family-json "<path/to/family.json>" \
   --gedcom "<path/to/tree.ged>" \
-  --outdir output/my_family
+  --outdir output/my_family \
+  --export-archive \
+  --chronicle-year 2026
 ```
 
-Optional: `--family-csv` adds a living-kin list, and `--as-of YYYY-MM-DD` fixes the reference date used for outreach status.
+Optional flags: `--family-csv` adds a living-kin list, `--as-of YYYY-MM-DD` fixes the reference date, and `--export-archive [DIR]` writes the 3-layer archive to `DIR` (or `<outdir>/<slug>_archive` if omitted).
 
-## Tests
+## Validation & Privacy Audit
 
 ```bash
 python3 tests/run_validation.py
 ```
 
-The suite runs both fictional benchmarks, recalculates every workbook in LibreOffice headless, checks for zero formula errors, and validates the `.ics` and `.docx` structure. LibreOffice, `openpyxl`, and `python-docx` are required.
+`run_validation.py` runs both fictional benchmarks, recalculates every 7-tab workbook in LibreOffice headless to verify **0 formula errors**, checks RFC 5545 `.ics` compliance, validates Charter and House Book `.docx` files, and verifies all 3 archive layers.
 
 ## Privacy
 
-- This repository contains only the engine, the skills, and **fictional** sample families. It contains no real family's records.
+- This repository contains only the engine, the 5 skills, and **fictional** sample families. It contains no real family's records.
 - Keep your own family files out of version control. `.gitignore` excludes private family folders (`private/`, `families/`), GEDCOM exports outside `tests/fixtures/`, generated `output/`, and local environments.
 - Living relatives' phone numbers, street addresses, and personal emails stay private. Do not store SSNs, financial accounts, or private medical details in a family workbook.
 - Before sharing a workbook outside the immediate family, remove the Cousin & Kin Network tab and redact living relatives' birth dates.
-- The bot drafts digest emails and archive requests for review. It never sends them on its own.
 
 ## License
 

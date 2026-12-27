@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import re
+import shutil
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -53,7 +54,20 @@ STATUS_STYLES = {
     "Unverified": ("FCE8E6", "8C1D18"),
     "OVERDUE": ("FCE8E6", "8C1D18"),
     "Disproved": ("F3E5F5", "4A148C"),
+    "COMPLETED": ("E6F4EA", "1E4620"),
+    "ACTIVE": ("FEF7E0", "7A4F01"),
+    "UPCOMING": ("E8EEF5", "1B365D"),
 }
+
+DEFAULT_RITE_MILESTONES: List[Tuple[int, str, str]] = [
+    (7, "First Responsibility", "Personal Scripture/canon starter, first household duty, one-on-one parent date."),
+    (12, "Threshold of Young Adulthood", "Parent-child challenge trip, written letter of blessing & charge, keepsake, first Pace Check."),
+    (16, "Stewardship & Public Voice", "Real ownership over a budget/project/trip segment, formal dinner & 2-minute Family Toast, Pace Check."),
+    (18, "Adult Council & Primary Sources", "Seat at the adult family table, civic/primary-source literacy, Collapse Ledger briefing, Pace Check."),
+    (21, "Adult Council & Archive Handoff", "Voice in annual family giving & Charter review, full Portable Archive & sealed letters handoff."),
+    (25, "Pace Check — Early Adulthood", "Self-directed historical comparison brief: one strength to adopt, one blind spot to avoid."),
+    (30, "Pace Check — Generational Stewardship", "Stewardship review: what you are building, mentoring, and handing on to the next generation."),
+]
 
 MONTH_MAP = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
@@ -284,15 +298,28 @@ def merge_family_data(
         "pillars": [],
         "stories": [],
         "reunion_next": {},
+        # v3 backward-compatible durable legacy extensions
+        "co_stewards": [],
+        "charter_anchor": "",
+        "non_negotiable_dates": [],
+        "children": [],
+        "collapse_ledger": [],
+        "drift_audit": {},
+        "chronicle_entries": [],
+        "verification_guardrails": [],
     }
 
     if json_path and json_path.exists():
         with json_path.open("r", encoding="utf-8") as f:
             loaded = json.load(f)
-        for key in ("family_name", "motto", "mission", "reunion_next"):
+        for key in ("family_name", "motto", "mission", "reunion_next", "charter_anchor", "drift_audit"):
             if loaded.get(key):
                 data[key] = loaded[key]
-        for key in ("lineage", "cousins", "calendar_events", "pillars", "stories"):
+        for key in (
+            "lineage", "cousins", "calendar_events", "pillars", "stories",
+            "co_stewards", "non_negotiable_dates", "children",
+            "collapse_ledger", "chronicle_entries", "verification_guardrails",
+        ):
             if loaded.get(key):
                 data[key] = list(loaded[key])
 
@@ -437,6 +464,25 @@ def merge_family_data(
             },
         ]
 
+    existing_cal_titles = {str(e.get("title", "")).lower() for e in data["calendar_events"]}
+    for nnd in data.get("non_negotiable_dates", []):
+        md_raw = str(nnd.get("month_day", "")).strip()
+        m_match = re.match(r"^(\d{1,2})-(\d{1,2})$", md_raw)
+        title = str(nnd.get("title", "")).strip()
+        if m_match and title and title.lower() not in existing_cal_titles:
+            mm_i, dd_i = int(m_match.group(1)), int(m_match.group(2))
+            if 1 <= mm_i <= 12 and 1 <= dd_i <= 31:
+                data["calendar_events"].append({
+                    "month": mm_i,
+                    "day": dd_i,
+                    "type": "Family Tradition",
+                    "title": title,
+                    "person_or_pillar": nnd.get("pillar", "Traditions"),
+                    "year_origin": "",
+                    "prompt": nnd.get("notes", f"Non-negotiable annual family anchor ({nnd.get('pillar', 'Traditions')})."),
+                })
+                existing_cal_titles.add(title.lower())
+
     data["lineage"].sort(key=lambda x: (int(x.get("generation") or 99), str(x.get("name", ""))))
     data["calendar_events"].sort(key=lambda x: (int(x.get("month") or 12), int(x.get("day") or 31), str(x.get("title", ""))))
 
@@ -514,6 +560,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_cousins = wb.create_sheet("Cousin & Kin Network")
     ws_cal = wb.create_sheet("Annual Family Calendar")
     ws_pillars = wb.create_sheet("Family Standards & Traditions")
+    ws_rites = wb.create_sheet("Rites & Pace Tracker")
     ws_guide = wb.create_sheet("Methodology & Privacy Guide")
 
     family_name = data["family_name"]
@@ -792,7 +839,133 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     _auto_fit(ws_pillars)
 
     # ------------------------------------------------------------------
-    # Tab 6: Methodology & Privacy Guide
+    # Tab 6: Rites & Pace Tracker (v3 Live-Formula Milestone Tracker)
+    # ------------------------------------------------------------------
+    rites_headers = [
+        "Child Name", "Birth Year", "Current Age", "Milestone Age",
+        "Rite / Pace Check", "Target Year", "Years Until", "Status",
+        "Milestone Focus & Notes",
+    ]
+    _style_banner(
+        ws_rites, len(rites_headers),
+        f"{family_name} — Rites of Passage & Age-Indexed Pace Tracker",
+        "Live-formula milestone schedule (Ages 7, 12, 16, 18, 21, 25, 30). No sensitive PII stored.",
+    )
+
+    children_list = data.get("children") or []
+    rites_entries: List[Tuple[int, str, int, int, str, str]] = []
+    for ch in children_list:
+        cname = str(ch.get("name", "")).strip()
+        byear = ch.get("birth_year")
+        if not cname or byear is None:
+            continue
+        byear_i = int(byear)
+        custom_note = str(ch.get("notes", "")).strip()
+        for m_age, m_title, m_focus in DEFAULT_RITE_MILESTONES:
+            note_txt = m_focus if not custom_note else (f"{m_focus} ({custom_note})" if m_age == 7 else m_focus)
+            rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt))
+    rites_entries.sort(key=lambda x: (x[0], x[1], x[3]))
+
+    rites_hdr_row = 6
+    rites_start = 7
+    rites_end = rites_start + max(len(rites_entries), 1) - 1
+
+    kpi_defs = [
+        (1, "Completed:", f"=COUNTIF(H{rites_start}:H{rites_end},\"COMPLETED\")"),
+        (3, "Active (<=1 yr):", f"=COUNTIF(H{rites_start}:H{rites_end},\"ACTIVE\")"),
+        (5, "Upcoming:", f"=COUNTIF(H{rites_start}:H{rites_end},\"UPCOMING\")"),
+        (
+            7,
+            "Next Milestone Year:",
+            f"=IF(COUNTIF(H{rites_start}:H{rites_end},\"ACTIVE\")>0,"
+            f"INDEX(F{rites_start}:F{rites_end},MATCH(\"ACTIVE\",H{rites_start}:H{rites_end},0)),"
+            f"IF(COUNTIF(H{rites_start}:H{rites_end},\"UPCOMING\")>0,"
+            f"INDEX(F{rites_start}:F{rites_end},MATCH(\"UPCOMING\",H{rites_start}:H{rites_end},0)),\"None\"))",
+        ),
+    ]
+    for col_k, lbl_k, fml_k in kpi_defs:
+        ck_l = ws_rites.cell(row=4, column=col_k, value=lbl_k)
+        ck_v = ws_rites.cell(row=4, column=col_k + 1, value=fml_k)
+        ck_l.font = bold_font
+        ck_l.fill = zebra
+        ck_l.border = thin
+        ck_l.alignment = Alignment(horizontal="right", vertical="center")
+        ck_v.font = bold_font
+        ck_v.fill = white_fill
+        ck_v.border = thin
+        ck_v.alignment = Alignment(horizontal="center", vertical="center")
+        ck_v.number_format = "0"
+    ws_rites.row_dimensions[4].height = 22
+    ws_rites.row_dimensions[5].height = 8
+
+    for col_idx, h in enumerate(rites_headers, start=1):
+        c = ws_rites.cell(row=rites_hdr_row, column=col_idx, value=h)
+        c.font = hdr_font
+        c.fill = hdr_fill
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c.border = hdr_border
+    ws_rites.row_dimensions[rites_hdr_row].height = 24
+
+    if rites_entries:
+        for idx, (_ty, cname, byear_i, m_age, m_title, m_focus) in enumerate(rites_entries):
+            r = rites_start + idx
+            fill = zebra if idx % 2 == 1 else white_fill
+            vals = [
+                cname,
+                byear_i,
+                f"=YEAR('Family Dashboard'!$B$4)-B{r}",
+                m_age,
+                m_title,
+                f"=B{r}+D{r}",
+                f"=F{r}-YEAR('Family Dashboard'!$B$4)",
+                f"=IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\"))",
+                m_focus,
+            ]
+            for col_idx, v in enumerate(vals, start=1):
+                cell = ws_rites.cell(row=r, column=col_idx, value=v)
+                cell.font = bold_font if col_idx in (1, 5) else body_font
+                cell.fill = fill
+                cell.border = thin
+                if col_idx in (2, 3, 4, 6, 7):
+                    cell.alignment = Alignment(horizontal="center", vertical="center")
+                    cell.number_format = "0"
+                elif col_idx == 8:
+                    yrs_preview = (byear_i + m_age) - as_of.year
+                    st_preview = "COMPLETED" if yrs_preview < 0 else ("ACTIVE" if yrs_preview <= 1 else "UPCOMING")
+                    _apply_status_style(cell, st_preview)
+                else:
+                    cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+            ws_rites.row_dimensions[r].height = 28
+    else:
+        r = rites_start
+        vals = [
+            "(Add children in family JSON)",
+            "",
+            f"=IF(ISNUMBER(B{r}),YEAR('Family Dashboard'!$B$4)-B{r},\"\")",
+            "",
+            "Milestone rows auto-populate for Ages 7, 12, 16, 18, 21, 25, 30",
+            f"=IF(AND(ISNUMBER(B{r}),ISNUMBER(D{r})),B{r}+D{r},\"\")",
+            f"=IF(ISNUMBER(F{r}),F{r}-YEAR('Family Dashboard'!$B$4),\"\")",
+            f"=IF(ISNUMBER(G{r}),IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\")),\"\")",
+            "Add children: [{name, birth_year}] to your family JSON to activate live milestone tracking.",
+        ]
+        for col_idx, v in enumerate(vals, start=1):
+            cell = ws_rites.cell(row=r, column=col_idx, value=v)
+            cell.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+            cell.fill = white_fill
+            cell.border = thin
+            cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+        ws_rites.row_dimensions[r].height = 26
+
+    ws_rites.freeze_panes = "A7"
+    ws_rites.auto_filter.ref = f"A6:I{rites_end}"
+    _auto_fit(ws_rites, min_width=12, max_width=46)
+    ws_rites.column_dimensions["A"].width = 22
+    ws_rites.column_dimensions["E"].width = 30
+    ws_rites.column_dimensions["I"].width = 48
+
+    # ------------------------------------------------------------------
+    # Tab 7: Methodology & Privacy Guide
     # ------------------------------------------------------------------
     _style_banner(
         ws_guide, 3,
@@ -963,6 +1136,37 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             cell.border = thin
         ws_dash.row_dimensions[r].height = 22
 
+    ws_dash.merge_cells("A29:D29")
+    s4 = ws_dash.cell(row=29, column=1, value="RITES OF PASSAGE & PACE TRACKER")
+    s4.font = hdr_font
+    s4.fill = hdr_fill
+    s4.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_dash.row_dimensions[29].height = 22
+
+    rites_kpis = [
+        ("Completed Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"COMPLETED\")", "0", "Rites and Pace Checks already completed"),
+        ("Active Milestones (<= 1 Year)", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"ACTIVE\")", "0", "Milestones occurring this year or next"),
+        ("Upcoming Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"UPCOMING\")", "0", "Future age-tiered rites scheduled ahead"),
+        ("Next Milestone Target Year", "='Rites & Pace Tracker'!H4", "0", "Earliest upcoming or active milestone year across tracked children"),
+    ]
+    for offset, (label, formula, num_fmt, note) in enumerate(rites_kpis):
+        r = 30 + offset
+        fill = zebra if offset % 2 == 1 else white_fill
+        c_l = ws_dash.cell(row=r, column=1, value=label)
+        c_v = ws_dash.cell(row=r, column=2, value=formula)
+        c_n = ws_dash.cell(row=r, column=3, value=note)
+        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
+        c_l.font = body_font
+        c_v.font = bold_font
+        c_v.number_format = num_fmt
+        c_v.alignment = Alignment(horizontal="center", vertical="center")
+        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+        for col_i in range(1, 5):
+            cell = ws_dash.cell(row=r, column=col_i)
+            cell.fill = fill
+            cell.border = thin
+        ws_dash.row_dimensions[r].height = 22
+
     ws_dash.column_dimensions["A"].width = 44
     ws_dash.column_dimensions["B"].width = 18
     ws_dash.column_dimensions["C"].width = 34
@@ -1054,6 +1258,31 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
     rm_txt.font.name = "Georgia"
     rm_txt.font.size = Pt(10.5)
     rm_txt.font.color.rgb = dark_rgb
+
+    co_stewards = data.get("co_stewards") or []
+    charter_anchor = str(data.get("charter_anchor") or "").strip()
+    if co_stewards or charter_anchor:
+        p_cs = doc.add_paragraph()
+        p_cs.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_cs.paragraph_format.space_before = Pt(4)
+        p_cs.paragraph_format.space_after = Pt(2)
+        if co_stewards:
+            names_str = " & ".join(str(cs.get("name", "")).strip() for cs in co_stewards if cs.get("name"))
+            r_cs_lbl = p_cs.add_run(f"Co-Stewards: {names_str}")
+            r_cs_lbl.font.name = "Calibri"
+            r_cs_lbl.font.size = Pt(9.5)
+            r_cs_lbl.font.bold = True
+            r_cs_lbl.font.color.rgb = forest_rgb
+        if charter_anchor:
+            p_anc = doc.add_paragraph()
+            p_anc.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_anc.paragraph_format.space_before = Pt(1)
+            p_anc.paragraph_format.space_after = Pt(4)
+            r_anc = p_anc.add_run(charter_anchor)
+            r_anc.font.name = "Georgia"
+            r_anc.font.size = Pt(9.5)
+            r_anc.font.italic = True
+            r_anc.font.color.rgb = muted_rgb
 
     p_sp = doc.add_paragraph()
     p_sp.paragraph_format.space_before = Pt(8)
@@ -1416,6 +1645,493 @@ def build_ics_calendar(data: Dict[str, Any], ics_path: Path, as_of: date) -> int
 # ---------------------------------------------------------------------------
 # Deliverable 4: JSON Summary
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Deliverable 5 (v3): Annual House Book (.docx) & 3-Layer Portable Archive
+# ---------------------------------------------------------------------------
+def build_house_book_docx(
+    data: Dict[str, Any],
+    docx_path: Path,
+    as_of: date,
+    chronicle_year: int,
+) -> None:
+    """Build a print-ready Annual House Book (.docx) suitable for PDF/A & binding."""
+    family_name = data["family_name"]
+    motto = data["motto"]
+    co_stewards = data.get("co_stewards") or []
+    charter_anchor = str(data.get("charter_anchor") or "").strip()
+    chronicle_entries = data.get("chronicle_entries") or []
+    collapse_ledger = data.get("collapse_ledger") or []
+    drift_audit = data.get("drift_audit") or {}
+    non_neg = data.get("non_negotiable_dates") or []
+    guardrails = data.get("verification_guardrails") or []
+
+    navy_rgb = RGBColor(0x1B, 0x36, 0x5D)
+    forest_rgb = RGBColor(0x2D, 0x5A, 0x4A)
+    gold_rgb = RGBColor(0x8C, 0x6D, 0x1F)
+    dark_rgb = RGBColor(0x22, 0x22, 0x22)
+    muted_rgb = RGBColor(0x55, 0x55, 0x55)
+
+    doc = Document()
+    for section in doc.sections:
+        section.top_margin = Inches(0.8)
+        section.bottom_margin = Inches(0.8)
+        section.left_margin = Inches(0.85)
+        section.right_margin = Inches(0.85)
+
+    p_k = doc.add_paragraph()
+    p_k.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_k.paragraph_format.space_after = Pt(4)
+    rk = p_k.add_run(f"ANNUAL HOUSE BOOK & CHRONICLE — {chronicle_year}")
+    rk.font.name = "Calibri"
+    rk.font.size = Pt(10)
+    rk.font.bold = True
+    rk.font.color.rgb = gold_rgb
+
+    p_t = doc.add_paragraph()
+    p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_t.paragraph_format.space_after = Pt(4)
+    rt = p_t.add_run(f"The {family_name}" if not family_name.lower().startswith("the ") else family_name)
+    rt.font.name = "Georgia"
+    rt.font.size = Pt(24)
+    rt.font.bold = True
+    rt.font.color.rgb = navy_rgb
+
+    p_m = doc.add_paragraph()
+    p_m.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_m.paragraph_format.space_after = Pt(10)
+    rm = p_m.add_run(f"“{motto}”")
+    rm.font.name = "Georgia"
+    rm.font.size = Pt(11.5)
+    rm.font.italic = True
+    rm.font.color.rgb = forest_rgb
+
+    if co_stewards or charter_anchor:
+        tbl_c = doc.add_table(rows=1, cols=1)
+        cell_c = tbl_c.cell(0, 0)
+        _set_cell_shading(cell_c, CREAM_HEX)
+        _set_cell_margins(cell_c, top=100, bottom=100, left=160, right=160)
+        pc = cell_c.paragraphs[0]
+        pc.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if co_stewards:
+            cs_names = " & ".join(str(cs.get("name", "")) for cs in co_stewards if cs.get("name"))
+            r1 = pc.add_run(f"Co-Stewards: {cs_names}\n")
+            r1.font.name = "Calibri"
+            r1.font.size = Pt(10)
+            r1.font.bold = True
+            r1.font.color.rgb = navy_rgb
+        if charter_anchor:
+            r2 = pc.add_run(charter_anchor)
+            r2.font.name = "Georgia"
+            r2.font.size = Pt(9.5)
+            r2.font.italic = True
+            r2.font.color.rgb = dark_rgb
+
+    def add_section_heading(title: str) -> None:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(14)
+        p.paragraph_format.space_after = Pt(4)
+        r = p.add_run(title)
+        r.font.name = "Georgia"
+        r.font.size = Pt(13)
+        r.font.bold = True
+        r.font.color.rgb = navy_rgb
+
+    add_section_heading(f"1. State of the House ({chronicle_year} Chronicle)")
+    if chronicle_entries:
+        for entry in chronicle_entries:
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = Pt(5)
+            r_dt = p.add_run(f"{entry.get('date', chronicle_year)} — [{entry.get('pillar', 'Family')}] {entry.get('title', '')}: ")
+            r_dt.font.name = "Calibri"
+            r_dt.font.size = Pt(10)
+            r_dt.font.bold = True
+            r_dt.font.color.rgb = forest_rgb
+            r_nt = p.add_run(str(entry.get("notes", "")))
+            r_nt.font.name = "Calibri"
+            r_nt.font.size = Pt(10)
+            r_nt.font.color.rgb = dark_rgb
+    else:
+        p = doc.add_paragraph("Record the year's milestones, answered prayers, travels, service projects, and memorable quotes here before sealing this volume.")
+        p.runs[0].font.italic = True
+        p.runs[0].font.color.rgb = muted_rgb
+
+    add_section_heading("2. Non-Negotiable Annual Dates & Living Rhythms")
+    if non_neg:
+        tbl_d = doc.add_table(rows=1 + len(non_neg), cols=3)
+        tbl_d.style = "Table Grid"
+        for ci, h in enumerate(["Date / Window", "Anchor", "Pillar & Practice"]):
+            c = tbl_d.cell(0, ci)
+            _set_cell_shading(c, NAVY_HEX)
+            _set_cell_margins(c, top=60, bottom=60, left=100, right=100)
+            r = c.paragraphs[0].add_run(h)
+            r.font.name = "Calibri"
+            r.font.size = Pt(9.5)
+            r.font.bold = True
+            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        for idx, item in enumerate(non_neg, start=1):
+            row_vals = [
+                str(item.get("month_day", "")),
+                str(item.get("title", "")),
+                f"{item.get('pillar', '')} — {item.get('notes', '')}".strip(" —"),
+            ]
+            for ci, v in enumerate(row_vals):
+                c = tbl_d.cell(idx, ci)
+                if idx % 2 == 0:
+                    _set_cell_shading(c, CREAM_HEX)
+                _set_cell_margins(c, top=55, bottom=55, left=100, right=100)
+                r = c.paragraphs[0].add_run(v)
+                r.font.name = "Calibri"
+                r.font.size = Pt(9.5)
+                r.font.color.rgb = dark_rgb
+    else:
+        doc.add_paragraph("Anchor 5 non-negotiable annual dates on the family calendar so busy years cannot erase them.")
+
+    add_section_heading("3. The Collapse Ledger (Oscillating Family Narrative)")
+    if collapse_ledger:
+        for cl in collapse_ledger:
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = Pt(6)
+            r1 = p.add_run(f"{cl.get('year', '')} — {cl.get('title', '')}\n")
+            r1.font.name = "Calibri"
+            r1.font.size = Pt(10)
+            r1.font.bold = True
+            r1.font.color.rgb = navy_rgb
+            r2 = p.add_run(
+                f"Context: {cl.get('context', '')}\n"
+                f"Decision Before Outcome Was Known: {cl.get('decision_before_outcome', '')}\n"
+                f"Durable Lesson: {cl.get('lesson', '')}"
+            )
+            r2.font.name = "Calibri"
+            r2.font.size = Pt(9.5)
+            r2.font.color.rgb = dark_rgb
+    else:
+        doc.add_paragraph("Document real setbacks and the reasoning made before outcomes were known so future generations inherit honest grit, not survivor-bias myths.")
+
+    add_section_heading(f"4. Annual 3rd-Gen Drift Audit ({drift_audit.get('year', chronicle_year)})")
+    p_da = doc.add_paragraph()
+    p_da.paragraph_format.space_after = Pt(6)
+    for lbl, val in [
+        ("Hollow Ritual Cut This Year: ", drift_audit.get("ritual_to_cut", "(Name one ritual to prune so the calendar stays real)")),
+        ("Comfort Softening Our Edge: ", drift_audit.get("comfort_softening_edge", "(Name one comfort to push back against)")),
+        ("Primary Focus for Next Year: ", drift_audit.get("next_year_focus", "(Set 1–2 concrete focuses for the coming year)")),
+    ]:
+        rl = p_da.add_run(lbl)
+        rl.font.name = "Calibri"
+        rl.font.size = Pt(10)
+        rl.font.bold = True
+        rl.font.color.rgb = forest_rgb
+        rv = p_da.add_run(f"{val}\n")
+        rv.font.name = "Calibri"
+        rv.font.size = Pt(10)
+        rv.font.color.rgb = dark_rgb
+
+    if guardrails:
+        add_section_heading("5. Lineage Verification Guardrails (What NOT to Overclaim)")
+        for g in guardrails:
+            p = doc.add_paragraph(f"• {g}")
+            p.paragraph_format.space_after = Pt(3)
+            p.runs[0].font.name = "Calibri"
+            p.runs[0].font.size = Pt(9.5)
+            p.runs[0].font.color.rgb = dark_rgb
+
+    p_ft = doc.add_paragraph()
+    p_ft.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_ft.paragraph_format.space_before = Pt(14)
+    rf = p_ft.add_run(f"Compiled {as_of.isoformat()} • Export to PDF/A and bind physically for 100-year archival durability (3-2-1 backup standard).")
+    rf.font.name = "Calibri"
+    rf.font.size = Pt(8.5)
+    rf.font.italic = True
+    rf.font.color.rgb = muted_rgb
+
+    doc.save(docx_path)
+
+
+def build_portable_archive(
+    data: Dict[str, Any],
+    archive_dir: Path,
+    slug: str,
+    as_of: date,
+    chronicle_year: int,
+    core_outputs: Dict[str, str],
+) -> Dict[str, str]:
+    """Export the complete 3-Layer 100-Year Portable Archive."""
+    family_name = data["family_name"]
+    co_stewards = data.get("co_stewards") or []
+    charter_anchor = str(data.get("charter_anchor") or "").strip()
+    children = data.get("children") or []
+    collapse_ledger = data.get("collapse_ledger") or []
+    drift_audit = data.get("drift_audit") or {}
+    chronicle_entries = data.get("chronicle_entries") or []
+    non_neg = data.get("non_negotiable_dates") or []
+    guardrails = data.get("verification_guardrails") or []
+
+    charter_dir = archive_dir / "charter"
+    rituals_dir = archive_dir / "rituals"
+    chron_dir = archive_dir / "chronicle" / str(chronicle_year)
+    letters_dir = chron_dir / "letters"
+    lineage_dir = archive_dir / "lineage"
+
+    for d in (charter_dir, rituals_dir, chron_dir, letters_dir, lineage_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    # 1. README-FOR-THE-NEXT-STEWARD.md
+    cs_line = (
+        ", ".join(f"{c.get('name', '')} ({c.get('role', 'Co-Steward')})" for c in co_stewards if c.get("name"))
+        or "Family Stewards"
+    )
+    readme_path = archive_dir / "README-FOR-THE-NEXT-STEWARD.md"
+    readme_path.write_text(
+        f"""# README FOR THE NEXT STEWARD — {family_name}
+*Portable 100-Year Family Archive • Compiled {as_of.isoformat()}*
+*Current Co-Stewards: {cs_line}*
+
+Welcome. If you are opening this folder ten, thirty, or a hundred years from now, it was built so you do not need any proprietary app, subscription, or cloud login to read, verify, or carry forward our family's story and standards.
+
+## How This 3-Layer Archive Is Organized
+1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
+2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
+3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
+4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 7-tab Excel workbook, importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
+
+## The 3-2-1 Durability Protocol
+- **3 copies** of this archive folder.
+- **2 different media** (e.g., family cloud drive + encrypted local SSD/M-DISC).
+- **1 physical printed copy** (convert `charter/*.docx` and `chronicle/{chronicle_year}/house_book_{chronicle_year}.docx` to PDF/A and bind once a year).
+
+## One Rule to Keep It Alive
+Do not let this become a museum. Review the Charter once a year, cut any ritual that has grown hollow, record honest setbacks alongside victories, and pass this folder intact to the next generation.
+""",
+        encoding="utf-8",
+    )
+
+    # 2. Layer 1: charter/
+    charter_md_dest = charter_dir / f"{slug}_family_charter.md"
+    charter_docx_dest = charter_dir / f"{slug}_family_charter.docx"
+    shutil.copy2(core_outputs["charter_md"], charter_md_dest)
+    shutil.copy2(core_outputs["charter_docx"], charter_docx_dest)
+
+    # 3. Layer 2: rituals/
+    child_lines = []
+    if children:
+        child_lines.append("## Active Household Milestone Schedule")
+        for ch in children:
+            cname = ch.get("name", "Child")
+            by = ch.get("birth_year")
+            age_now = (as_of.year - int(by)) if by is not None else "?"
+            child_lines.append(f"- **{cname}** (b. {by}, age ~{age_now} as of {as_of.year})")
+            if by is not None:
+                by_i = int(by)
+                child_lines.append(
+                    f"  - Age 7 ({by_i+7}) • Age 12 ({by_i+12}) • Age 16 ({by_i+16}) • Age 18 ({by_i+18}) • Age 21 ({by_i+21}) • Age 25 ({by_i+25}) • Age 30 ({by_i+30})"
+                )
+    else:
+        child_lines.append("## Active Household Milestone Schedule\nAdd `children: [{name, birth_year}]` to your family JSON to generate personalized target years.")
+
+    rites_md = rituals_dir / "rites_of_passage_playbook.md"
+    rites_md.write_text(
+        f"""# {family_name} — Rites of Passage & Age-Indexed Pace Checks
+
+> *"Culture survives Generation 2 and Generation 3 through embodied rituals, clear standards, and earned rites of passage—never abstract slogans."*
+
+{chr(10).join(child_lines)}
+
+## Standard Age-Tiered Milestones
+"""
+        + "\n".join(f"- **Age {a} — {t}:** {f}" for a, t, f in DEFAULT_RITE_MILESTONES)
+        + """
+
+## Age-Indexed Pace Check Worksheet (Ages 13, 16, 18, 21, 25, 30)
+Pick one documented historical figure whose full life is settled—failures and flaws included—and answer in one page:
+1. **Context & Output:** What had this person built, endured, or taken responsibility for by my current age?
+2. **Tolerance for Discomfort:** Where did they choose duty over comfort?
+3. **One Strength to Adopt:** What specific habit or standard will I practice this year?
+4. **One Blind Spot to Avoid:** Where did they fail, and what guardrail protects me from the same error?
+
+## The Family Toast Standard
+At every major birthday, holiday, or send-off, give a real **2-minute spoken toast**:
+- **One concrete story** (specific, not generic praise).
+- **One blessing or charge** for the year ahead.
+- **Zero clichés.**
+""",
+        encoding="utf-8",
+    )
+
+    cl_blocks = []
+    if collapse_ledger:
+        for cl in collapse_ledger:
+            cl_blocks.append(
+                f"### {cl.get('year', '')} — {cl.get('title', '')}\n"
+                f"- **Context:** {cl.get('context', '')}\n"
+                f"- **Decision Before Outcome Was Known:** {cl.get('decision_before_outcome', '')}\n"
+                f"- **Durable Lesson:** {cl.get('lesson', '')}\n"
+            )
+    else:
+        cl_blocks.append("_No Collapse Ledger entries recorded yet. Add setbacks and hard calls honestly so Gen 2 & Gen 3 inherit real judgment._\n")
+
+    drift_md = rituals_dir / "drift_audit_and_collapse_ledger.md"
+    drift_md.write_text(
+        f"""# {family_name} — Annual 3rd-Gen Drift Audit & Collapse Ledger
+
+## Annual 3rd-Gen Drift Audit ({drift_audit.get('year', chronicle_year)})
+Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% of multi-generational transitions fail from trust/communication breakdown, 25% from unprepared heirs, and 15% from missing shared mission. Run this audit once a year:
+
+1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
+2. **One Hollow Ritual Cut This Year:** {drift_audit.get('ritual_to_cut', 'TBD')}
+3. **One Current Comfort Softening Our Edge:** {drift_audit.get('comfort_softening_edge', 'TBD')}
+4. **Primary Focus for Next Year:** {drift_audit.get('next_year_focus', 'TBD')}
+
+---
+
+## The Collapse Ledger (Oscillating Family Narrative)
+*Document setbacks, hard choices, and reasoning **before** outcomes were known. Never replace honest grit with fragile hagiography.*
+
+{chr(10).join(cl_blocks)}""",
+        encoding="utf-8",
+    )
+
+    dyk_md = rituals_dir / "do_you_know_20_questions.md"
+    dyk_md.write_text(
+        f"""# {family_name} — "Do You Know?" 20-Question Family Narrative Audit
+
+*Based on the Emory University Family Narratives Project (Marshall Duke & Robyn Fivush).*
+> **Rule:** Never turn this into a pop quiz. The **process of telling honest, oscillating family stories**—highs, setbacks, loyalty, and rebuilding—around the dinner table is what builds deep resilience.
+
+1. Do you know how your parents met?
+2. Do you know where your mother grew up?
+3. Do you know where your father grew up?
+4. Do you know where some of your grandparents grew up?
+5. Do you know where some of your grandparents met?
+6. Do you know where your parents were married?
+7. Do you know what went on when you were being born?
+8. Do you know the source of your name?
+9. Do you know some things about what happened when your siblings were being born?
+10. Do you know which person in the family you look most like?
+11. Do you know which person in the family you act most like?
+12. Do you know some of the illnesses and injuries that your parents experienced when they were younger?
+13. Do you know some of the lessons that your parents learned from good or bad experiences?
+14. Do you know some things that happened to your mom or dad when they were in school?
+15. Do you know the national background of your family?
+16. Do you know some of the jobs that your parents had when they were young?
+17. Do you know some awards that your parents received when they were young?
+18. Do you know the names of the schools that your mom went to?
+19. Do you know the names of the schools that your dad went to?
+20. Do you know about a relative whose face "froze" in a grumpy position because they did not smile enough—or a favorite funny family story?
+""",
+        encoding="utf-8",
+    )
+
+    cs_section = "\n".join(
+        f"- **{c.get('name', '')}** ({c.get('role', 'Co-Steward')}): {c.get('voice_focus', 'Shared stewardship')}"
+        for c in co_stewards
+    ) or "- Equal co-stewardship across both partners / household leads."
+    retreat_md = rituals_dir / "co_steward_retreat_agenda.md"
+    retreat_md.write_text(
+        f"""# {family_name} — Annual Co-Steward Retreat Agenda (2–3 Nights)
+
+## Co-Stewards
+{cs_section}
+
+## Covenant Anchor
+{charter_anchor or 'Align in private, speak as one. Marriage and shared stewardship come ahead of rules, calendars, or finances.'}
+
+## The 70/30 Rule
+- **70% Rest, Reconnection & Gratitude:** One grounded, unhurried place—no hotel-hopping, no hurried logistics.
+- **30% Stewardship Session (One Unhurried Morning):**
+  1. Read the one-page Family Charter aloud—keep what is true, prune what is stale.
+  2. Run the **Annual 3rd-Gen Drift Audit** (cut 1 hollow ritual; name 1 comfort softening our edge).
+  3. Review the year's **House Book** entries and **Collapse Ledger**.
+  4. Lock the **5 Non-Negotiable Annual Dates** onto next year's calendar.
+  5. Write **Annual Sealed Letters** (one to each other, one to each child) and place them in `chronicle/{chronicle_year}/letters/`.
+
+## Guilt-Free Monthly Capture Routine (15 Minutes)
+Once a month, capture 3 light items (skip cleanly with zero guilt if a month is slammed):
+1. One tradition, service, or civic action to lock on the calendar.
+2. One real family story, quote, or answered prayer for the Chronicle.
+3. One honest win or hard lesson learned.
+""",
+        encoding="utf-8",
+    )
+
+    # 4. Layer 3: chronicle/<YYYY>/
+    hb_md_path = chron_dir / f"house_book_{chronicle_year}.md"
+    hb_docx_path = chron_dir / f"house_book_{chronicle_year}.docx"
+
+    chron_lines = [
+        f"# {family_name} — Annual House Book ({chronicle_year})",
+        f"*Compiled {as_of.isoformat()} • Motto: “{data['motto']}”*",
+        "",
+    ]
+    if charter_anchor:
+        chron_lines.extend([f"> {charter_anchor}", ""])
+    chron_lines.append(f"## {chronicle_year} Chronicle Highlights")
+    if chronicle_entries:
+        for e in chronicle_entries:
+            chron_lines.append(f"- **{e.get('date', chronicle_year)} [{e.get('pillar', 'Family')}] — {e.get('title', '')}:** {e.get('notes', '')}")
+    else:
+        chron_lines.append("- _(Add your year's highlights, trips, service milestones, and family quotes here.)_")
+    chron_lines.extend(["", "## Five Non-Negotiable Annual Dates"])
+    if non_neg:
+        for n in non_neg:
+            chron_lines.append(f"- **{n.get('month_day', '')} — {n.get('title', '')}** ({n.get('pillar', '')}): {n.get('notes', '')}")
+    else:
+        chron_lines.append("- _(Define your 5 non-negotiable annual dates.)_")
+    chron_lines.extend([
+        "",
+        f"## Annual Drift Audit ({drift_audit.get('year', chronicle_year)})",
+        f"- **Hollow Ritual Cut:** {drift_audit.get('ritual_to_cut', 'TBD')}",
+        f"- **Comfort Softening Our Edge:** {drift_audit.get('comfort_softening_edge', 'TBD')}",
+        f"- **Next Year Focus:** {drift_audit.get('next_year_focus', 'TBD')}",
+        "",
+        "## Sealed Letters",
+        f"Store dated annual letters from co-stewards to each other and each child in `chronicle/{chronicle_year}/letters/`.",
+    ])
+    hb_md_path.write_text("\n".join(chron_lines) + "\n", encoding="utf-8")
+    build_house_book_docx(data, hb_docx_path, as_of, chronicle_year)
+
+    letters_readme = letters_dir / "README.md"
+    letters_readme.write_text(
+        f"# Sealed Annual Letters — {chronicle_year}\n\n"
+        "Place dated annual letters here (plain .md, .txt, or PDF/A):\n"
+        "- YYYY-MM-DD_co_stewards.md — Letter between spouses/co-stewards.\n"
+        "- YYYY-MM-DD_child_name.md — Annual letter to each child, handed over at Age 18/21.\n",
+        encoding="utf-8",
+    )
+
+    # 5. Lineage folder
+    shutil.copy2(core_outputs["workbook_xlsx"], lineage_dir / Path(core_outputs["workbook_xlsx"]).name)
+    shutil.copy2(core_outputs["calendar_ics"], lineage_dir / Path(core_outputs["calendar_ics"]).name)
+    shutil.copy2(core_outputs["summary_json"], lineage_dir / Path(core_outputs["summary_json"]).name)
+    (lineage_dir / "family_data.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    vg_path = lineage_dir / "verification_guardrails.md"
+    vg_lines = [
+        f"# {family_name} — Lineage Verification Guardrails",
+        "",
+        "## Hard Rules — What NOT to Overclaim",
+    ]
+    if guardrails:
+        vg_lines.extend(f"- {g}" for g in guardrails)
+    else:
+        vg_lines.append("- Never teach an Unverified or single-source lead as Proven fact.")
+        vg_lines.append("- Separate verified primary-source records from oral family lore.")
+    vg_path.write_text("\n".join(vg_lines) + "\n", encoding="utf-8")
+
+    return {
+        "archive_dir": str(archive_dir),
+        "readme_next_steward": str(readme_path),
+        "charter_md": str(charter_md_dest),
+        "charter_docx": str(charter_docx_dest),
+        "rites_playbook_md": str(rites_md),
+        "drift_and_collapse_md": str(drift_md),
+        "do_you_know_20_md": str(dyk_md),
+        "co_steward_retreat_md": str(retreat_md),
+        "house_book_md": str(hb_md_path),
+        "house_book_docx": str(hb_docx_path),
+        "verification_guardrails_md": str(vg_path),
+    }
+
+
 def build_summary(
     data: Dict[str, Any],
     as_of: date,
@@ -1472,6 +2188,15 @@ def build_summary(
             "calendar_events": len(data["calendar_events"]),
             "ics_events_exported": ics_events,
         },
+        "v3_summary": {
+            "co_stewards": len(data.get("co_stewards") or []),
+            "children_tracked": len(data.get("children") or []),
+            "rites_milestones": len(data.get("children") or []) * len(DEFAULT_RITE_MILESTONES),
+            "non_negotiable_dates": len(data.get("non_negotiable_dates") or []),
+            "collapse_ledger_entries": len(data.get("collapse_ledger") or []),
+            "chronicle_entries": len(data.get("chronicle_entries") or []),
+            "verification_guardrails": len(data.get("verification_guardrails") or []),
+        },
         "outputs": outputs,
     }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -1489,6 +2214,19 @@ def main() -> int:
     parser.add_argument("--family-csv", type=Path, default=None, help="Optional path to living kin CSV")
     parser.add_argument("--outdir", type=Path, required=True, help="Output directory for deliverables")
     parser.add_argument("--as-of", type=str, default=None, help="Reference date YYYY-MM-DD (default: today)")
+    parser.add_argument(
+        "--export-archive",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Export complete 3-layer 100-year portable archive (optional target directory; defaults to <outdir>/<slug>_archive)",
+    )
+    parser.add_argument(
+        "--chronicle-year",
+        type=int,
+        default=None,
+        help="Target year for Annual House Book & Drift Audit (default: as-of year)",
+    )
     args = parser.parse_args()
 
     if not args.gedcom and not args.family_json and not args.family_csv:
@@ -1520,7 +2258,27 @@ def main() -> int:
         "calendar_ics": str(ics_path),
         "summary_json": str(summary_path),
     }
+    chronicle_year = args.chronicle_year if args.chronicle_year is not None else as_of.year
     summary = build_summary(data, as_of, outputs, ics_count, summary_path)
+
+    if args.export_archive is not None:
+        archive_target = (
+            args.outdir / f"{slug}_archive"
+            if args.export_archive == "AUTO"
+            else Path(args.export_archive)
+        )
+        archive_outputs = build_portable_archive(
+            data=data,
+            archive_dir=archive_target,
+            slug=slug,
+            as_of=as_of,
+            chronicle_year=chronicle_year,
+            core_outputs=outputs,
+        )
+        outputs["archive_dir"] = archive_outputs["archive_dir"]
+        outputs["archive_files"] = archive_outputs
+        summary = build_summary(data, as_of, outputs, ics_count, summary_path)
+        shutil.copy2(summary_path, archive_target / "lineage" / summary_path.name)
 
     print(json.dumps(summary, indent=2))
     return 0

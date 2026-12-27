@@ -1,0 +1,643 @@
+{
+  "family_name": "Mercer Family",
+  "motto": "Steady hands, open tables, and roots that hold in any wind.",
+  "mission": "The Mercer Family builds a multi-generational home culture grounded in faith, practical craftsmanship, civic service, physical endurance, and lifelong kinship across every cousin branch.",
+  "lineage": [
+    {
+      "id": "I11",
+      "name": "Caleb Mercer",
+      "generation": 1,
+      "link_tested": "Caleb Mercer -> David Mercer",
+      "grade": "Unverified",
+      "birth": "5 FEB 1984 \u2014 Nashville, Tennessee, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I10",
+      "name": "Hannah Mercer",
+      "generation": 1,
+      "link_tested": "Hannah Mercer -> Thomas Mercer, Margaret Hall",
+      "grade": "Unverified",
+      "birth": "29 AUG 1985 \u2014 Columbus, Ohio, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I12",
+      "name": "Lydia Mercer-Grant",
+      "generation": 1,
+      "link_tested": "Lydia Mercer-Grant -> Ruth Mercer",
+      "grade": "Unverified",
+      "birth": "16 OCT 1987 \u2014 Raleigh, North Carolina, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I9",
+      "name": "Samuel Mercer",
+      "generation": 1,
+      "link_tested": "Samuel Mercer -> Thomas Mercer, Margaret Hall",
+      "grade": "Unverified",
+      "birth": "12 JUL 1982 \u2014 Columbus, Ohio, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I7",
+      "name": "David Mercer",
+      "generation": 2,
+      "link_tested": "David Mercer -> Walter Mercer, Evelyn Brooks",
+      "grade": "Unverified",
+      "birth": "6 NOV 1954 \u2014 Cincinnati, Ohio, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I6",
+      "name": "Margaret Hall",
+      "generation": 2,
+      "link_tested": "Ancestor of Samuel Mercer, Hannah Mercer",
+      "grade": "Unverified",
+      "birth": "19 SEP 1952 \u2014 Louisville, Kentucky, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I8",
+      "name": "Ruth Mercer",
+      "generation": 2,
+      "link_tested": "Ruth Mercer -> Walter Mercer, Evelyn Brooks",
+      "grade": "Unverified",
+      "birth": "24 APR 1957 \u2014 Cincinnati, Ohio, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I5",
+      "name": "Thomas Mercer",
+      "generation": 2,
+      "link_tested": "Thomas Mercer -> Walter Mercer, Evelyn Brooks",
+      "grade": "Unverified",
+      "birth": "11 MAR 1950 \u2014 Cincinnati, Ohio, USA",
+      "death": "",
+      "citation": "GEDCOM import (no primary citation attached)",
+      "source_tier": 5,
+      "next_record": "Locate original vital record or census image",
+      "notes": ""
+    },
+    {
+      "id": "I4",
+      "name": "Evelyn Brooks",
+      "generation": 3,
+      "link_tested": "Evelyn Brooks -> Brooks family of Fayette County, KY",
+      "grade": "Probable",
+      "birth": "27 JAN 1925 \u2014 Lexington, Kentucky, USA",
+      "death": "15 DEC 2011 \u2014 Cincinnati, Ohio, USA",
+      "citation": "Kentucky Birth Index, 1911-1999, Fayette County, Cert. 04128; 1930 & 1940 US Census.",
+      "source_tier": 2,
+      "next_record": "Order original birth certificate image from Kentucky Office of Vital Statistics.",
+      "notes": "Started the Sunday supper tradition across three generations."
+    },
+    {
+      "id": "I3",
+      "name": "Walter Mercer",
+      "generation": 3,
+      "link_tested": "Walter Mercer -> Arthur Mercer & Clara Vance",
+      "grade": "Proven",
+      "birth": "18 JUN 1922 \u2014 Dayton, Ohio, USA",
+      "death": "4 AUG 2004 \u2014 Cincinnati, Ohio, USA",
+      "citation": "1930 US Federal Census, Montgomery County, OH, ED 57-19; WWII Navy Muster Roll (USS Enterprise, 1944).",
+      "source_tier": 1,
+      "next_record": "Request Official Military Personnel File (OMPF) from NARA St. Louis.",
+      "notes": "Served as Navy radioman in the Pacific; later ran a community hardware store."
+    },
+    {
+      "id": "I1",
+      "name": "Arthur Mercer",
+      "generation": 4,
+      "link_tested": "Arthur Mercer -> parents Henry Mercer & Martha Reed",
+      "grade": "Proven",
+      "birth": "14 MAY 1894 \u2014 Columbus, Ohio, USA",
+      "death": "22 NOV 1971 \u2014 Dayton, Ohio, USA",
+      "citation": "1900 US Federal Census, Franklin County, OH, ED 42, Sheet 7A; Ohio Death Certificate #084112 (1971) naming parents.",
+      "source_tier": 1,
+      "next_record": "Pull WWI Draft Registration Card (1917) for physical description & occupation.",
+      "notes": "Master machinist and volunteer fire captain."
+    },
+    {
+      "id": "I2",
+      "name": "Clara Vance",
+      "generation": 4,
+      "link_tested": "Clara Vance -> marriage to Arthur Mercer (1920)",
+      "grade": "Proven",
+      "birth": "3 OCT 1898 \u2014 Marietta, Ohio, USA",
+      "death": "9 FEB 1982 \u2014 Dayton, Ohio, USA",
+      "citation": "Ohio County Marriages, 1789-2016, Franklin County, Vol. 71, p. 114 (original image).",
+      "source_tier": 1,
+      "next_record": "Locate 1910 Washington County census for Vance household.",
+      "notes": "Schoolteacher and prolific letter writer."
+    },
+    {
+      "id": "ANC-1850",
+      "name": "Captain Gideon Mercer (Alleged)",
+      "generation": 5,
+      "link_tested": "Arthur Mercer -> alleged grandfather Gideon Mercer of Bristol",
+      "grade": "Disproved",
+      "birth": "ABT 1835 \u2014 Allegedly Bristol, England",
+      "death": "Unknown",
+      "citation": "1880 US Census (Franklin County, OH) & 1870 Franklin County Probate Packet #412 prove Arthur's grandfather was Samuel Mercer, a farmer born in Pennsylvania.",
+      "source_tier": 1,
+      "next_record": "Document correction in family archive so the sea-captain myth is kept strictly as lore.",
+      "notes": "Disproved by primary probate and census records."
+    },
+    {
+      "id": "ANC-1840",
+      "name": "Martha Reed",
+      "generation": 5,
+      "link_tested": "Martha Reed -> parents in Licking County, Ohio",
+      "grade": "Unverified",
+      "birth": "ABT 1868 \u2014 Ohio, USA",
+      "death": "ABT 1934 \u2014 Ohio, USA",
+      "citation": "Unsourced online member tree only (no primary record attached yet).",
+      "source_tier": 5,
+      "next_record": "Search 1870 and 1880 Licking County census and Franklin County marriage index.",
+      "notes": "Priority Generation 5 research target."
+    }
+  ],
+  "cousins": [
+    {
+      "id": "KIN-001",
+      "name": "Samuel Mercer",
+      "branch": "Thomas Branch",
+      "relationship": "First Cousin",
+      "location": "Columbus, OH",
+      "channel": "Phone / Text",
+      "last_contact": "2026-12-01",
+      "cadence_days": 60,
+      "notes": "Hosting summer campout; twins turning 8 in May."
+    },
+    {
+      "id": "KIN-002",
+      "name": "Hannah Mercer",
+      "branch": "Thomas Branch",
+      "relationship": "First Cousin",
+      "location": "Pittsburgh, PA",
+      "channel": "Video Call",
+      "last_contact": "2026-10-10",
+      "cadence_days": 90,
+      "notes": "Digitizing Clara Vance's 1930s recipe cards."
+    },
+    {
+      "id": "KIN-003",
+      "name": "Caleb Mercer",
+      "branch": "David Branch",
+      "relationship": "First Cousin",
+      "location": "Nashville, TN",
+      "channel": "Phone / Text",
+      "last_contact": "2026-07-15",
+      "cadence_days": 90,
+      "notes": "Overdue \u2014 call to catch up on his new woodworking shop."
+    },
+    {
+      "id": "KIN-004",
+      "name": "Lydia Mercer-Grant",
+      "branch": "Ruth Branch",
+      "relationship": "First Cousin",
+      "location": "Raleigh, NC",
+      "channel": "Email / Digest",
+      "last_contact": "2026-11-20",
+      "cadence_days": 90,
+      "notes": "Co-editing the Q1 family digest."
+    },
+    {
+      "id": "KIN-005",
+      "name": "Owen Mercer",
+      "branch": "David Branch",
+      "relationship": "Second Cousin",
+      "location": "Denver, CO",
+      "channel": "Text",
+      "last_contact": "2026-05-02",
+      "cadence_days": 120,
+      "notes": "Overdue \u2014 invite to 2027 Hocking Hills reunion."
+    },
+    {
+      "id": "KIN-006",
+      "name": "Nora Mercer-Patel",
+      "branch": "Ruth Branch",
+      "relationship": "First Cousin",
+      "location": "Chicago, IL",
+      "channel": "Phone / Text",
+      "last_contact": "2026-12-18",
+      "cadence_days": 60,
+      "notes": "Completed half-marathon; organizing family 5K."
+    }
+  ],
+  "calendar_events": [
+    {
+      "month": 1,
+      "day": 1,
+      "type": "Annual Tradition",
+      "title": "New Year Family Charter Reading",
+      "person_or_pillar": "Faith & Character",
+      "year_origin": "2020",
+      "prompt": "Read our one-page charter aloud and pick one family goal for the year."
+    },
+    {
+      "month": 1,
+      "day": 3,
+      "type": "Family Tradition",
+      "title": "Annual Charter Reading & House Book Sealing",
+      "person_or_pillar": "Traditions",
+      "year_origin": "",
+      "prompt": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
+    },
+    {
+      "month": 1,
+      "day": 27,
+      "type": "Ancestor Anniversary",
+      "title": "Evelyn Brooks \u2014 Birth Anniversary",
+      "person_or_pillar": "Evelyn Brooks",
+      "year_origin": "1925",
+      "prompt": "Share one verified fact or story about Evelyn Brooks at dinner."
+    },
+    {
+      "month": 2,
+      "day": 5,
+      "type": "Birthday",
+      "title": "Caleb Mercer \u2014 Birthday",
+      "person_or_pillar": "Caleb Mercer",
+      "year_origin": "1984",
+      "prompt": "Call or send a handwritten note to Caleb Mercer."
+    },
+    {
+      "month": 3,
+      "day": 11,
+      "type": "Birthday",
+      "title": "Thomas Mercer \u2014 Birthday",
+      "person_or_pillar": "Thomas Mercer",
+      "year_origin": "1950",
+      "prompt": "Call or send a handwritten note to Thomas Mercer."
+    },
+    {
+      "month": 4,
+      "day": 24,
+      "type": "Birthday",
+      "title": "Ruth Mercer \u2014 Birthday",
+      "person_or_pillar": "Ruth Mercer",
+      "year_origin": "1957",
+      "prompt": "Call or send a handwritten note to Ruth Mercer."
+    },
+    {
+      "month": 5,
+      "day": 14,
+      "type": "Ancestor Anniversary",
+      "title": "Arthur Mercer \u2014 Birth Anniversary",
+      "person_or_pillar": "Arthur Mercer",
+      "year_origin": "1894",
+      "prompt": "Share one verified fact or story about Arthur Mercer at dinner."
+    },
+    {
+      "month": 5,
+      "day": 18,
+      "type": "Family Tradition",
+      "title": "Spring Family Service Day",
+      "person_or_pillar": "Service & Duty",
+      "year_origin": "",
+      "prompt": "Hands-on local community service project together."
+    },
+    {
+      "month": 6,
+      "day": 8,
+      "type": "Wedding Anniversary",
+      "title": "Thomas Mercer & Margaret Hall \u2014 Wedding Anniversary",
+      "person_or_pillar": "Thomas Mercer & Margaret Hall",
+      "year_origin": "1978",
+      "prompt": "Remember the marriage of Thomas Mercer & Margaret Hall (Louisville, Kentucky, USA)."
+    },
+    {
+      "month": 6,
+      "day": 12,
+      "type": "Wedding Anniversary",
+      "title": "Arthur Mercer & Clara Vance \u2014 Wedding Anniversary",
+      "person_or_pillar": "Arthur Mercer & Clara Vance",
+      "year_origin": "1920",
+      "prompt": "Remember the marriage of Arthur Mercer & Clara Vance (Columbus, Ohio, USA)."
+    },
+    {
+      "month": 6,
+      "day": 18,
+      "type": "Ancestor Anniversary",
+      "title": "Walter Mercer \u2014 Birth Anniversary",
+      "person_or_pillar": "Walter Mercer",
+      "year_origin": "1922",
+      "prompt": "Share one verified fact or story about Walter Mercer at dinner."
+    },
+    {
+      "month": 7,
+      "day": 12,
+      "type": "Birthday",
+      "title": "Samuel Mercer \u2014 Birthday",
+      "person_or_pillar": "Samuel Mercer",
+      "year_origin": "1982",
+      "prompt": "Call or send a handwritten note to Samuel Mercer."
+    },
+    {
+      "month": 7,
+      "day": 12,
+      "type": "Family Tradition",
+      "title": "Summer Backcountry Challenge Hike",
+      "person_or_pillar": "Physical Grit",
+      "year_origin": "",
+      "prompt": "Annual multi-generational trail day."
+    },
+    {
+      "month": 7,
+      "day": 17,
+      "type": "Reunion",
+      "title": "Mercer Biennial Family Reunion",
+      "person_or_pillar": "Extended Kinship",
+      "year_origin": "2027",
+      "prompt": "Three branches together in Hocking Hills for hikes, elder interviews, and campfire stories."
+    },
+    {
+      "month": 8,
+      "day": 19,
+      "type": "Wedding Anniversary",
+      "title": "Walter Mercer & Evelyn Brooks \u2014 Wedding Anniversary",
+      "person_or_pillar": "Walter Mercer & Evelyn Brooks",
+      "year_origin": "1947",
+      "prompt": "Remember the marriage of Walter Mercer & Evelyn Brooks (Lexington, Kentucky, USA)."
+    },
+    {
+      "month": 8,
+      "day": 29,
+      "type": "Birthday",
+      "title": "Hannah Mercer \u2014 Birthday",
+      "person_or_pillar": "Hannah Mercer",
+      "year_origin": "1985",
+      "prompt": "Call or send a handwritten note to Hannah Mercer."
+    },
+    {
+      "month": 9,
+      "day": 19,
+      "type": "Birthday",
+      "title": "Margaret Hall \u2014 Birthday",
+      "person_or_pillar": "Margaret Hall",
+      "year_origin": "1952",
+      "prompt": "Call or send a handwritten note to Margaret Hall."
+    },
+    {
+      "month": 10,
+      "day": 3,
+      "type": "Ancestor Anniversary",
+      "title": "Clara Vance \u2014 Birth Anniversary",
+      "person_or_pillar": "Clara Vance",
+      "year_origin": "1898",
+      "prompt": "Share one verified fact or story about Clara Vance at dinner."
+    },
+    {
+      "month": 10,
+      "day": 15,
+      "type": "Family Tradition",
+      "title": "Forebears & Stories Evening",
+      "person_or_pillar": "Intellectual Ambition",
+      "year_origin": "",
+      "prompt": "Verified ancestor stories and Do You Know? table conversations."
+    },
+    {
+      "month": 10,
+      "day": 16,
+      "type": "Birthday",
+      "title": "Lydia Mercer-Grant \u2014 Birthday",
+      "person_or_pillar": "Lydia Mercer-Grant",
+      "year_origin": "1987",
+      "prompt": "Call or send a handwritten note to Lydia Mercer-Grant."
+    },
+    {
+      "month": 10,
+      "day": 18,
+      "type": "Annual Tradition",
+      "title": "Autumn Ridge Hike",
+      "person_or_pillar": "Physical Grit",
+      "year_origin": "2018",
+      "prompt": "Pack thermoses and hit the trail together \u2014 rain or shine."
+    },
+    {
+      "month": 11,
+      "day": 6,
+      "type": "Birthday",
+      "title": "David Mercer \u2014 Birthday",
+      "person_or_pillar": "David Mercer",
+      "year_origin": "1954",
+      "prompt": "Call or send a handwritten note to David Mercer."
+    },
+    {
+      "month": 12,
+      "day": 5,
+      "type": "Family Tradition",
+      "title": "Annual Co-Steward Retreat & Drift Audit",
+      "person_or_pillar": "Faith & Character",
+      "year_origin": "",
+      "prompt": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
+    }
+  ],
+  "pillars": [
+    {
+      "pillar": "Faith & Character",
+      "standard": "Tell the whole truth, honor commitments, and practice daily gratitude.",
+      "weekly_practice": "Sunday evening family table with blessing and one gratitude each.",
+      "annual_tradition": "Read the Family Charter aloud every New Year's Eve.",
+      "milestones": "Ages 6-12: recite family motto; Ages 13-18: lead table blessing; Adult: model integrity in vocation.",
+      "steward": "Thomas & Margaret"
+    },
+    {
+      "pillar": "Service & Craftsmanship",
+      "standard": "Build things that last and show up first when a neighbor needs a hand.",
+      "weekly_practice": "Saturday morning repair, garden, or neighbor chore together.",
+      "annual_tradition": "Thanksgiving week food-pantry build and delivery.",
+      "milestones": "Ages 6-12: basic tool safety; Ages 13-18: build a wooden bench or lead a drive; Adult: mentor an apprentice.",
+      "steward": "David Branch"
+    },
+    {
+      "pillar": "Physical Grit",
+      "standard": "Train the body, love the outdoors, and stay calm under hard weather.",
+      "weekly_practice": "Weekend family trail walk, swim, or backyard workout.",
+      "annual_tradition": "Autumn Hocking Hills 8-mile ridge hike.",
+      "milestones": "Ages 6-12: 3-mile trail hike; Ages 13-18: overnight backpack trip; Adult: stay trail-ready.",
+      "steward": "Nora Mercer-Patel"
+    },
+    {
+      "pillar": "Intellectual Ambition",
+      "standard": "Read primary sources, write clearly, and never pass on an unverified rumor.",
+      "weekly_practice": "Share one history or book insight at Wednesday dinner.",
+      "annual_tradition": "Summer cross-cousin reading challenge.",
+      "milestones": "Ages 6-12: read 2 biographies/year; Ages 13-18: record an elder interview; Adult: steward the family archive.",
+      "steward": "Hannah Mercer"
+    },
+    {
+      "pillar": "Extended Kinship",
+      "standard": "Keep cousins a living network through steady contact and shared reunions.",
+      "weekly_practice": "Call or write one cousin outside your household every Sunday afternoon.",
+      "annual_tradition": "Quarterly Mercer Dispatch & biennial summer reunion.",
+      "milestones": "Ages 6-12: send birthday postcards; Ages 13-18: run reunion field games; Adult: host a branch dinner.",
+      "steward": "Lydia Mercer-Grant"
+    }
+  ],
+  "stories": [
+    {
+      "calendar_date": "May 14",
+      "ancestor_name": "Arthur Mercer",
+      "generation_label": "Gen 4 \u2014 Great-Grandfather",
+      "evidence_grade": "Proven",
+      "pillar": "Service & Craftsmanship",
+      "story": "Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.",
+      "verified_facts": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
+      "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
+      "family_lore": "The 1936 winter-freeze pipe story comes from Walter Mercer's oral recollections recorded in 1998 \u2014 treasured tradition, not yet corroborated by a local newspaper clipping.",
+      "discussion_prompts": [
+        "What practical skill can you learn this year that lets you help a neighbor in an emergency?",
+        "Why do you think Arthur showed up for neighbors before his own workday even started?"
+      ]
+    },
+    {
+      "calendar_date": "June 18",
+      "ancestor_name": "Walter Mercer",
+      "generation_label": "Gen 3 \u2014 Grandfather",
+      "evidence_grade": "Proven",
+      "pillar": "Physical Grit",
+      "story": "At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.",
+      "verified_facts": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
+      "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
+      "family_lore": "Cousins recall Walter keeping a jar of spare bike bolts under the front counter specifically for neighborhood kids.",
+      "discussion_prompts": [
+        "What is the hardest thing you have had to stay calm through?",
+        "Why is teaching someone to fix a problem better than just doing it for them?"
+      ]
+    }
+  ],
+  "reunion_next": {
+    "date": "July 17-19, 2027",
+    "location": "Hocking Hills, Ohio",
+    "host": "Thomas & Margaret Branch"
+  },
+  "co_stewards": [
+    {
+      "name": "Thomas Mercer",
+      "role": "Co-Steward",
+      "voice_focus": "History, systems, and outdoor stewardship"
+    },
+    {
+      "name": "Hannah Mercer",
+      "role": "Co-Steward",
+      "voice_focus": "Literature, hospitality, and annual traditions"
+    }
+  ],
+  "charter_anchor": "Our marriage and shared stewardship come first: align in private, speak as one, and build a home of warmth and spine.",
+  "non_negotiable_dates": [
+    {
+      "month_day": "01-03",
+      "title": "Annual Charter Reading & House Book Sealing",
+      "pillar": "Traditions",
+      "notes": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
+    },
+    {
+      "month_day": "05-18",
+      "title": "Spring Family Service Day",
+      "pillar": "Service & Duty",
+      "notes": "Hands-on local community service project together."
+    },
+    {
+      "month_day": "07-12",
+      "title": "Summer Backcountry Challenge Hike",
+      "pillar": "Physical Grit",
+      "notes": "Annual multi-generational trail day."
+    },
+    {
+      "month_day": "10-15",
+      "title": "Forebears & Stories Evening",
+      "pillar": "Intellectual Ambition",
+      "notes": "Verified ancestor stories and Do You Know? table conversations."
+    },
+    {
+      "month_day": "12-05",
+      "title": "Annual Co-Steward Retreat & Drift Audit",
+      "pillar": "Faith & Character",
+      "notes": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
+    }
+  ],
+  "children": [
+    {
+      "name": "Clara Mercer",
+      "birth_year": 2015,
+      "stage": "threshold_12_13",
+      "notes": "Preparing for Age 12 Threshold challenge trip."
+    },
+    {
+      "name": "Owen Mercer",
+      "birth_year": 2019,
+      "stage": "early_childhood",
+      "notes": "Entering Age 7 First Responsibility milestone."
+    }
+  ],
+  "collapse_ledger": [
+    {
+      "year": 2021,
+      "title": "Small-Shop Supply-Chain Setback",
+      "context": "A key vendor collapsed mid-season, threatening a full year of savings.",
+      "decision_before_outcome": "Refused to cut quality or lay off two apprentices; trimmed household luxuries and rebuilt direct local sourcing.",
+      "lesson": "Keep reserves high, never sacrifice reputation for short-term relief, and stay loyal under stress."
+    }
+  ],
+  "drift_audit": {
+    "year": 2026,
+    "ritual_to_cut": "Over-scheduled weeknight study checklists that felt like homework.",
+    "comfort_softening_edge": "Passive weekend screen time replacing outdoor work.",
+    "next_year_focus": "Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls."
+  },
+  "chronicle_entries": [
+    {
+      "date": "2026-04-12",
+      "pillar": "Service & Duty",
+      "title": "Community Park Trail Rebuild",
+      "notes": "All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks."
+    },
+    {
+      "date": "2026-08-09",
+      "pillar": "Extended Kinship",
+      "title": "Mercer Branch Summer Picnic",
+      "notes": "18 cousins gathered; recorded oral-history audio from two elders."
+    },
+    {
+      "date": "2026-11-26",
+      "pillar": "Faith & Character",
+      "title": "Thanksgiving Ancestor Story Night",
+      "notes": "Shared the verified 1898 workshop ledger story over dinner."
+    }
+  ],
+  "verification_guardrails": [
+    "Never teach an Unverified or single-source online tree hint as Proven fact.",
+    "Keep living cousins' phone numbers, street addresses, and personal emails out of shared public files."
+  ]
+}

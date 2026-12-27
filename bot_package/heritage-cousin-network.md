@@ -13,7 +13,7 @@ Extended families drift apart by default when contact relies on chance. A lightw
 ## Running the Family Culture & Heritage Engine
 Invoke the clean-room engine to generate or refresh all four deliverables:
 ```bash
-python3 ./engine/family_culture_engine.py \
+python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
   --family-name "<Family Name>" \
   [--gedcom "<path/to/tree.ged>"] \
   [--family-json "<path/to/family.json>"] \

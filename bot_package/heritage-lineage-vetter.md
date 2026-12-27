@@ -36,4 +36,4 @@ When a key link needs an offline record (original birth/death certificate, proba
 - **Never send the request automatically.** Present the complete draft for the user to review and send themselves.
 
 ## Updating the Family Workbook
-After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `./engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.
+After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.

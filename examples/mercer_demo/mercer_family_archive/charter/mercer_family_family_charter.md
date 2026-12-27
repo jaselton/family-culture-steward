@@ -1,0 +1,53 @@
+# Mercer Family — Family Charter & Ancestor Story Book
+
+> *“Steady hands, open tables, and roots that hold in any wind.”*
+
+**Mission:** The Mercer Family builds a multi-generational home culture grounded in faith, practical craftsmanship, civic service, physical endurance, and lifelong kinship across every cousin branch.
+
+## Core Pillars & Shared Standards
+
+| Pillar | Core Standard | Weekly Practice | Annual Tradition |
+|---|---|---|---|
+| **Faith & Character** | Tell the whole truth, honor commitments, and practice daily gratitude. | Sunday evening family table with blessing and one gratitude each. | Read the Family Charter aloud every New Year's Eve. |
+| **Service & Craftsmanship** | Build things that last and show up first when a neighbor needs a hand. | Saturday morning repair, garden, or neighbor chore together. | Thanksgiving week food-pantry build and delivery. |
+| **Physical Grit** | Train the body, love the outdoors, and stay calm under hard weather. | Weekend family trail walk, swim, or backyard workout. | Autumn Hocking Hills 8-mile ridge hike. |
+| **Intellectual Ambition** | Read primary sources, write clearly, and never pass on an unverified rumor. | Share one history or book insight at Wednesday dinner. | Summer cross-cousin reading challenge. |
+| **Extended Kinship** | Keep cousins a living network through steady contact and shared reunions. | Call or write one cousin outside your household every Sunday afternoon. | Quarterly Mercer Dispatch & biennial summer reunion. |
+
+## Living Ancestor Stories (“On This Day in Our Family”)
+
+### May 14 — Arthur Mercer (Gen 4 — Great-Grandfather)
+- **Evidence Grade:** Proven | **Pillar:** Service & Craftsmanship
+
+Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.
+
+- **Verified Facts:** Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971. *(Source: 1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.)*
+- **Family Lore (Unverified Tradition):** The 1936 winter-freeze pipe story comes from Walter Mercer's oral recollections recorded in 1998 — treasured tradition, not yet corroborated by a local newspaper clipping.
+- **Dinner-Table Prompts:** What practical skill can you learn this year that lets you help a neighbor in an emergency? / Why do you think Arthur showed up for neighbors before his own workday even started?
+
+### June 18 — Walter Mercer (Gen 3 — Grandfather)
+- **Evidence Grade:** Proven | **Pillar:** Physical Grit
+
+At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.
+
+- **Verified Facts:** Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH. *(Source: 1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).)*
+- **Family Lore (Unverified Tradition):** Cousins recall Walter keeping a jar of spare bike bolts under the front counter specifically for neighborhood kids.
+- **Dinner-Table Prompts:** What is the hardest thing you have had to stay calm through? / Why is teaching someone to fix a problem better than just doing it for them?
+
+## Quarterly Extended-Family Digest Template
+
+- **Subject Line:** Mercer Family Dispatch — Q4 2026: Milestones, Stories & Next Gathering
+- **1. Opening Note:** A 3-sentence warm greeting from the branch hosting this quarter's note, naming one thing our family is grateful for.
+- **2. Family Milestones & Announcements:** • Births, graduations, new jobs, moves, and honors across every branch (ask each branch for 2 bullets a week before sending).
+- **3. Ancestor Spotlight ('On This Day'):** Paste one short verified ancestor story from this quarter's calendar anniversaries (keep verified facts separate from lore).
+- **4. Upcoming Birthdays & Anniversaries:** List the next 90 days from the Annual Family Calendar (23 total events tracked) so cousins remember to text or send a card.
+- **5. Cousin Check-In Prompt:** One easy question everyone can reply-all to (e.g., 'What book, hike, or project are you tackling this season?').
+- **6. Next Reunion Save-the-Date:** Target: July 17-19, 2027  |  Location: Hocking Hills, Ohio  |  Host: Thomas & Margaret Branch
+
+## Family Reunion Planning Checklist
+
+- [ ] **6 Months Out:** Pick dates and host city; send Save-the-Date to every branch; reserve group lodging or picnic shelter.
+- [ ] **3 Months Out:** Confirm headcount; assign one coordinator per branch; plan one shared outdoor activity and one elder-interview session.
+- [ ] **1 Month Out:** Share weekend schedule, meal assignments, and an updated copy of the Family Charter (redact living kin private info if printing extras).
+- [ ] **Week Of:** Print nametags with branch + generation line (helps younger cousins connect); pack audio recorder for 10-minute elder interviews.
+- [ ] **After Reunion:** Send a 1-page photo recap within 10 days, update Last Contact Dates in the workbook, and name the next reunion host.

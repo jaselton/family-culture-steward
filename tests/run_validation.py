@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine.
-Runs 2 clean-room fictional benchmarks (4-generation Mercer Family with GEDCOM+JSON,
-and 1-generation Oakridge Family starter), recalculates every .xlsx via LibreOffice
-headless, verifies 0 formula errors, validates .ics RFC 5545 structure, and checks .docx.
+Validation suite for Family Culture & Heritage Steward Engine (v3).
+Runs 2 clean-room fictional benchmarks:
+  1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
+  2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
+Recalculates every .xlsx via LibreOffice headless, verifies 0 formula errors across all 7 tabs,
+validates .ics RFC 5545 structure, validates .docx Charter and Annual House Book, and checks all 3 archive layers.
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ from typing import List, Tuple
 import openpyxl
 from docx import Document
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "engine" / "family_culture_engine.py"
 FIXTURES = ROOT / "tests" / "fixtures"
 OUT_ROOT = ROOT / "tests" / "validation_outputs"
@@ -27,7 +29,7 @@ EXCEL_ERRORS = ("#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL
 
 
 def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
-    """Recalculate workbook via LibreOffice headless and verify 0 formula errors."""
+    """Recalculate workbook via LibreOffice headless and verify 0 formula errors across all 7 tabs."""
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
         cmd = [
@@ -64,7 +66,6 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
                             if err in val:
                                 errors.append(f"{sname}!{cell.coordinate}={val}")
 
-        # Grab Dashboard key evaluated values
         ws_dash = wb_values["Family Dashboard"]
         dash_vals = {
             "total_lineage": ws_dash["B7"].value,
@@ -76,10 +77,16 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
             "calendar_events": ws_dash["B24"].value,
             "pillars": ws_dash["B26"].value,
             "readiness": ws_dash["B27"].value,
+            "rites_completed": ws_dash["B30"].value,
+            "rites_active": ws_dash["B31"].value,
+            "rites_upcoming": ws_dash["B32"].value,
+            "next_milestone_year": ws_dash["B33"].value,
         }
 
-        return (len(errors) == 0 and formula_count > 0), {
+        has_7_tabs = len(sheet_names) == 7 and "Rites & Pace Tracker" in sheet_names
+        return (len(errors) == 0 and formula_count > 0 and has_7_tabs), {
             "sheets": len(sheet_names),
+            "sheet_names": sheet_names,
             "formula_count": formula_count,
             "formula_errors": errors,
             "dashboard_evaluated": dash_vals,
@@ -127,7 +134,40 @@ def validate_docx(docx_path: Path) -> Tuple[bool, dict]:
     }
 
 
-def run_case(name: str, args: List[str]) -> Tuple[bool, dict]:
+def validate_archive(archive_dir: Path, chronicle_year: int) -> Tuple[bool, dict]:
+    required_rel = [
+        "README-FOR-THE-NEXT-STEWARD.md",
+        "rituals/rites_of_passage_playbook.md",
+        "rituals/drift_audit_and_collapse_ledger.md",
+        "rituals/do_you_know_20_questions.md",
+        "rituals/co_steward_retreat_agenda.md",
+        f"chronicle/{chronicle_year}/house_book_{chronicle_year}.md",
+        f"chronicle/{chronicle_year}/house_book_{chronicle_year}.docx",
+        f"chronicle/{chronicle_year}/letters/README.md",
+        "lineage/family_data.json",
+        "lineage/verification_guardrails.md",
+    ]
+    missing = [r for r in required_rel if not (archive_dir / r).exists()]
+    charter_files = list((archive_dir / "charter").glob("*.docx")) if (archive_dir / "charter").exists() else []
+    lineage_xlsx = list((archive_dir / "lineage").glob("*.xlsx")) if (archive_dir / "lineage").exists() else []
+
+    hb_docx = archive_dir / f"chronicle/{chronicle_year}/house_book_{chronicle_year}.docx"
+    hb_ok = False
+    if hb_docx.exists():
+        hb_doc = Document(hb_docx)
+        hb_text = "\n".join(p.text for p in hb_doc.paragraphs)
+        hb_ok = f"ANNUAL HOUSE BOOK & CHRONICLE — {chronicle_year}" in hb_text and "Drift Audit" in hb_text
+
+    ok = len(missing) == 0 and len(charter_files) >= 1 and len(lineage_xlsx) >= 1 and hb_ok
+    return ok, {
+        "missing_files": missing,
+        "charter_docx_count": len(charter_files),
+        "lineage_xlsx_count": len(lineage_xlsx),
+        "house_book_docx_ok": hb_ok,
+    }
+
+
+def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle_year: int = 2026) -> Tuple[bool, dict]:
     out_dir = OUT_ROOT / name
     out_dir.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, str(ENGINE), "--outdir", str(out_dir), "--as-of", "2026-12-26"] + args
@@ -143,7 +183,13 @@ def run_case(name: str, args: List[str]) -> Tuple[bool, dict]:
     docx_ok, docx_info = validate_docx(Path(outs["charter_docx"]))
     md_ok = Path(outs["charter_md"]).exists() and Path(outs["charter_md"]).stat().st_size > 200
 
-    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok
+    arch_ok = True
+    arch_info = None
+    if expect_archive:
+        arch_dir = Path(outs.get("archive_dir", ""))
+        arch_ok, arch_info = validate_archive(arch_dir, chronicle_year)
+
+    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok
     return all_ok, {
         "case": name,
         "pass": all_ok,
@@ -154,6 +200,8 @@ def run_case(name: str, args: List[str]) -> Tuple[bool, dict]:
         "docx_ok": docx_ok,
         "docx": docx_info,
         "md_ok": md_ok,
+        "archive_ok": arch_ok,
+        "archive": arch_info,
     }
 
 
@@ -165,7 +213,11 @@ def main() -> int:
                 "--family-name", "Mercer Family",
                 "--gedcom", str(FIXTURES / "mercer_family.ged"),
                 "--family-json", str(FIXTURES / "mercer_family.json"),
+                "--export-archive",
+                "--chronicle-year", "2026",
             ],
+            True,
+            2026,
         ),
         (
             "oakridge_starter",
@@ -173,19 +225,21 @@ def main() -> int:
                 "--family-name", "Oakridge Family",
                 "--family-json", str(FIXTURES / "oakridge_starter.json"),
             ],
+            False,
+            2026,
         ),
     ]
 
     results = []
     overall_ok = True
-    for cname, cargs in cases:
-        ok, info = run_case(cname, cargs)
+    for cname, cargs, exp_arch, cyear in cases:
+        ok, info = run_case(cname, cargs, expect_archive=exp_arch, chronicle_year=cyear)
         results.append(info)
         if not ok:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — v3 VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"
@@ -195,12 +249,17 @@ def main() -> int:
             continue
         x = r["xlsx"]
         print(f"  Workbook (.xlsx): {'PASS' if r['xlsx_ok'] else 'FAIL'} | {x['sheets']} tabs | {x['formula_count']} live formulas | {len(x['formula_errors'])} LibreOffice formula errors")
+        if x["formula_errors"]:
+            print(f"    FORMULA ERRORS: {x['formula_errors']}")
         print(f"    Dashboard evaluated: {x['dashboard_evaluated']}")
         ic = r["ics"]
         print(f"  Calendar (.ics):  {'PASS' if r['ics_ok'] else 'FAIL'} | {ic['vevent_count']} VEVENTs | {ic['rrule_yearly_count']} RRULE:FREQ=YEARLY | CRLF={ic['has_crlf']}")
         dx = r["docx"]
         print(f"  Charter (.docx):  {'PASS' if r['docx_ok'] else 'FAIL'} | {dx['paragraphs']} paragraphs | {dx['tables']} tables | missing={dx['missing_sections']}")
         print(f"  Markdown (.md):   {'PASS' if r['md_ok'] else 'FAIL'}")
+        if r["archive"] is not None:
+            ar = r["archive"]
+            print(f"  3-Layer Archive:  {'PASS' if r['archive_ok'] else 'FAIL'} | missing={ar['missing_files']} | house_book_docx_ok={ar['house_book_docx_ok']}")
 
     print("\n" + "=" * 72)
     print(f"OVERALL VALIDATION RESULT: {'PASS (100%)' if overall_ok else 'FAIL'}")

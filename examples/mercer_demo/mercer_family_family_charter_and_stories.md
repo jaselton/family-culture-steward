@@ -40,7 +40,7 @@ At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse co
 - **1. Opening Note:** A 3-sentence warm greeting from the branch hosting this quarter's note, naming one thing our family is grateful for.
 - **2. Family Milestones & Announcements:** • Births, graduations, new jobs, moves, and honors across every branch (ask each branch for 2 bullets a week before sending).
 - **3. Ancestor Spotlight ('On This Day'):** Paste one short verified ancestor story from this quarter's calendar anniversaries (keep verified facts separate from lore).
-- **4. Upcoming Birthdays & Anniversaries:** List the next 90 days from the Annual Family Calendar (18 total events tracked) so cousins remember to text or send a card.
+- **4. Upcoming Birthdays & Anniversaries:** List the next 90 days from the Annual Family Calendar (23 total events tracked) so cousins remember to text or send a card.
 - **5. Cousin Check-In Prompt:** One easy question everyone can reply-all to (e.g., 'What book, hike, or project are you tackling this season?').
 - **6. Next Reunion Save-the-Date:** Target: July 17-19, 2027  |  Location: Hocking Hills, Ohio  |  Host: Thomas & Margaret Branch
 

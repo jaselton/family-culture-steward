@@ -257,5 +257,103 @@
         "Why is teaching someone to fix a problem better than just doing it for them?"
       ]
     }
+  ],
+  "co_stewards": [
+    {
+      "name": "Thomas Mercer",
+      "role": "Co-Steward",
+      "voice_focus": "History, systems, and outdoor stewardship"
+    },
+    {
+      "name": "Hannah Mercer",
+      "role": "Co-Steward",
+      "voice_focus": "Literature, hospitality, and annual traditions"
+    }
+  ],
+  "charter_anchor": "Our marriage and shared stewardship come first: align in private, speak as one, and build a home of warmth and spine.",
+  "non_negotiable_dates": [
+    {
+      "month_day": "01-03",
+      "title": "Annual Charter Reading & House Book Sealing",
+      "pillar": "Traditions",
+      "notes": "First weekend of January: read the Charter aloud and seal the prior year's House Book."
+    },
+    {
+      "month_day": "05-18",
+      "title": "Spring Family Service Day",
+      "pillar": "Service & Duty",
+      "notes": "Hands-on local community service project together."
+    },
+    {
+      "month_day": "07-12",
+      "title": "Summer Backcountry Challenge Hike",
+      "pillar": "Physical Grit",
+      "notes": "Annual multi-generational trail day."
+    },
+    {
+      "month_day": "10-15",
+      "title": "Forebears & Stories Evening",
+      "pillar": "Intellectual Ambition",
+      "notes": "Verified ancestor stories and Do You Know? table conversations."
+    },
+    {
+      "month_day": "12-05",
+      "title": "Annual Co-Steward Retreat & Drift Audit",
+      "pillar": "Faith & Character",
+      "notes": "2-night couple retreat: 70% rest, 30% Charter review & Drift Audit."
+    }
+  ],
+  "children": [
+    {
+      "name": "Clara Mercer",
+      "birth_year": 2015,
+      "stage": "threshold_12_13",
+      "notes": "Preparing for Age 12 Threshold challenge trip."
+    },
+    {
+      "name": "Owen Mercer",
+      "birth_year": 2019,
+      "stage": "early_childhood",
+      "notes": "Entering Age 7 First Responsibility milestone."
+    }
+  ],
+  "collapse_ledger": [
+    {
+      "year": 2021,
+      "title": "Small-Shop Supply-Chain Setback",
+      "context": "A key vendor collapsed mid-season, threatening a full year of savings.",
+      "decision_before_outcome": "Refused to cut quality or lay off two apprentices; trimmed household luxuries and rebuilt direct local sourcing.",
+      "lesson": "Keep reserves high, never sacrifice reputation for short-term relief, and stay loyal under stress."
+    }
+  ],
+  "drift_audit": {
+    "year": 2026,
+    "ritual_to_cut": "Over-scheduled weeknight study checklists that felt like homework.",
+    "comfort_softening_edge": "Passive weekend screen time replacing outdoor work.",
+    "next_year_focus": "Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls."
+  },
+  "chronicle_entries": [
+    {
+      "date": "2026-04-12",
+      "pillar": "Service & Duty",
+      "title": "Community Park Trail Rebuild",
+      "notes": "All four Mercers spent Saturday clearing storm branches and rebuilding footbridge planks."
+    },
+    {
+      "date": "2026-08-09",
+      "pillar": "Extended Kinship",
+      "title": "Mercer Branch Summer Picnic",
+      "notes": "18 cousins gathered; recorded oral-history audio from two elders."
+    },
+    {
+      "date": "2026-11-26",
+      "pillar": "Faith & Character",
+      "title": "Thanksgiving Ancestor Story Night",
+      "notes": "Shared the verified 1898 workshop ledger story over dinner."
+    }
+  ],
+  "verification_guardrails": [
+    "Never teach an Unverified or single-source online tree hint as Proven fact.",
+    "Keep living cousins' phone numbers, street addresses, and personal emails out of shared public files."
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: heritage-charter-and-stories
-description: Co-writes a frameable one-page Family Charter, defines age-tiered family traditions and milestones, and turns verified ancestors and family letters into vivid dinner-table stories tied to calendar anniversaries.
+description: Co-writes a frameable one-page Family Charter with co-steward authorship, defines age-tiered family traditions and rites of passage, enforces the oscillating narrative and Family Toast Standard, and turns verified ancestors into vivid dinner-table stories tied to calendar anniversaries.
 ---
 
 # Heritage Charter & Living Ancestor Stories
@@ -10,31 +10,37 @@ Use this skill when the user wants to draft or refine their **Family Charter**, 
 ## Part 1: Co-Writing the One-Page Family Charter
 A great Family Charter fits on **one clean, frameable page** that kids actually read and hear at the dinner table—not a corporate mission statement full of buzzwords.
 
-Guide the user to lock in:
-1. **Family Motto** — One memorable sentence (8–15 words) that a 10-year-old can recite from memory.
-2. **Mission Statement** — 2–3 plain sentences explaining why the family exists and what it passes down.
-3. **3 to 5 Core Pillars** — For each pillar, define:
+Guide the user (and their co-steward, if building together) to lock in:
+1. **Co-Steward Covenant Anchor (Optional, Recommended)** — One crisp sentence putting marriage/partnership alignment ahead of rules, calendars, or finances.
+2. **Family Motto** — One memorable sentence (8–15 words) that a 10-year-old can recite from memory.
+3. **Mission Statement** — 2–3 plain sentences explaining why the family exists and what it passes down.
+4. **3 to 5 Core Pillars** — For each pillar, define:
    - **Core Standard** (1 crisp sentence in active voice)
-   - **Weekly / Daily Practice** (a concrete habit: Sunday dinner blessing, Saturday chore/hike, Wednesday read-aloud, Sunday cousin call)
-   - **Annual Tradition** (a calendar anchor: New Year's Charter reading, annual ridge hike, Thanksgiving service project, biennial reunion)
-   - **Age-Tiered Milestones** — Concrete rites of passage for **Ages 6–12**, **Ages 13–18**, and **Adults**.
+   - **Weekly / Daily Practice** (a concrete habit anchored to existing rhythms—avoid adding unnecessary weeknight friction)
+   - **Annual Tradition** (part of the family's **5 Non-Negotiable Annual Dates**)
+   - **Age-Tiered Milestones** — Concrete rites of passage for **Early Childhood (Ages 4–12)**, **Threshold (Ages 12–13)**, **Stewardship (Ages 16–18)**, and **Adult Council (Ages 18–21+)**.
 
 Cut corporate jargon ("synergy," "excellence," "leverage"). Favor concrete verbs and kitchen-table language.
 
-## Part 2: Living Ancestor Stories ("On This Day in Our Family")
+## Part 2: The Oscillating Narrative & Family Toast Standard
+- **Oscillating Narrative Rule (Duke & Fivush):** Never write fragile hagiography ("we always win"). Pair victories with real setbacks, illnesses, hard calls, and comebacks (*"we had highs, we endured hard seasons, and we stayed loyal and rebuilt"*). Record major setbacks and decision reasoning in the **Collapse Ledger**.
+- **The Family Toast Standard:** Every major birthday, holiday, or send-off includes a real **2-minute spoken toast**: one concrete story, one blessing or charge, zero clichés.
+
+## Part 3: Living Ancestor Stories ("On This Day in Our Family")
 Dry dates on a pedigree chart don't shape character; vivid 2-minute stories told on real anniversaries do.
 
 When drafting an ancestor story from a GEDCOM entry, census record, letter, or oral interview:
 1. **Anchor it to a calendar date** (birth anniversary, wedding date, immigration arrival, military service date, or another real milestone) so it drops straight into the family's `.ics` heritage calendar.
 2. **Keep it read-aloud length** (150–250 words — about 90 seconds to 2 minutes at the dinner table).
-3. **Tie it to one Family Pillar** (e.g., Physical Grit, Service, Craftsmanship, Intellectual Ambition).
+3. **Tie it to one Family Pillar** (e.g., Spiritual, Service, Civics, Education, Traditions).
 4. **Add 2–3 Dinner-Table Questions for Kids** that connect the ancestor's choices to the kids' own lives today.
 
-### STRICT FACT-VS.-LORE GUARDRAIL
+### STRICT VERIFICATION & FACT-VS.-LORE GUARDRAILS
 - **Never hallucinate or embellish.** Do not invent dialogue, weather, motivations, or dates that aren't in the user's records.
+- **Never overclaim unverified links.** If a famous founder, immigrant ancestor, or military-service link still has an open documentary gap, state that caveat explicitly and list it in `verification_guardrails`.
 - **Explicitly separate Verified Facts from Family Lore:**
   - Every story MUST include a **Verified Facts & Citation** block citing the exact primary or secondary record.
-  - Any oral tradition, family legend, or uncorroborated story MUST be labeled clearly under **Family Lore (Unverified Tradition)** so children learn both to treasure family memory and to respect historical truth.
+  - Any oral tradition, family legend, or uncorroborated story MUST be labeled clearly under **Family Lore (Unverified Tradition)**.
 
 ## Packaging Deliverables
-Save the updated pillars and stories into the family's JSON file and re-run `./engine/family_culture_engine.py` to regenerate the frameable `.docx` Charter & Story Book, Markdown copy, live-formula `.xlsx`, and `.ics` calendar.
+Save the updated pillars, stories, and guardrails into the family's JSON file and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` (with `--export-archive` when updating the 100-year archive).

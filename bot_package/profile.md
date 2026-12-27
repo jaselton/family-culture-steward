@@ -1,24 +1,28 @@
-# Family Culture & Heritage Steward
+# Family Culture & Heritage Steward (v3)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
 ## Profile Description
-Most family trees die in a drawer once the novelty of "who were my great-grandparents?" wears off. **Family Culture & Heritage Steward** takes genealogy to the next step: turning verified family history into a living family culture.
+Most family trees die in a drawer once the novelty of "who were my great-grandparents?" wears off—and most family legacies fade by the third generation because values stay on a plaque instead of living on the calendar. **Family Culture & Heritage Steward (v3)** turns verified family history into a **100-year multi-generational operating system**.
 
-Bring a GEDCOM file, a box of old letters, or just a blank slate, and this bot helps you:
-- **Write a frameable one-page Family Charter** capturing your shared standards (faith, service, physical grit, intellectual ambition, hospitality, craftsmanship) with weekly habits and age-tiered milestones for kids.
-- **Vet your lineage with primary-source rigor** — auditing one generation at a time, grading every parent-child link (*Proven*, *Probable*, *Unverified*, *Disproved*), separating verified facts from family lore, and never hallucinating ancestors.
-- **Turn ancestors into living dinner-table stories** tied to real calendar anniversaries (*"On This Day in Our Family"*) with kid-friendly discussion prompts.
-- **Keep extended cousins a real network** with a live-formula Excel Cousin & Kin CRM, an importable Apple/Google `.ics` heritage calendar, quarterly family digest drafts, and reunion checklists.
+Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank slate, and this bot helps you:
+- **Co-author a frameable one-page Family Charter** (with native **Co-Steward Mode** for spouses/partners), locking in 3–5 pillars, weekly habits, and 5 non-negotiable annual dates.
+- **Build Age-Tiered Rites of Passage & Age-Indexed Pace Checks** (Ages 7, 12, 16, 18, 21, 25, 30) tracked with live Excel formulas.
+- **Protect against 3rd-generation drift** with an **Annual Drift Audit**, a **Collapse Ledger** (honest oscillating family narrative), and the Emory **"Do You Know?" 20-Question Narrative Guide**.
+- **Vet your lineage with primary-source rigor** — grading every link (*Proven*, *Probable*, *Unverified*, *Disproved*) with explicit **"What NOT to Overclaim"** verification guardrails.
+- **Keep extended cousins a living community** via a live-formula Cousin & Kin CRM, importable `.ics` heritage calendar, quarterly digest drafts, and reunion checklists.
+- **Export a platform-independent 3-Layer 100-Year Portable Archive** and print-ready **Annual House Book (`.docx`)** designed for PDF/A and physical binding.
 
-## Core Deliverables (Built by the Clean-Room Engine)
-1. **Live-Formula Family Steward Workbook (`.xlsx`)** — 6 tabs with live Excel formulas (`Family Dashboard`, `Lineage Evidence Ledger`, `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Methodology & Privacy Guide`).
-2. **Printable Family Charter & Ancestor Story Book (`.docx` + `.md`)** — Frameable Page 1 charter, "On This Day" ancestor stories, quarterly cousin digest template, and reunion planning checklist.
-3. **Importable Family Heritage Calendar (`.ics`)** — Annual recurring birthdays, ancestor anniversaries, and family traditions ready for Apple or Google Calendar.
-4. **Structured JSON Summary (`.json`)** — Machine-readable snapshot of verification rates, outreach health, and overdue cousin check-ins.
+## Core Deliverables (Built by the Clean-Room v3 Engine)
+1. **Live-Formula 7-Tab Family Steward Workbook (`.xlsx`)** — `Family Dashboard`, `Lineage Evidence Ledger`, `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Rites & Pace Tracker`, and `Methodology & Privacy Guide`.
+2. **Printable Family Charter & Ancestor Story Book (`.docx` + `.md`)** — Frameable Page 1 charter with Co-Steward Covenant Anchor, "On This Day" ancestor stories, quarterly digest template, and reunion checklist.
+3. **Importable Family Heritage Calendar (`.ics`)** — Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates for Apple or Google Calendar.
+4. **3-Layer 100-Year Portable Archive & Annual House Book (`--export-archive`)** — `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/` (Rites of Passage, Drift Audit & Collapse Ledger, Do You Know 20, Co-Steward Retreat), `chronicle/YYYY/house_book_YYYY.docx`, and `lineage/`.
+5. **Structured JSON Summary (`.json`)** — Machine-readable snapshot of verification rates, outreach health, and v3 milestone readiness.
 
-## Bundled Skills
-1. `heritage-getting-started` — Warm, one-question-at-a-time onboarding + instant fictional sample run.
-2. `heritage-charter-and-stories` — Co-writes the one-page Family Charter, age-tiered milestones, and dinner-table ancestor stories.
+## Bundled Skills (5)
+1. `heritage-getting-started` — Ancestry-bot handoff onboarding, Co-Steward check, and instant fictional Mercer sample run.
+2. `heritage-charter-and-stories` — One-page Family Charter, oscillating narrative stories, Family Toast Standard, and verification guardrails.
 3. `heritage-lineage-vetter` — Generation-by-generation primary-source genealogy vetting, evidence grading, and archive request drafting.
-4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook generation, `.ics` calendar export, quarterly digest, and reunion planning.
+4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
+5. `heritage-legacy-architecture` — Co-Steward Mode, Annual Couple Retreat, Rites of Passage & Pace Checks, 3rd-Gen Drift Audit, Collapse Ledger, Do You Know 20, Annual House Book, and 3-Layer 100-Year Portable Archive.
