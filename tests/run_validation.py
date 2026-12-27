@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine (v5).
+Validation suite for Family Culture & Heritage Steward Engine (v6).
 Runs 2 clean-room fictional benchmarks:
   1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
   2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
-Recalculates every .xlsx via LibreOffice headless, verifies 0 formula errors across all 7 tabs,
+Recalculates every .xlsx via LibreOffice headless, verifies 0 formula errors across all 8 tabs,
 validates .ics RFC 5545 structure, validates .docx Charter and Annual House Book, and checks all 3 archive layers.
 """
 
@@ -29,7 +29,7 @@ EXCEL_ERRORS = ("#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL
 
 
 def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
-    """Recalculate workbook via LibreOffice headless and verify 0 formula errors across all 7 tabs."""
+    """Recalculate workbook via LibreOffice headless and verify 0 formula errors across all 8 tabs."""
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
         cmd = [
@@ -81,10 +81,13 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
             "rites_active": ws_dash["B31"].value,
             "rites_upcoming": ws_dash["B32"].value,
             "next_milestone_year": ws_dash["B33"].value,
+            "patrimony_holdings": ws_dash["B36"].value,
+            "patrimony_share": ws_dash["B37"].value,
+            "formation_protocols": ws_dash["B38"].value,
         }
 
-        has_7_tabs = len(sheet_names) == 7 and "Rites & Pace Tracker" in sheet_names
-        return (len(errors) == 0 and formula_count > 0 and has_7_tabs), {
+        has_8_tabs = len(sheet_names) == 8 and "Rites & Pace Tracker" in sheet_names and "Patrimony & Household Ledger" in sheet_names
+        return (len(errors) == 0 and formula_count > 0 and has_8_tabs), {
             "sheets": len(sheet_names),
             "sheet_names": sheet_names,
             "formula_count": formula_count,
@@ -148,6 +151,12 @@ def validate_archive(archive_dir: Path, chronicle_year: int) -> Tuple[bool, dict
         f"chronicle/{chronicle_year}/house_book_{chronicle_year}.md",
         f"chronicle/{chronicle_year}/house_book_{chronicle_year}.docx",
         f"chronicle/{chronicle_year}/letters/README.md",
+        f"chronicle/{chronicle_year}/letters/sealed_letters_prompts_{chronicle_year}.md",
+        f"chronicle/{chronicle_year}/courtship_interview_guide.md",
+        "rituals/patrimony_and_stewardship_guide.md",
+        "rituals/family_prayer_and_gratitude_ledger.md",
+        "rituals/reading_canon_by_age.md",
+        "rituals/co_steward_10min_review.md",
         "lineage/family_data.json",
         "lineage/verification_guardrails.md",
     ]
@@ -243,7 +252,7 @@ def main() -> int:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — v5 VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — v6 VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"

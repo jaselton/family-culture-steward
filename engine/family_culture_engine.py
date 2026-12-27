@@ -330,6 +330,12 @@ def merge_family_data(
         "allied_households": [],
         # v5 optional verified marriage guidepost chapters & courtship interview prompts
         "marriage_guideposts": {},
+        # v6 optional patrimony ledger, reading canon, prayer ledger, co-steward review, sealed letters
+        "patrimony_ledger": {},
+        "reading_canon": [],
+        "prayer_ledger": {},
+        "co_steward_review": {},
+        "sealed_letters": {},
     }
 
     if json_path and json_path.exists():
@@ -338,6 +344,7 @@ def merge_family_data(
         for key in (
             "family_name", "motto", "mission", "reunion_next",
             "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
+            "patrimony_ledger", "prayer_ledger", "co_steward_review", "sealed_letters",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -347,7 +354,7 @@ def merge_family_data(
             "lineage", "cousins", "calendar_events", "pillars", "stories",
             "co_stewards", "non_negotiable_dates", "children",
             "collapse_ledger", "chronicle_entries", "verification_guardrails",
-            "allied_households",
+            "allied_households", "reading_canon",
         ):
             if loaded.get(key):
                 data[key] = list(loaded[key])
@@ -590,6 +597,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_cal = wb.create_sheet("Annual Family Calendar")
     ws_pillars = wb.create_sheet("Family Standards & Traditions")
     ws_rites = wb.create_sheet("Rites & Pace Tracker")
+    ws_patrimony = wb.create_sheet("Patrimony & Household Ledger")
     ws_guide = wb.create_sheet("Methodology & Privacy Guide")
 
     family_name = data["family_name"]
@@ -1180,6 +1188,206 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ]
     for offset, (label, formula, num_fmt, note) in enumerate(rites_kpis):
         r = 30 + offset
+        fill = zebra if offset % 2 == 1 else white_fill
+        c_l = ws_dash.cell(row=r, column=1, value=label)
+        c_v = ws_dash.cell(row=r, column=2, value=formula)
+        c_n = ws_dash.cell(row=r, column=3, value=note)
+        ws_dash.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
+        c_l.font = body_font
+        c_v.font = bold_font
+        c_v.number_format = num_fmt
+        c_v.alignment = Alignment(horizontal="center", vertical="center")
+        c_n.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+        for col_i in range(1, 5):
+            cell = ws_dash.cell(row=r, column=col_i)
+            cell.fill = fill
+            cell.border = thin
+        ws_dash.row_dimensions[r].height = 22
+
+    # ------------------------------------------------------------------
+    # Tab 8: Patrimony & Household Ledger (v6 — Blank Values by Default)
+    # ------------------------------------------------------------------
+    pat_cfg = data.get("patrimony_ledger") or {}
+    pat_disclaimer = pat_cfg.get(
+        "disclaimer",
+        "Planning & stewardship framework only — NOT legal, tax, or estate-planning advice. Leave real figures blank until filled privately with your co-steward and professional advisors.",
+    )
+    pat_headers = [
+        "ID", "Asset / Holding", "Asset Class",
+        "Estimated Value (Blank Until Filled)", "Annual Stewardship Role",
+        "Target Branch / Ownership", "Notes",
+    ]
+    _style_banner(
+        ws_patrimony, len(pat_headers),
+        f"{family_name} — Patrimony & Multi-Generational Household Ledger",
+        pat_disclaimer,
+    )
+
+    ws_patrimony.merge_cells("A4:G4")
+    sec_a = ws_patrimony.cell(row=4, column=1, value="SECTION A: PATRIMONY VS. LIQUID-CASH AUDIT (Productive/Durable Assets vs. Consumable Liquidity)")
+    sec_a.font = hdr_font
+    sec_a.fill = subhdr_fill
+    sec_a.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_patrimony.row_dimensions[4].height = 22
+
+    for col_idx, h in enumerate(pat_headers, start=1):
+        c = ws_patrimony.cell(row=5, column=col_idx, value=h)
+        c.font = hdr_font
+        c.fill = hdr_fill
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c.border = hdr_border
+    ws_patrimony.row_dimensions[5].height = 24
+
+    holdings = pat_cfg.get("holdings") or [
+        {"id": "PAT-01", "name": "Mother-House Home & Hospitality Anchor", "asset_class": "Patrimony — Land / Home", "value": None, "role": "Hosts annual Clan Gathering and off-cycle holiday anchor", "target_owner": "Mother-House (Shared Anchor)", "notes": "Absorbs hosting friction; never a source of sibling turf wars."},
+        {"id": "PAT-02", "name": "Family Operating Enterprise(s)", "asset_class": "Patrimony — Family Enterprise", "value": None, "role": "Productive enterprise teaching work ethic & stewardship", "target_owner": "Stewarded by earned competence", "notes": "Keep governance arm's-length; avoid passive entitlement."},
+        {"id": "PAT-03", "name": "Productive Real Assets / Land", "asset_class": "Patrimony — Productive / Real", "value": None, "role": "Long-horizon non-liquid patrimony", "target_owner": "Long-term family stewardship", "notes": "Fill in privately; consult estate attorney/CPA."},
+        {"id": "PAT-04", "name": "Pull-Based Formation & Crisis Reserve", "asset_class": "Strategic Reserve", "value": None, "role": "Deployed on pull for births, crises, or clean-gift formation launches", "target_owner": "Mother-House Reserve", "notes": "Decide purpose up front; give cleanly with zero strings after."},
+        {"id": "PAT-05", "name": "Liquid Cash & Marketable Securities", "asset_class": "Liquid — Cash / Marketable", "value": None, "role": "Operating liquidity and charitable margin", "target_owner": "Co-Stewards", "notes": "Avoid pure liquid-cash drift across generations."},
+    ]
+    pat_start = 6
+    for idx_h, h_item in enumerate(holdings):
+        r = pat_start + idx_h
+        raw_val = h_item.get("value")
+        val_num = float(raw_val) if isinstance(raw_val, (int, float)) else None
+        row_vals = [
+            h_item.get("id", f"PAT-{idx_h+1:02d}"),
+            h_item.get("name", ""),
+            h_item.get("asset_class", "Patrimony — Productive / Real"),
+            val_num,
+            h_item.get("role", ""),
+            h_item.get("target_owner", ""),
+            h_item.get("notes", ""),
+        ]
+        fill = zebra if idx_h % 2 == 1 else white_fill
+        for col_idx, val in enumerate(row_vals, start=1):
+            c = ws_patrimony.cell(row=r, column=col_idx, value=val)
+            c.font = body_font
+            c.fill = fill
+            c.border = thin
+            if col_idx == 1:
+                c.alignment = Alignment(horizontal="center", vertical="center")
+            elif col_idx == 4:
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                c.number_format = "$#,##0"
+            else:
+                c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+        ws_patrimony.row_dimensions[r].height = 24
+    pat_end = max(pat_start, pat_start + len(holdings) - 1)
+
+    pat_sum_row = pat_end + 1
+    ws_patrimony.cell(row=pat_sum_row, column=1, value="TOTAL").font = bold_font
+    ws_patrimony.cell(row=pat_sum_row, column=2, value=f"=COUNTA(B{pat_start}:B{pat_end})").font = bold_font
+    ws_patrimony.cell(row=pat_sum_row, column=3, value="Tracked Holdings").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+    c_tot = ws_patrimony.cell(row=pat_sum_row, column=4, value=f"=SUM(D{pat_start}:D{pat_end})")
+    c_tot.font = bold_font
+    c_tot.number_format = "$#,##0"
+    ws_patrimony.cell(row=pat_sum_row, column=5, value="Patrimony Share (%):").font = bold_font
+    c_pct = ws_patrimony.cell(
+        row=pat_sum_row,
+        column=6,
+        value=f'=IF(SUM(D{pat_start}:D{pat_end})=0,0,SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})/SUM(D{pat_start}:D{pat_end}))',
+    )
+    c_pct.font = bold_font
+    c_pct.number_format = "0.0%"
+    ws_patrimony.cell(row=pat_sum_row, column=7, value=f'=SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})').number_format = "$#,##0"
+    for col_idx in range(1, 8):
+        ws_patrimony.cell(row=pat_sum_row, column=col_idx).border = thin
+    ws_patrimony.row_dimensions[pat_sum_row].height = 22
+
+    # Section B: Allied Family Formation Support & Zero-Strings Reconciliation Ledger
+    sec_b_row = pat_sum_row + 2
+    ws_patrimony.merge_cells(start_row=sec_b_row, start_column=1, end_row=sec_b_row, end_column=7)
+    sec_b = ws_patrimony.cell(
+        row=sec_b_row,
+        column=1,
+        value="SECTION B: ALLIED FAMILY FORMATION SUPPORT — ZERO-STRINGS RECONCILIATION LEDGER",
+    )
+    sec_b.font = hdr_font
+    sec_b.fill = hdr_fill
+    sec_b.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_patrimony.row_dimensions[sec_b_row].height = 22
+
+    sup_headers = [
+        "ID", "Allied Household / Purpose", "Support Mode",
+        "Commitment (Blank Until Filled)", "Up-Front Purpose Decided",
+        "Zero-Strings / Sovereignty Check", "Status",
+    ]
+    sup_hdr_row = sec_b_row + 1
+    for col_idx, h in enumerate(sup_headers, start=1):
+        c = ws_patrimony.cell(row=sup_hdr_row, column=col_idx, value=h)
+        c.font = hdr_font
+        c.fill = subhdr_fill
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c.border = hdr_border
+    ws_patrimony.row_dimensions[sup_hdr_row].height = 24
+
+    sup_entries = pat_cfg.get("formation_support_entries") or [
+        {"id": "SUP-01", "purpose": "Allied Household Launch / First-Home Seed", "mode": "Clean Gift (Zero Strings)", "amount": None, "upfront_purpose": "Decided privately up front by co-stewards before offering.", "sovereignty_check": "Zero veto over home, budget, or church after transfer.", "status": "Planned"},
+        {"id": "SUP-02", "purpose": "Family Enterprise / Real-Estate Co-Investment", "mode": "Arm's-Length Deal (Written Terms)", "amount": None, "upfront_purpose": "Written agreement with clear equity/repayment and exit terms.", "sovereignty_check": "Business accountability separated cleanly from family affection.", "status": "Template"},
+        {"id": "SUP-03", "purpose": "Annual Clan Gathering & Shared Hospitality", "mode": "Shared Mother-House Patrimony", "amount": None, "upfront_purpose": "Mother-House absorbs hosting cost so showing up is pure relief.", "sovereignty_check": "Magnetic, never mandatory; zero holiday turf wars.", "status": "Active"},
+    ]
+    sup_start = sup_hdr_row + 1
+    for idx_s, s_item in enumerate(sup_entries):
+        r = sup_start + idx_s
+        raw_amt = s_item.get("amount")
+        amt_num = float(raw_amt) if isinstance(raw_amt, (int, float)) else None
+        s_vals = [
+            s_item.get("id", f"SUP-{idx_s+1:02d}"),
+            s_item.get("purpose", ""),
+            s_item.get("mode", "Clean Gift (Zero Strings)"),
+            amt_num,
+            s_item.get("upfront_purpose", ""),
+            s_item.get("sovereignty_check", ""),
+            s_item.get("status", "Planned"),
+        ]
+        fill = zebra if idx_s % 2 == 1 else white_fill
+        for col_idx, val in enumerate(s_vals, start=1):
+            c = ws_patrimony.cell(row=r, column=col_idx, value=val)
+            c.font = body_font
+            c.fill = fill
+            c.border = thin
+            if col_idx in (1, 7):
+                c.alignment = Alignment(horizontal="center", vertical="center")
+            elif col_idx == 4:
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                c.number_format = "$#,##0"
+            else:
+                c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+        ws_patrimony.row_dimensions[r].height = 26
+    sup_end = max(sup_start, sup_start + len(sup_entries) - 1)
+
+    sup_sum_row = sup_end + 1
+    ws_patrimony.cell(row=sup_sum_row, column=1, value="SUMMARY").font = bold_font
+    ws_patrimony.cell(row=sup_sum_row, column=2, value=f"=COUNTA(B{sup_start}:B{sup_end})").font = bold_font
+    ws_patrimony.cell(row=sup_sum_row, column=3, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Clean Gift*")').font = bold_font
+    c_sup_tot = ws_patrimony.cell(row=sup_sum_row, column=4, value=f"=SUM(D{sup_start}:D{sup_end})")
+    c_sup_tot.font = bold_font
+    c_sup_tot.number_format = "$#,##0"
+    ws_patrimony.cell(row=sup_sum_row, column=5, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Arm*Length*")').font = bold_font
+    ws_patrimony.cell(row=sup_sum_row, column=6, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Shared*")').font = bold_font
+    ws_patrimony.cell(row=sup_sum_row, column=7, value="Clean / Arm's-Length / Shared").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+    for col_idx in range(1, 8):
+        ws_patrimony.cell(row=sup_sum_row, column=col_idx).border = thin
+    ws_patrimony.row_dimensions[sup_sum_row].height = 22
+    ws_patrimony.freeze_panes = "A6"
+    _auto_fit(ws_patrimony)
+
+    # Dashboard Section 5: Patrimony & Household Ledger KPIs
+    ws_dash.merge_cells("A35:D35")
+    s5 = ws_dash.cell(row=35, column=1, value="PATRIMONY & HOUSEHOLD LEDGER (PLANNING ONLY)")
+    s5.font = hdr_font
+    s5.fill = subhdr_fill
+    s5.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_dash.row_dimensions[35].height = 22
+
+    pat_kpis = [
+        ("Patrimony & Reserve Holdings Tracked", f"='Patrimony & Household Ledger'!B{pat_sum_row}", "0", "Rows in Section A (values left blank until filled privately)"),
+        ("Patrimony Share of Valued Holdings", f"='Patrimony & Household Ledger'!F{pat_sum_row}", "0.0%", "Non-liquid productive/real patrimony share (0% if unvalued)"),
+        ("Formation Support Protocols Defined", f"='Patrimony & Household Ledger'!B{sup_sum_row}", "0", "Clean Gift, Arm's-Length Deal, or Shared Patrimony rows"),
+    ]
+    for offset, (label, formula, num_fmt, note) in enumerate(pat_kpis):
+        r = 36 + offset
         fill = zebra if offset % 2 == 1 else white_fill
         c_l = ws_dash.cell(row=r, column=1, value=label)
         c_v = ws_dash.cell(row=r, column=2, value=formula)
@@ -2246,10 +2454,10 @@ At every major birthday, holiday, or send-off, give a real **2-minute spoken toa
         + """
 
 ## 7. Historical Daughter-Line / Alliance-House Case Studies & Fatal Blind Spots
-- **Roman *gens* (Scipio/Cornelia; Augustus & Agrippa):** Treated a daughter's marriage as a strategic alliance between houses; selected proven competence under fire over pedigree. *Fatal blind spot:* treating daughters as political pawns without their buy-in or moral formation.
-- **Japanese *mukoyōshi* (adult son-in-law adoption in multi-century houses):** Deliberately allied with the highest-caliber son-in-law on character, work ethic, and stewardship first. *Fatal blind spot:* turning the son-in-law into a subordinate employee rather than a sovereign head of his own household.
-- **Maria Theresa & the Habsburgs:** Used marriages and disciplined written correspondence to transmit statecraft and duty across allied houses. *Fatal blind spot:* optimizing for prestige, titles, and consolidation over vitality and character.
-- **George Washington & the Adams Line:** Transmitted civic standards through character, duty, and strong maternal culture-bearing rather than mere biological continuity. *Fatal blind spot:* letting a towering founder's shadow crush the next generation's agency.
+- **Roman *gens* (Scipio/Cornelia; Augustus & Agrippa):** Treated a daughter's marriage as a strategic alliance between houses—Cornelia (daughter of Scipio Africanus) transmitted Scipionic discipline into the Gracchus line, and Augustus allied with his ablest lieutenant Marcus Agrippa through his only biological child, Julia. *Fatal blind spot:* treating daughters as political pawns without their buy-in or moral formation (Augustus forcing Julia through dynastic marriages ended in her exile in 2 BC).
+- **Japanese *mukoyōshi* (adult son-in-law adoption — e.g., Suzuki's Osamu Suzuki, Toyota's Risaburo Toyoda, and multi-century firms like Kikkoman):** Deliberately selected and allied with a high-caliber son-in-law on character, work ethic, and stewardship first. *Fatal blind spot:* turning the son-in-law into a subordinate employee rather than a sovereign head of his own household.
+- **Maria Theresa (Habsburg-Lorraine) & Earlier Spanish Habsburgs:** Maria Theresa (1717–1780) used marriages and disciplined written correspondence (notably with Marie Antoinette) to transmit statecraft and duty across allied houses. *Fatal blind spot:* optimizing for dynastic prestige and geopolitical treaties over personal compatibility and local resilience—just as the earlier Spanish Habsburgs' closed consolidation had culminated in Charles II of Spain's collapse in 1700.
+- **George Washington & the Adams Line:** Washington had no biological children yet transmitted his civic standard through his Custis step-family and younger officers; Abigail Adams modeled how a strong maternal culture-bearer sets the intellectual and moral floor of a house. *Fatal blind spot:* letting a towering founder's shadow crush the next generation's agency (several Adams sons struggled or died young under crushing expectations).
 
 ## 8. Multi-Surname Clan Anchors & Federated Archive
 """
@@ -2486,6 +2694,214 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         encoding="utf-8",
     )
 
+    # 4b. v6 Clean-Room Stewardship, Prayer, Reading Canon, Co-Steward Review, Sealed Letters & Courtship Guide
+    pat_md = rituals_dir / "patrimony_and_stewardship_guide.md"
+    pat_md.write_text(
+        f"""# {family_name} — Patrimony & Multi-Generational Household Stewardship Guide
+
+> *Planning & stewardship framework only — NOT legal, tax, or estate-planning advice. Consult a qualified estate attorney and CPA before executing legal instruments.*
+
+## 1. Core Stewardship Principle (Patrimony Over Liquid-Cash Drift)
+- **Reject single-generation consumption:** Durable families steward resources across generations rather than burning them down or leaving unstructured liquid windfalls that invite drift.
+- **Favor productive, durable patrimony:** Real assets, family enterprises, and a hospitality-capable Mother-House teach responsibility and anchor gatherings far better than passive cash distributions.
+- **Personal, local charity over impersonal philanthropy:** Practice direct, relational generosity toward neighbors, local church, and known communities rather than outsourcing charity to distant bureaucracies.
+- **Holistic formation over test-score meritocracy:** Measure heirs by faith, character, work ethic, health, and stewardship—never merely credentials.
+
+## 2. Reconciling "Tie Help to Stewardship" with "Generosity With Zero Strings"
+The tension between wanting to reward stewardship and refusing to control married adult children is resolved by **deciding the mode and purpose up front**, never using money as post-hoc leverage:
+
+1. **Mode 1 — Clean Gift (Purpose Decided Up Front, Zero Strings After):**
+   - Co-stewards decide privately *why* they are giving (e.g., first-home seed, birth of a child, crisis reserve) and confirm the couple's readiness *before* offering.
+   - Once given, the gift is 100% clean: zero veto over their house, church, budget, or career, and zero emotional IOUs.
+2. **Mode 2 — Arm's-Length Deal (Written Terms, Mutual Dignity):**
+   - Any business investment, loan, or co-owned property uses a plain written agreement (terms, governance, repayment/equity, exit) so business accountability stays cleanly separate from family affection.
+3. **Mode 3 — Shared Mother-House Patrimony (Mother-House Owned & Hosted):**
+   - Assets owned and maintained outright by the Mother-House (e.g., gathering home, land, annual Clan Gathering hosting) bless every allied branch without transferring management burdens or creating sibling/in-law turf wars.
+
+## 3. Using Tab 8 (Patrimony & Household Ledger)
+- All monetary columns in the workbook default to **blank** so no real family figures are ever guessed or exposed.
+- Review once a year at the Co-Steward Retreat to audit your Patrimony Share (%) and confirm every planned support row has an explicit Mode (1, 2, or 3).
+""",
+        encoding="utf-8",
+    )
+
+    prayer_cfg = data.get("prayer_ledger") or {}
+    prayer_md = rituals_dir / "family_prayer_and_gratitude_ledger.md"
+    p_intro = prayer_cfg.get(
+        "intro",
+        "A living family record of specific prayers, intercession, and answered prayers reviewed together once a year so children see God's faithfulness across decades.",
+    )
+    p_questions = prayer_cfg.get("annual_review_questions") or [
+        "Which prayers from this year did God answer clearly—and how should we give thanks?",
+        "Which long-horizon prayers are we still carrying into next year with steady faith?",
+        "Where did our family worship, serve hands-on, and practice personal hospitality this year?",
+    ]
+    p_entries = prayer_cfg.get("entries") or [
+        {"date": f"{chronicle_year}-01-01", "request": "Wisdom, health, and faithful character for our household and future allied families", "who": "Whole Family", "pillar": "Spiritual", "status": "Ongoing", "answer_note": ""},
+    ]
+    p_rows = ["| Date | Prayer Request / Need | Person / Household | Pillar / Scripture | Status | Answered / Provision Note |", "|---|---|---|---|---|---|"]
+    for pe in p_entries:
+        p_rows.append(
+            f"| {pe.get('date', '')} | {pe.get('request', '')} | {pe.get('who', '')} | {pe.get('pillar', '')} | {pe.get('status', 'Ongoing')} | {pe.get('answer_note', '')} |"
+        )
+    prayer_md.write_text(
+        f"""# {family_name} — Family Prayer & Answered-Prayer Ledger
+
+*{p_intro}*
+
+## Weekly & Annual Rhythm (Zero New Weeknight Slots)
+- **Weekly:** Carry Sunday worship and community prayer requests home to the Sunday dinner table; keep entries brief and specific so children hear real prayers and later read real answers.
+- **Annual (Charter Renewal):** Read back the past year's ledger, mark answered prayers, and note where the family worshiped, served, and gave.
+
+## Active Prayer Ledger
+{chr(10).join(p_rows)}
+
+## Annual Review Prompts
+"""
+        + "\n".join(f"- {q}" for q in p_questions)
+        + "\n",
+        encoding="utf-8",
+    )
+
+    rc_data = data.get("reading_canon") or [
+        {
+            "tier": "Ages 0–6 (Read-Aloud Foundations)",
+            "books": [
+                {"title": "The Jesus Storybook Bible", "author": "Sally Lloyd-Jones", "pillar": "Spiritual", "why": "Shows how every biblical story points to Christ."},
+                {"title": "Little House in the Big Woods", "author": "Laura Ingalls Wilder", "pillar": "Traditions", "why": "Models family thrift, gratitude, and joyful home culture."},
+            ],
+        },
+        {
+            "tier": "Ages 7–11 (Courage, Craft & Wonder)",
+            "books": [
+                {"title": "The Lion, the Witch and the Wardrobe", "author": "C. S. Lewis", "pillar": "Spiritual", "why": "Forms moral imagination around sacrifice and loyalty."},
+                {"title": "Carry On, Mr. Bowditch", "author": "Jean Lee Latham", "pillar": "Education", "why": "Self-taught discipline, navigation, and keeping your word."},
+            ],
+        },
+        {
+            "tier": "Ages 12–15 (Character, History & Citizenship)",
+            "books": [
+                {"title": "Little Women", "author": "Louisa May Alcott", "pillar": "Traditions", "why": "Sisterhood, duty, and discerning character in marriage."},
+                {"title": "Johnny Tremain", "author": "Esther Forbes", "pillar": "Civics", "why": "Humility, craft, and the cost of civic courage."},
+            ],
+        },
+        {
+            "tier": "Ages 16–18 (Conviction & Primary Sources)",
+            "books": [
+                {"title": "Mere Christianity", "author": "C. S. Lewis", "pillar": "Spiritual", "why": "Clear-eyed defense of historic Christian faith and virtue."},
+                {"title": "The Federalist Papers (Selections)", "author": "Hamilton, Madison & Jay", "pillar": "Civics", "why": "Primary-source constitutional reasoning over slogans."},
+            ],
+        },
+        {
+            "tier": "Ages 19–25 (Marriage, Stewardship & Legacy)",
+            "books": [
+                {"title": "The Meaning of Marriage", "author": "Timothy Keller (with Kathy Keller)", "pillar": "Spiritual", "why": "Covenant partnership and choosing a spouse with wisdom."},
+                {"title": "Democracy in America (Selections)", "author": "Alexis de Tocqueville", "pillar": "Civics", "why": "Why local associations, churches, and families sustain liberty."},
+            ],
+        },
+    ]
+    rc_lines = [f"# {family_name} — Age-Tiered Family Reading Canon", "", "*Read aloud when young, discuss at Sunday dinner as teens, and gift signed copies at milestone birthdays.*", ""]
+    for tier_obj in rc_data:
+        rc_lines.append(f"## {tier_obj.get('tier', 'Tier')}")
+        for bk in tier_obj.get("books", []):
+            rc_lines.append(f"- ***{bk.get('title', '')}*** by {bk.get('author', '')} *(Pillar: {bk.get('pillar', 'Education')})* — {bk.get('why', '')}")
+        rc_lines.append("")
+    reading_md = rituals_dir / "reading_canon_by_age.md"
+    reading_md.write_text("\n".join(rc_lines), encoding="utf-8")
+
+    cs_cfg = data.get("co_steward_review") or {}
+    cs_name = cs_cfg.get("co_steward_name") or (co_stewards[1] if len(co_stewards) > 1 else "Co-Steward")
+    cs_md = rituals_dir / "co_steward_10min_review.md"
+    cs_md.write_text(
+        f"""# {family_name} — 10-Minute Co-Steward Voice Pass ({cs_name})
+
+*A fast, low-friction review sheet so the Charter, seasonal traditions, and Mother-House rhythms carry both co-stewards' authentic voices.*
+
+## 1. One-Page Charter Wording (3 Minutes)
+- Does the motto (*"{data['motto']}"*) sound like us—or is there a warmer, truer phrase?
+- Read the 5 pillars once: which single sentence feels stiff, wordy, or overly formal and should be softened into plain family speech?
+- Is anything missing that you want our children to hear in *your* voice?
+
+## 2. Seasonal & Hospitality Traditions (4 Minutes)
+- **Advent, Christmas Eve & Easter:** Which 1–2 home traditions feel genuinely life-giving (keep), and which feel like performative clutter (cut)?
+- **Hospitality & Open Table:** What makes hosting neighbors, community groups, and extended family feel joyful rather than exhausting?
+- **Non-Competing Anchor Calendar:** Confirm which 1–2 annual anchors belong uniquely to the Mother-House so future married households never face holiday turf wars.
+
+## 3. Mother-House Rhythms & Guardrails (3 Minutes)
+- **Zero-Weeknight Rule:** Confirm that no new weeknight recurring obligations have crept in.
+- **One Thing to Protect This Year:** Name the single family habit you most want protected over the next 12 months.
+""",
+        encoding="utf-8",
+    )
+
+    sl_cfg = data.get("sealed_letters") or {}
+    sl_renewal = sl_cfg.get("renewal_date", f"First Sunday of January {chronicle_year + 1}")
+    sl_md = letters_dir / f"sealed_letters_prompts_{chronicle_year}.md"
+    sl_lines = [
+        f"# {family_name} — {chronicle_year} Sealed Letters & Collapse Ledger Prompts",
+        "",
+        f"*Target Date: **{sl_renewal}** (Annual Charter Renewal). Write plainly—no polish required, no fabricated moments, just honest witness.*",
+        "",
+        "## 1. Spouse-to-Spouse Annual Sealed Letter",
+        "- One concrete moment this year when I admired your character or steadiness.",
+        "- One hard thing we carried together—and what it taught us about our marriage.",
+        "- One blessing or prayer I am carrying for you into the coming year.",
+        "",
+        "## 2. Individual Sealed Letters to Each Child (Handed Over at Age 18 / 21)",
+    ]
+    if children:
+        for ch in children:
+            cname = ch.get("name", "Child")
+            sl_lines.extend([
+                f"### For {cname}",
+                f"- **Who you were in {chronicle_year}:** Two specific traits, joys, or funny moments we never want to forget.",
+                f"- **Where you grew:** One moment you showed courage, kindness, or grit this year.",
+                f"- **Our blessing for your future:** One prayer for your faith, character, and future household.",
+                "",
+            ])
+    else:
+        sl_lines.extend([
+            "- Two specific traits or moments from this year we never want to forget.",
+            "- One way you grew in courage, kindness, or grit.",
+            "- One blessing and prayer for your future.",
+            "",
+        ])
+    sl_lines.extend([
+        "## 3. Collapse Ledger Expansion Prompts (Honest Setbacks & Recovery)",
+        "- **What broke or went harder than expected this year?** (Health, work, schedule, patience, or plans.)",
+        "- **How did we repair, adapt, or hold the line?**",
+        "- **What lesson do we want our children to inherit from this chapter so they never think strength means perfection?**",
+    ])
+    sl_md.write_text("\n".join(sl_lines) + "\n", encoding="utf-8")
+
+    ci_md = letters_dir.parent / "courtship_interview_guide.md"
+    ci_prompts = (data.get("marriage_guideposts") or {}).get("courtship_interview_prompts") or [
+        "How did we actually meet, and what was each of our honest first impressions?",
+        "What specific moment or character trait convinced each of us to say yes to marriage?",
+        "What is our plainspoken advice to a future son-in-law or daughter-in-law joining our family?",
+    ]
+    ci_md.write_text(
+        f"""# {family_name} — 15-Minute Courtship & Marriage Interview Guide
+
+*Record on a phone voice memo (and optionally transcribe into plain text) so your children and grandchildren hear your real voices—not a polished essay.*
+
+## Setup (2 Minutes)
+- Quiet room, 15–20 minutes, no script. Say the date and both of your names at the start.
+- Save the audio file alongside this guide in chronicle/{chronicle_year}/ as YYYY-MM-DD_courtship_interview.m4a (or .mp3) and a plain .txt transcript.
+
+## Core Questions (12–15 Minutes)
+"""
+        + "\n".join(f"{i}. {q}" for i, q in enumerate(ci_prompts, start=1))
+        + """
+4. **Hard Seasons & Repair:** What was one genuinely difficult season early in our marriage, and what habit kept us united?
+5. **What We Hope You Look For:** What 2–3 unglamorous, everyday traits matter most in a spouse over 40 years?
+
+## Closing Blessing (1 Minute)
+- End with a short spoken blessing for each child's future marriage and household.
+""",
+        encoding="utf-8",
+    )
+
     # 5. Lineage folder
     shutil.copy2(core_outputs["workbook_xlsx"], lineage_dir / Path(core_outputs["workbook_xlsx"]).name)
     shutil.copy2(core_outputs["calendar_ics"], lineage_dir / Path(core_outputs["calendar_ics"]).name)
@@ -2520,6 +2936,12 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         "verification_guardrails_md": str(vg_path),
         "allied_houses_readme_md": str(allied_houses_readme_path) if allied_houses_readme_path else "",
         "allied_house_dirs": allied_house_dirs,
+        "patrimony_guide_md": str(pat_md),
+        "prayer_ledger_md": str(prayer_md),
+        "reading_canon_md": str(reading_md),
+        "co_steward_review_md": str(cs_md),
+        "sealed_letters_prompts_md": str(sl_md),
+        "courtship_interview_guide_md": str(ci_md),
     }
 
 

@@ -1,5 +1,5 @@
 # README FOR THE NEXT STEWARD — Mercer Family
-*Portable 100-Year Family Archive • Compiled 2026-12-27*
+*Portable 100-Year Family Archive • Compiled 2026-12-26*
 *Current Co-Stewards: Thomas Mercer (Co-Steward), Hannah Mercer (Co-Steward)*
 
 Welcome. If you are opening this folder ten, thirty, or a hundred years from now, it was built so you do not need any proprietary app, subscription, or cloud login to read, verify, or carry forward our family's story and standards.

@@ -1,61 +1,43 @@
-# Family Culture & Heritage Steward (v5)
+# Family Culture & Heritage Steward (v6)
 
-**Durable Multi-Generational Legacy Operating System** — a clean-room Python engine and 5-skill AI bot package that turns verified family genealogy (GEDCOM or JSON/CSV) into a living family culture and platform-independent **100-year portable archive**.
+**Turn a family tree into a living family legacy.** A free, open-source Python engine and 5-skill AI bot package that takes the handoff from an ancestry bot or a GEDCOM export and builds a frameable Family Charter, an evidence-graded workbook, a family heritage calendar, and a platform-independent **100-year portable archive**.
 
-Built to take the handoff from an ancestry bot or family-tree research and build on top of it: moving from static dates on a pedigree chart to shared standards, honest oscillating narratives, age-tiered rites of passage, extended-cousin outreach, and an annual bound House Book.
+![Fictional Mercer Family Charter, one frameable page with motto, co-stewards, and five pillars](docs/images/img1_charter.png)
 
-## What's New in v5 — Mission-Command & Federated Alliance-House OS
-- **Daughter-Line, Patrilineal & Blended Legacy Models (`legacy_model`):** First-class support for `"alliance_house"` (all-daughter / multi-surname households), `"patrilineal"`, and `"blended"` family architectures—recognizing that durable 100-year families outgrow any single surname.
-- **Alliance-House & Marriage Formation Playbook (`rituals/alliance_house_and_marriage_formation.md`):** Automatically exported inside `--export-archive` with four concrete operating pillars: forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (honoring the new head of house without overreach or smothering), stewarding new family formations (patrimony over entitlement), and uniting multi-surname cousins around one Mother-House table.
-- **Upgraded Ages 16–25 Rites & Pace Milestones:** Weaves plainspoken spouse-vetting standards, household readiness, pre-marriage alliance preparation, and allied-household launch checkpoints into `Rites & Pace Tracker` (7-tab `.xlsx`, 0 LibreOffice formula errors) and `rites_of_passage_playbook.md`.
-- **Allied Households Registry & Charter Covenant:** Track future and current married children's family formations (`allied_households`) and embed your `marriage_and_formation_standards` directly into the Charter & Story Book.
+![Fictional Mercer Family 8-tab workbook dashboard with evidence grades and the Patrimony & Household Ledger tab](docs/images/img2_workbook.png)
 
-## What's Included from v3
-- **3-Layer 100-Year Portable Archive (`--export-archive`):** Generates `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/`, and `lineage/` in open, human-readable formats built for the 3-2-1 backup standard.
-- **Annual House Book (`--chronicle-year YYYY`):** Compiles the year's Chronicle highlights, non-negotiable dates, Collapse Ledger, Annual Drift Audit, and verification guardrails into a print-ready `house_book_YYYY.docx` and `.md`.
-- **7th Live-Formula Excel Tab (`Rites & Pace Tracker`):** Dynamically tracks children's age-tiered rites and Age-Indexed Pace Checks (Ages 7, 12, 16, 18, 21, 25, 30) with zero formula errors in LibreOffice Calc.
-- **Native Co-Steward Mode:** Equal partner authorship (`co_stewards`), Covenant Anchor on Page 1 of the Charter, and a 70/30 Annual Co-Steward Retreat playbook.
-- **5th Bundled Skill (`heritage-legacy-architecture`):** Guides families through Co-Steward Mode, Rites of Passage & Pace Checks, the Annual 3rd-Gen Drift Audit, the Collapse Ledger, and the Emory "Do You Know?" 20-Question Audit.
+![Fictional Mercer Family 100-year portable archive folder tree and 2026 House Book](docs/images/img3_archive.png)
 
-## Core Deliverables
+*All previews show the fictional Mercer Family demo. No real family's records are in this repository.*
+
+## What You Get
 
 | Deliverable | Format | Contents |
 | :--- | :--- | :--- |
-| **Family Steward Workbook** | `.xlsx` (7 tabs, live formulas) | `Family Dashboard`, `Lineage Evidence Ledger`, `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Methodology & Privacy Guide` |
 | **Family Charter & Story Book** | `.docx` + `.md` | Frameable Page 1 Charter (with Co-Steward Anchor), "On This Day" ancestor stories, quarterly digest template, reunion checklist |
+| **Family Steward Workbook** | `.xlsx` (8 tabs, live formulas) | `Family Dashboard`, `Lineage Evidence Ledger` (every ancestor graded Proven, Probable, Unverified, or Disproved), `Cousin & Kin Network`, `Annual Family Calendar`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Methodology & Privacy Guide` |
 | **Family Heritage Calendar** | `.ics` (RFC 5545) | Annual recurring birthdays, ancestor anniversaries, and non-negotiable family dates |
-| **3-Layer Portable Archive** | Directory bundle (`--export-archive`) | `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/house_book_YYYY.docx`, `lineage/` |
-| **Machine-Readable Summary** | `.json` | Verification rates, outreach health, overdue kin, and v3 milestone counts |
+| **3-Layer Portable Archive** | Directory bundle (`--export-archive`) | `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `houses/`, `chronicle/YYYY/house_book_YYYY.docx`, `lineage/` |
+| **Annual House Book** | `.docx` + `.md` | The year's chronicle, non-negotiable dates, Collapse Ledger, Drift Audit, and verification guardrails, ready to print and bind |
+| **Machine-Readable Summary** | `.json` | Verification rates, outreach health, overdue kin, and milestone counts |
 
-## Repository Structure
+It also supports families where the surname changes: daughter-line (`alliance_house`), patrilineal, and blended households, allied households of married children, and a patrimony planning ledger.
 
-```text
-engine/
-  family_culture_engine.py          # Clean-room v4 CLI engine (zero hardcoded family data)
-bot_package/
-  profile.md                        # Bot profile description
-  heritage-getting-started.md       # Skill 1: Ancestry handoff + Co-Steward onboarding
-  heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
-  heritage-lineage-vetter.md        # Skill 3: Primary-source genealogy vetting & grading
-  heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
-  heritage-legacy-architecture.md   # Skill 5 (v3): 100-year archive, Rites, Drift Audit & House Book
-tests/
-  fixtures/                         # Fictional demo families only (Mercer & Oakridge)
-  run_validation.py                 # 7-tab LibreOffice formula recalc + archive + .ics/.docx validator
-  privacy_scan.py                   # Recursive clean-room privacy scanner (including .xlsx/.docx XML)
-examples/
-  mercer_demo/                      # Pre-generated fictional Mercer Family v4 sample outputs
-```
+**Privacy in one line:** everything runs on your own computer, and the demo families (Mercer and Oakridge) are fictional.
 
-## Quick Start
+**Using the bot?** The public bot template may lag this repo. The current skills are in [`bot_package/`](bot_package/). You do not need the bot to use the engine.
 
-Install Python dependencies:
+## Quick Start (No Bot Required)
+
+1. Clone and install:
 
 ```bash
+git clone https://github.com/jaselton/family-culture-steward.git
+cd family-culture-steward
 pip install -r requirements.txt
 ```
 
-Run the full fictional **Mercer Family** v4 demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
+2. Run the fictional **Mercer Family** demo (GEDCOM + JSON + 3-Layer Portable Archive + 2026 House Book):
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -67,7 +49,24 @@ python3 engine/family_culture_engine.py \
   --chronicle-year 2026
 ```
 
-Run the smaller **Oakridge** starter (JSON only, backward-compatible mode):
+3. Check that it worked. `output/mercer_demo/` should contain:
+
+```text
+mercer_family_family_charter_and_stories.docx
+mercer_family_family_charter_and_stories.md
+mercer_family_family_steward.xlsx
+mercer_family_family_heritage.ics
+mercer_family_summary.json
+mercer_family_archive/
+  README-FOR-THE-NEXT-STEWARD.md
+  charter/   rituals/   houses/   chronicle/2026/house_book_2026.docx   lineage/
+```
+
+The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v6 release](https://github.com/jaselton/family-culture-steward/releases/tag/v6) has them attached for download without Python.
+
+**Start here to browse:** [`examples/mercer_demo/`](examples/mercer_demo/) holds the charter and story book, the 8-tab workbook, the calendar, and the full archive folder. Open `mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md` first.
+
+Smaller **Oakridge** starter (JSON only, backward-compatible mode):
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -76,7 +75,7 @@ python3 engine/family_culture_engine.py \
   --outdir output/oakridge_demo
 ```
 
-Build on your own ancestry handoff:
+Then build on your own ancestry handoff:
 
 ```bash
 python3 engine/family_culture_engine.py \
@@ -90,14 +89,38 @@ python3 engine/family_culture_engine.py \
 
 Optional flags: `--family-csv` adds a living-kin list, `--as-of YYYY-MM-DD` fixes the reference date, and `--export-archive [DIR]` writes the 3-layer archive to `DIR` (or `<outdir>/<slug>_archive` if omitted).
 
-## Validation & Privacy Audit
+### GEDCOM notes
+
+- The engine reads GEDCOM 5.5 / 5.5.1 files (`.ged`), the format exported by Ancestry, FamilySearch, and MyHeritage. If your export is GEDCOM 7, export or convert to 5.5.1 first.
+- People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
+
+## Repository Structure
+
+```text
+docs/images/                        # Preview images used at the top of this README
+engine/
+  family_culture_engine.py          # Clean-room v6 CLI engine (zero hardcoded family data)
+bot_package/
+  profile.md                        # Bot profile description
+  heritage-getting-started.md       # Skill 1: Ancestry handoff + Co-Steward onboarding
+  heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
+  heritage-lineage-vetter.md        # Skill 3: Primary-source genealogy vetting & grading
+  heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
+  heritage-legacy-architecture.md   # Skill 5 (v6): 100-year archive, Rites, Drift Audit & House Book
+tests/
+  fixtures/                         # Fictional demo families only (Mercer & Oakridge)
+  run_validation.py                 # 8-tab LibreOffice formula recalc + archive + .ics/.docx validator
+examples/
+  mercer_demo/                      # Pre-generated fictional Mercer Family v6 sample outputs
+```
+
+## Validation
 
 ```bash
 python3 tests/run_validation.py
-python3 tests/privacy_scan.py
 ```
 
-`run_validation.py` runs both fictional benchmarks, recalculates every 7-tab workbook in LibreOffice headless to verify **0 formula errors**, checks RFC 5545 `.ics` compliance, validates Charter and House Book `.docx` files, and verifies all 3 archive layers.
+`run_validation.py` runs both fictional benchmarks, recalculates every 8-tab workbook in LibreOffice headless to verify **0 formula errors**, checks RFC 5545 `.ics` compliance, validates Charter and House Book `.docx` files, and verifies all 3 archive layers.
 
 ## Privacy
 
@@ -105,6 +128,26 @@ python3 tests/privacy_scan.py
 - Keep your own family files out of version control. `.gitignore` excludes private family folders (`private/`, `families/`), GEDCOM exports outside `tests/fixtures/`, generated `output/`, and local environments.
 - Living relatives' phone numbers, street addresses, and personal emails stay private. Do not store SSNs, financial accounts, or private medical details in a family workbook.
 - Before sharing a workbook outside the immediate family, remove the Cousin & Kin Network tab and redact living relatives' birth dates.
+
+## Changelog
+
+### v6 — Patrimony, Stewardship & Living Household OS
+- **Tab 8: `Patrimony & Household Ledger` (Planning Tool Only — Not Legal or Tax Advice):** Live-formula Patrimony vs. Liquid-Cash Audit (all dollar figures intentionally blank by default) + the **3-Mode Zero-Strings Reconciliation Protocol** (*Clean Gift*, *Arm's-Length Deal*, *Shared Mother-House Patrimony*).
+- **Six New Portable Archive Modules:** `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/<year>/letters/sealed_letters_prompts_<year>.md`, and `chronicle/<year>/courtship_interview_guide.md`.
+- **Fact-Checked Historical Case Studies:** Tightened Roman *gens*, Japanese *mukoyōshi* (Suzuki's Osamu Suzuki, Toyota's Risaburo Toyoda), Maria Theresa (Habsburg-Lorraine) vs. earlier Spanish Habsburgs (Charles II, d. 1700), and Washington/Adams examples.
+
+### v4–v5 — Mission-Command & Federated Alliance-House OS
+- **Daughter-Line, Patrilineal & Blended Legacy Models (`legacy_model`):** First-class support for `"alliance_house"` (all-daughter / multi-surname households), `"patrilineal"`, and `"blended"` family architectures—recognizing that durable 100-year families outgrow any single surname.
+- **Alliance-House & Marriage Formation Playbook (`rituals/alliance_house_and_marriage_formation.md`):** Automatically exported inside `--export-archive` with four concrete operating pillars: forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (honoring the new head of house without overreach or smothering), stewarding new family formations (patrimony over entitlement), and uniting multi-surname cousins around one Mother-House table.
+- **Upgraded Ages 16–25 Rites & Pace Milestones:** Weaves plainspoken spouse-vetting standards, household readiness, pre-marriage alliance preparation, and allied-household launch checkpoints into `Rites & Pace Tracker` (8-tab `.xlsx`, 0 LibreOffice formula errors) and `rites_of_passage_playbook.md`.
+- **Allied Households Registry & Charter Covenant:** Track future and current married children's family formations (`allied_households`) and embed your `marriage_and_formation_standards` directly into the Charter & Story Book.
+
+### v3 — Durable Multi-Generational Legacy OS
+- **3-Layer 100-Year Portable Archive (`--export-archive`):** Generates `README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/`, and `lineage/` in open, human-readable formats built for the 3-2-1 backup standard.
+- **Annual House Book (`--chronicle-year YYYY`):** Compiles the year's Chronicle highlights, non-negotiable dates, Collapse Ledger, Annual Drift Audit, and verification guardrails into a print-ready `house_book_YYYY.docx` and `.md`.
+- **7th Live-Formula Excel Tab (`Rites & Pace Tracker`):** Dynamically tracks children's age-tiered rites and Age-Indexed Pace Checks (Ages 7, 12, 16, 18, 21, 25, 30) with zero formula errors in LibreOffice Calc.
+- **Native Co-Steward Mode:** Equal partner authorship (`co_stewards`), Covenant Anchor on Page 1 of the Charter, and a 70/30 Annual Co-Steward Retreat playbook.
+- **5th Bundled Skill (`heritage-legacy-architecture`):** Guides families through Co-Steward Mode, Rites of Passage & Pace Checks, the Annual 3rd-Gen Drift Audit, the Collapse Ledger, and the Emory "Do You Know?" 20-Question Audit.
 
 ## License
 

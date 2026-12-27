@@ -31,3 +31,5 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 - Native support for **daughter-line / alliance-house**, **patrilineal**, and **blended** legacy models (`legacy_model`).
 - Generates `rituals/alliance_house_and_marriage_formation.md` covering forming children to marry well (Ages 4–25), the In-Law Alliance Covenant (guarding against overreach/smothering), patrimony-over-entitlement family-formation stewardship, and uniting multi-surname cousins.
 - Upgrades Ages 16–25 in `Rites & Pace Tracker` and `rites_of_passage_playbook.md` with marriage discernment, household readiness, and allied-household launch milestones.
+
+- **v6 Stewardship & Living Household OS:** Adds Tab 8 (`Patrimony & Household Ledger` with blank-by-default values and the 3-Mode Zero-Strings Reconciliation Protocol), Family Prayer Ledger, Age-Tiered Reading Canon, 10-Minute Co-Steward Voice Pass, Annual Sealed Letters Prompts, and 15-Minute Courtship Interview Guide.

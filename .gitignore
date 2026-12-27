@@ -30,3 +30,5 @@ env/
 Thumbs.db
 .idea/
 .vscode/
+
+tests/privacy_scan.py

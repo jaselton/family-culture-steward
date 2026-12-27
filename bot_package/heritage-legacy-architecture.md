@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: Builds a durable 100-year multi-generational family operating system (v5 Mission-Command & Federated Alliance-House OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: Builds a durable 100-year multi-generational family operating system (v6 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -13,7 +13,7 @@ Empirical research on multi-generational families (Williams & Preisser's *Prepar
 - **25%** fail from **unprepared heirs** (character, competence, and stewardship never trained).
 - **15%** fail from **lack of a shared mission**.
 
-Durable 100-year families counter these failure modes with five concrete mechanisms:
+Durable 100-year families counter these failure modes with eight concrete mechanisms:
 
 ## 1. Native Co-Steward Mode (Equal Partner Authorship)
 - Capture **both partners' voices and strengths** in `co_stewards` (`[{ name, role, voice_focus }]`) and place the shared covenant (`charter_anchor`) at the top of Page 1 of the Family Charter.
@@ -58,10 +58,18 @@ Standard patrilineal dynasty playbooks fail families with all daughters—or any
 - **Stewarding New Family Formations (Patrimony Over Entitlement):** Tie mentorship, housing, or capital help for young couples to real stewardship and the Household Ledger—never unstructured cash drift.
 - **Multi-Surname Clan Anchors:** Encourage the family surname as a grandchild middle name where welcomed (never demanded), and keep cousins across surnames united via the Annual Mother-House Gathering, Annual House Book, and portable archive.
 
-## 6. v5 Upgrade — Mission-Command & Federated Alliance-House OS
+## 7. Mission-Command & Federated Alliance-House OS (v5)
 For families operating under `legacy_model: "alliance_house"` (e.g., all-daughter families where the surname shifts) or `"blended"`:
 - **Mission-Command Governance (*Auftragstaktik*):** Transmit Commander's Intent (faith, character, solvency, loyalty), never household SOPs. Standardize only the seams (1–2 non-competing anchor gatherings, zero-strings crisis mutual aid, direct conflict rules) and hold Mother-House reserves strictly *on pull*.
 - **Non-Competing Anchor Calendar:** Cede Thanksgiving/Christmas turf wars early; lock 1 fixed annual Clan Gathering + 1 off-cycle anchor; Mother-House absorbs hosting friction.
 - **Federated Allied Houses (`houses/`):** `--export-archive` scaffolds `houses/README-ALLIED-HOUSES.md` plus sovereign `houses/<branch-slug>/README.md` folders for each `allied_households` entry (1-page Day-One Allied House induction entry + 1–2 page annual House Book co-authorship + 60-minute Rotating Annual Clan Council).
 - **The 7 Character Pressure-Tests & Clean Hand-Off Covenant:** Embeds the Collapse Test, Age-Indexed Pace Check, Unglamorous Work Test, Pushback & Hierarchy Test, Spine Test, Small-Obligation & Correction Audit, and Blind-Spot Guard alongside the Five-Point Character Standard, Doorstep Filter, 4-Question Blessing Sit-Down, and Three Restraints (no triangulation, counsel only when asked, zero-strings generosity).
 - **Age-Tiered Civic Habits & Marriage Guideposts:** Embeds primary-record verification, local precinct duty, and calm courage under fire, plus optional verified `marriage_guideposts` chapters and courtship interview prompts in `house_book_YYYY.docx`.
+
+
+## 8. Patrimony, Stewardship & Living Household Modules (v6)
+- **Tab 8 — Patrimony & Household Ledger (Planning Tool Only, Not Legal/Tax Advice):**
+  - **Patrimony vs. Liquid-Cash Audit:** Tracks productive/durable assets (Mother-House hospitality anchor, family enterprise, real assets) alongside strategic reserves and liquid cash, leaving all monetary cells blank by default until co-stewards fill them privately with their attorney/CPA.
+  - **Zero-Strings Reconciliation Protocol:** Resolves the tension between rewarding stewardship and avoiding in-law control via three explicit up-front modes: (1) *Clean Gift* (purpose decided privately up front, zero strings/veto afterward), (2) *Arm's-Length Deal* (written terms separating business accountability from family affection), and (3) *Shared Mother-House Patrimony* (Mother-House owns & hosts outright).
+- **Living Household Archive Modules:** Automatically exports `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/<year>/letters/sealed_letters_prompts_<year>.md`, and `chronicle/<year>/courtship_interview_guide.md`.
+- **Fact-Checked Historical Case Studies:** Separates Maria Theresa's Habsburg-Lorraine prestige-diplomacy blind spot from the earlier Spanish Habsburg inbreeding collapse (Charles II, d. 1700), and cites verified *mukoyōshi* leaders (Suzuki's Osamu Suzuki, Toyota's Risaburo Toyoda).

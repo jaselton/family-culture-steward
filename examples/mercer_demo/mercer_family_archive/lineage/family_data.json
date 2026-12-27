@@ -678,5 +678,10 @@
       "notes": "Age 12 Threshold (2031), Age 16 Courtship/Vetting Standards (2035), Age 21 Alliance Readiness (2040)."
     }
   ],
-  "marriage_guideposts": {}
+  "marriage_guideposts": {},
+  "patrimony_ledger": {},
+  "reading_canon": [],
+  "prayer_ledger": {},
+  "co_steward_review": {},
+  "sealed_letters": {}
 }
