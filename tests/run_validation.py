@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine (v7).
+Validation suite for Family Culture & Heritage Steward Engine (v8).
 Runs 2 clean-room fictional benchmarks:
   1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
   2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
@@ -259,6 +259,43 @@ def validate_v7(out_dir: Path, slug: str, expect_archive: bool, chronicle_year: 
     return all(checks.values()), checks
 
 
+def validate_v8(out_dir: Path, slug: str, expect_archive: bool) -> Tuple[bool, dict]:
+    """Check the v8 optional Die Well addition (defaults shown for fixtures without die_well)."""
+    checks: dict = {}
+    charter = _docx_text(out_dir / f"{slug}_family_charter_and_stories.docx")
+    checks["charter_die_well_brief"] = (
+        "Die Well" in charter and "die well" in charter
+        and "OUR CORE PILLARS" in charter and charter.index("OUR CORE PILLARS") < charter.index("Die Well")
+        and "OUR ORDER OF AUTHORITY" in charter
+    )
+    md = (out_dir / f"{slug}_family_charter_and_stories.md").read_text(encoding="utf-8")
+    checks["charter_md_die_well"] = "## Die Well" in md and md.index("## Core Pillars") < md.index("## Die Well")
+    wb = openpyxl.load_workbook(out_dir / f"{slug}_family_steward.xlsx")
+    pat = wb["Patrimony & Household Ledger"]
+    col_a = [str(pat.cell(row=r, column=1).value or "") for r in range(1, pat.max_row + 1)]
+    checks["patrimony_die_well_section"] = any(v.startswith("SECTION C: DIE WELL") for v in col_a)
+    labels = [str(pat.cell(row=r, column=2).value or "") for r in range(1, pat.max_row + 1)]
+    checks["patrimony_die_well_items"] = all(
+        lbl in labels for lbl in (
+            "Living Well Now, in Light of Death", "Spiritual Preparation", "Reconciling Relationships",
+            "Preparing Heirs and the Handoff to the Next Steward", "Funeral or Memorial Wishes",
+            "Where End-of-Life Documents Are Kept",
+        )
+    )
+    checks["tab_count_unchanged_8"] = len(wb.sheetnames) == 8
+    if expect_archive:
+        dw_path = out_dir / f"{slug}_archive" / "rituals" / "die_well.md"
+        dw = dw_path.read_text(encoding="utf-8") if dw_path.exists() else ""
+        checks["archive_die_well_module"] = all(
+            k in dw for k in ("Die Well", "Spiritual Preparation", "Reconciling Relationships",
+                              "Handoff to the Next Steward", "Funeral or Memorial Wishes",
+                              "Where End-of-Life Documents Are Kept", "not legal, medical, or estate-planning advice")
+        )
+        readme = (out_dir / f"{slug}_archive" / "README-FOR-THE-NEXT-STEWARD.md").read_text(encoding="utf-8")
+        checks["archive_readme_v8"] = "v8 addition" in readme and "rituals/die_well.md" in readme
+    return all(checks.values()), checks
+
+
 def outs_slug(summary: dict) -> str:
     name = str(summary["outputs"]["workbook_xlsx"]).split("/")[-1]
     return name[: -len("_family_steward.xlsx")]
@@ -291,8 +328,11 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
         arch_ok, arch_info = validate_archive(arch_dir, chronicle_year)
 
     v7_ok, v7_info = validate_v7(out_dir, outs_slug(summary), expect_archive, chronicle_year)
-    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok
+    v8_ok, v8_info = validate_v8(out_dir, outs_slug(summary), expect_archive)
+    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok
     return all_ok, {
+        "v8_ok": v8_ok,
+        "v8": v8_info,
         "v7_ok": v7_ok,
         "v7": v7_info,
         "case": name,
@@ -343,7 +383,7 @@ def main() -> int:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — v7 VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — v8 VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"
@@ -364,6 +404,8 @@ def main() -> int:
         print(f"  Tab order / dashboard: order_ok={x.get('tab_order_ok')} | lineage_below_legacy={x.get('lineage_below_legacy_on_dashboard')}")
         v7 = r.get("v7") or {}
         print(f"  v7 checks:        {'PASS' if r.get('v7_ok') else 'FAIL'} | failed={[k for k, v in v7.items() if not v]}")
+        v8 = r.get("v8") or {}
+        print(f"  v8 checks:        {'PASS' if r.get('v8_ok') else 'FAIL'} | failed={[k for k, v in v8.items() if not v]}")
         if r["archive"] is not None:
             ar = r["archive"]
             print(f"  3-Layer Archive:  {'PASS' if r['archive_ok'] else 'FAIL'} | missing={ar['missing_files']} | house_book_docx_ok={ar['house_book_docx_ok']}")

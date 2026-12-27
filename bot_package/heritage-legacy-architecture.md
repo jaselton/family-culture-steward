@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v7 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v8 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -84,3 +84,12 @@ All v7 inputs are optional family JSON fields. Existing family files keep runnin
 - **Patrimony purpose and steward:** Each patrimony and formation-support entry can carry `purpose` and `prepared_steward`. They appear as new columns on the Patrimony & Household Ledger. The zero-strings gift rules are unchanged, and money cells stay blank until filled privately.
 - **Beyond the Household (`beyond_the_household`):** A short section at the end of the Annual House Book for the church, civic body, or service commitment the household belongs to, the other families it serves alongside, and any shared service commitment. It is marked **local and private**; keep names of other families inside the household archive.
 - **Legacy first:** Workbook tabs are ordered `Family Dashboard`, `Family Standards & Traditions`, `Rites & Pace Tracker`, `Patrimony & Household Ledger`, `Annual Family Calendar`, `Cousin & Kin Network`, `Lineage Evidence Ledger`, `Methodology & Privacy Guide`. On the Dashboard, lineage health sits below the legacy sections as the supporting check. `summary.json` lists `legacy_summary` before `lineage_summary`, and its output paths are relative to the summary file's folder.
+
+## 10. Die Well (v8, Optional)
+A modest, optional addition. Death is certain, and how a person dies can be a last act of service and an example for those who come after. Living well now leads into dying well, and the wish to die well leads back to living well. Let each family ground it in its own faith or highest standard, in its own words.
+- **Optional field `die_well`:** `intro`, `living_well_now`, `spiritual_preparation`, `reconciling_relationships`, `preparing_heirs_and_handoff`, `funeral_or_memorial_wishes`, `end_of_life_documents_location`, `review_rhythm`, `note`, and `charter_line`. Existing family files run unchanged, and anything missing shows an open prompt. Never fill in a family's personal wishes for them; leave prompts blank until the family answers.
+- **Archive module:** `--export-archive` writes `rituals/die_well.md` with those six items, a yearly review note, and a note that it is private planning, not legal, medical, or estate-planning advice.
+- **Workbook:** The same items appear as **Section C: Die Well** at the bottom of the existing `Patrimony & Household Ledger` tab. No new tab is added, and the legacy-first tab order stays the same.
+- **Charter:** A brief one-paragraph **Die Well** mention follows the marriage standards, below the pillars. The five pillars and the Order of Authority are unchanged.
+- **Documents location:** Record only where end-of-life documents are kept, never their contents, and give no legal or medical advice.
+- **Timing:** Review it at an existing gathering, such as the annual Charter Renewal or the Co-Steward Retreat. Do not add new weeknight slots.

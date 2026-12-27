@@ -66,6 +66,10 @@ At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse co
 3. Then at the ability to work and build. Credentials or income alone do not qualify.
 4. Welcome a spouse who meets this standard as an ally who leads their own household.
 
+## Die Well
+
+Death is certain, and how we die can be a last act of service and an example to those who come after us. We live well now so that we may die well, and the wish to die well keeps us living well. Each of us may privately record our preparation, the relationships we want to reconcile, the handoff to the next steward, and wishes for a funeral or memorial that tells what we stood for (see rituals/die_well.md in the portable archive).
+
 ## Quarterly Extended-Family Digest Template
 
 - **Subject Line:** Mercer Family Dispatch — Q4 2026: Milestones, Stories & Next Gathering

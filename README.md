@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v7)
+# Family Culture & Heritage Steward (v8)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -64,7 +64,7 @@ mercer_family_archive/
   charter/   rituals/   houses/   chronicle/2026/house_book_2026.docx   lineage/
 ```
 
-The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v7 release](https://github.com/jaselton/family-culture-steward/releases/tag/v7) has them attached for download without Python.
+The same files are pre-generated in [`examples/mercer_demo/`](examples/mercer_demo/), and the [v8 release](https://github.com/jaselton/family-culture-steward/releases/tag/v8) has them attached for download without Python.
 
 **Start here to browse:** [`examples/mercer_demo/`](examples/mercer_demo/) holds the charter and story book, the 8-tab workbook, the calendar, and the full archive folder. Open `mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md` first.
 
@@ -107,19 +107,19 @@ python3 engine/family_culture_engine.py \
 ```text
 docs/images/                        # Preview images used at the top of this README
 engine/
-  family_culture_engine.py          # Clean-room v7 CLI engine (zero hardcoded family data)
+  family_culture_engine.py          # Clean-room v8 CLI engine (zero hardcoded family data)
 bot_package/
   profile.md                        # Bot profile description
   heritage-getting-started.md       # Skill 1: First-run onboarding (ancestry handoff check + Co-Steward)
   heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
   heritage-lineage-vetter.md        # Skill 3: Supporting step: primary-source lineage vetting & grading
   heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
-  heritage-legacy-architecture.md   # Skill 5 (v7): 100-year archive, Rites, Drift Audit & House Book
+  heritage-legacy-architecture.md   # Skill 5 (v8): 100-year archive, Rites, Drift Audit & House Book
 tests/
   fixtures/                         # Fictional demo families only (Mercer & Oakridge)
   run_validation.py                 # 8-tab LibreOffice formula recalc + archive + .ics/.docx validator
 examples/
-  mercer_demo/                      # Pre-generated fictional Mercer Family v7 sample outputs
+  mercer_demo/                      # Pre-generated fictional Mercer Family v8 sample outputs
 ```
 
 ## Validation
@@ -145,6 +145,14 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v8 — Die Well (Optional)
+- **Die Well:** A modest, optional addition. Death is certain, and how a person dies can be a last act of service and an example for those who come after. Living well now leads into dying well, and the wish to die well leads back to living well. Each family fills it in under its own faith or highest standard.
+- **New archive module:** `rituals/die_well.md` covers living well now in light of death, spiritual preparation, reconciling relationships, preparing heirs and the handoff to the next steward, wishes for a funeral or memorial that tells what the person stood for, and where end-of-life documents are kept (location only). It is private household planning, not legal, medical, or estate-planning advice.
+- **Workbook:** The same items appear as **Section C: Die Well** at the bottom of the existing `Patrimony & Household Ledger` tab. No new tab; the legacy-first tab order is unchanged.
+- **Charter:** A brief one-paragraph **Die Well** mention after the marriage standards, below the pillars. The five pillars and the Order of Authority are unchanged.
+- **Optional and backward compatible:** New optional family JSON field `die_well` (`intro`, `living_well_now`, `spiritual_preparation`, `reconciling_relationships`, `preparing_heirs_and_handoff`, `funeral_or_memorial_wishes`, `end_of_life_documents_location`, `review_rhythm`, `note`, `charter_line`). Existing family files run unchanged, and missing items show open prompts. The annual review uses an existing gathering, so no new recurring slot is added.
+- **Validation:** `run_validation.py` adds v8 checks for the Die Well module, workbook section, and charter mention.
 
 ### v7 — Order of Authority, Restraint & Duty, and Legacy-First Outputs
 - **Order of Authority above the pillars:** The Family Charter now opens its standards with an Order of Authority: the highest authority the family answers to, and the order used when priorities conflict. The public default is an open prompt for the family to name its highest authority. The Annual Drift Audit adds one question: *Where this year did comfort, status, or capability overrule the family's highest standard?*

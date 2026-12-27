@@ -97,7 +97,8 @@
       "reading_canon_md": "../rituals/reading_canon_by_age.md",
       "co_steward_review_md": "../rituals/co_steward_10min_review.md",
       "sealed_letters_prompts_md": "../chronicle/2026/letters/sealed_letters_prompts_2026.md",
-      "courtship_interview_guide_md": "../chronicle/2026/courtship_interview_guide.md"
+      "courtship_interview_guide_md": "../chronicle/2026/courtship_interview_guide.md",
+      "die_well_md": "../rituals/die_well.md"
     }
   },
   "outputs_path_note": "Paths are relative to the folder containing this summary file."

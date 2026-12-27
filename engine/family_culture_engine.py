@@ -211,6 +211,64 @@ def get_beyond_household(data: Dict[str, Any]) -> Dict[str, str]:
         "privacy_note": note,
     }
 
+# ---------------------------------------------------------------------------
+# v8: Die Well (optional)
+# A modest, optional addition. Death is certain; dying can be a last act of
+# service and example. Living well now leads into dying well, and the wish to
+# die well leads back to living well. Missing fields fall back to open prompts,
+# so existing inputs keep running unchanged. Location pointers only: no legal
+# or medical advice, and no document contents are stored.
+# ---------------------------------------------------------------------------
+V8_DIE_WELL_INTRO = (
+    "Death is certain. How a person dies can be a last act of service and an example for those who come after. "
+    "Living well now leads into dying well, and the wish to die well leads back to living well. "
+    "Each family fills this in under its own faith or highest standard."
+)
+V8_DIE_WELL_FIELDS: List[Tuple[str, str, str]] = [
+    ("living_well_now", "Living Well Now, in Light of Death",
+     "(Write how living well now, under the family's faith or highest standard, prepares this household to die well.)"),
+    ("spiritual_preparation", "Spiritual Preparation",
+     "(Describe the spiritual preparation this household wants at the end of life, in the words of its own faith or highest standard.)"),
+    ("reconciling_relationships", "Reconciling Relationships",
+     "(Name any relationship to reconcile, or any forgiveness to ask for or give, while there is still time.)"),
+    ("preparing_heirs_and_handoff", "Preparing Heirs and the Handoff to the Next Steward",
+     "(Name who will carry the stewardship next, and how they are being prepared for the handoff of the archive, the standards, and the household.)"),
+    ("funeral_or_memorial_wishes", "Funeral or Memorial Wishes",
+     "(Write wishes for a funeral or memorial that tells what this person stood for.)"),
+    ("end_of_life_documents_location", "Where End-of-Life Documents Are Kept",
+     "(Record only where the end-of-life documents are kept, not their contents.)"),
+]
+V8_DIE_WELL_REVIEW_PROMPT = (
+    "(Review once a year at an existing gathering, such as the annual Charter Renewal or the Co-Steward Retreat. No new recurring slot is needed.)"
+)
+V8_DIE_WELL_NOTE = (
+    "Private household planning notes only. This is not legal, medical, or estate-planning advice. "
+    "Record where documents are kept, never their contents, and work out the documents themselves privately with qualified professionals."
+)
+V8_DIE_WELL_CHARTER_LINE = (
+    "Death is certain, and how we die can be a last act of service and an example to those who come after us. "
+    "We live well now so that we may die well, and the wish to die well keeps us living well. "
+    "Each of us may privately record our preparation, the relationships we want to reconcile, the handoff to the next steward, "
+    "and wishes for a funeral or memorial that tells what we stood for (see rituals/die_well.md in the portable archive)."
+)
+
+
+def get_die_well(data: Dict[str, Any]) -> Dict[str, str]:
+    """Return the optional 'Die Well' content (v8), with open-prompt defaults."""
+    cfg = data.get("die_well") or {}
+    if isinstance(cfg, str):
+        cfg = {"intro": cfg}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    out: Dict[str, str] = {"intro": str(cfg.get("intro") or "").strip() or V8_DIE_WELL_INTRO}
+    for key, _label, prompt in V8_DIE_WELL_FIELDS:
+        out[key] = "; ".join(_as_text_list(cfg.get(key))) or prompt
+    out["review_rhythm"] = str(cfg.get("review_rhythm") or "").strip() or V8_DIE_WELL_REVIEW_PROMPT
+    out["note"] = str(cfg.get("note") or "").strip() or V8_DIE_WELL_NOTE
+    out["charter_line"] = str(cfg.get("charter_line") or "").strip() or V8_DIE_WELL_CHARTER_LINE
+    return out
+
+
 MONTH_MAP = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
     "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
@@ -466,6 +524,8 @@ def merge_family_data(
         "rite_restraint_and_duty": {},
         "marriage_restraint_and_duty": [],
         "beyond_the_household": {},
+        # v8 optional Die Well field
+        "die_well": {},
     }
 
     if json_path and json_path.exists():
@@ -476,6 +536,7 @@ def merge_family_data(
             "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
             "patrimony_ledger", "prayer_ledger", "co_steward_review", "sealed_letters",
             "order_of_authority", "rite_restraint_and_duty", "beyond_the_household",
+            "die_well",
         ):
             if loaded.get(key):
                 data[key] = loaded[key]
@@ -1363,6 +1424,71 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     for col_idx in range(1, 10):
         ws_patrimony.cell(row=sup_sum_row, column=col_idx).border = thin
     ws_patrimony.row_dimensions[sup_sum_row].height = 22
+    # Section C (v8): Die Well — optional private prompts, location pointers only
+    dw = get_die_well(data)
+    sec_c_row = sup_sum_row + 2
+    ws_patrimony.merge_cells(start_row=sec_c_row, start_column=1, end_row=sec_c_row, end_column=9)
+    sec_c = ws_patrimony.cell(
+        row=sec_c_row,
+        column=1,
+        value="SECTION C: DIE WELL (v8, OPTIONAL) — PREPARATION, HANDOFF & MEMORIAL WISHES (Private; location pointers only)",
+    )
+    sec_c.font = hdr_font
+    sec_c.fill = hdr_fill
+    sec_c.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_patrimony.row_dimensions[sec_c_row].height = 22
+
+    dw_intro_row = sec_c_row + 1
+    ws_patrimony.merge_cells(start_row=dw_intro_row, start_column=1, end_row=dw_intro_row, end_column=9)
+    c_intro = ws_patrimony.cell(row=dw_intro_row, column=1, value=dw["intro"])
+    c_intro.font = Font(name="Calibri", size=9, italic=True, color=TEXT_DARK_HEX)
+    c_intro.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+    ws_patrimony.row_dimensions[dw_intro_row].height = 32
+
+    dw_hdr_row = dw_intro_row + 1
+    for col_idx, h in ((1, "ID"), (2, "Die Well Item")):
+        c = ws_patrimony.cell(row=dw_hdr_row, column=col_idx, value=h)
+        c.font = hdr_font
+        c.fill = subhdr_fill
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c.border = hdr_border
+    ws_patrimony.merge_cells(start_row=dw_hdr_row, start_column=3, end_row=dw_hdr_row, end_column=9)
+    c = ws_patrimony.cell(row=dw_hdr_row, column=3, value="Family Record or Open Prompt (Fill Privately)")
+    c.font = hdr_font
+    c.fill = subhdr_fill
+    c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    for col_idx in range(3, 10):
+        ws_patrimony.cell(row=dw_hdr_row, column=col_idx).border = hdr_border
+        ws_patrimony.cell(row=dw_hdr_row, column=col_idx).fill = subhdr_fill
+    ws_patrimony.row_dimensions[dw_hdr_row].height = 20
+
+    dw_rows = [(label, dw[key]) for key, label, _p in V8_DIE_WELL_FIELDS] + [("Annual Review", dw["review_rhythm"])]
+    for idx_d, (label, val) in enumerate(dw_rows):
+        r = dw_hdr_row + 1 + idx_d
+        fill = zebra if idx_d % 2 == 1 else white_fill
+        c1 = ws_patrimony.cell(row=r, column=1, value=f"DW-{idx_d+1:02d}")
+        c2 = ws_patrimony.cell(row=r, column=2, value=label)
+        ws_patrimony.merge_cells(start_row=r, start_column=3, end_row=r, end_column=9)
+        c3 = ws_patrimony.cell(row=r, column=3, value=val)
+        c1.font = body_font
+        c2.font = bold_font
+        c3.font = body_font if not str(val).startswith("(") else Font(name="Calibri", size=10, italic=True, color=TEXT_MUTED_HEX)
+        for col_idx in range(1, 10):
+            cc = ws_patrimony.cell(row=r, column=col_idx)
+            cc.fill = fill
+            cc.border = thin
+        c1.alignment = Alignment(horizontal="center", vertical="center")
+        c2.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+        c3.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+        ws_patrimony.row_dimensions[r].height = 30
+
+    dw_note_row = dw_hdr_row + 1 + len(dw_rows)
+    ws_patrimony.merge_cells(start_row=dw_note_row, start_column=1, end_row=dw_note_row, end_column=9)
+    c_note = ws_patrimony.cell(row=dw_note_row, column=1, value=dw["note"])
+    c_note.font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
+    c_note.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+    ws_patrimony.row_dimensions[dw_note_row].height = 28
+
     ws_patrimony.freeze_panes = "A6"
     _auto_fit(ws_patrimony)
 
@@ -1911,6 +2037,23 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
         r_it.font.size = Pt(9.5)
         r_it.font.color.rgb = dark_rgb
 
+    # v8: brief Die Well mention (kept to one short paragraph)
+    dw = get_die_well(data)
+    h_dw = doc.add_paragraph()
+    h_dw.paragraph_format.space_before = Pt(10)
+    h_dw.paragraph_format.space_after = Pt(4)
+    r_dw = h_dw.add_run("Die Well")
+    r_dw.font.name = "Georgia"
+    r_dw.font.size = Pt(14)
+    r_dw.font.bold = True
+    r_dw.font.color.rgb = navy_rgb
+    p_dw = doc.add_paragraph()
+    p_dw.paragraph_format.space_after = Pt(4)
+    r_dw2 = p_dw.add_run(dw["charter_line"])
+    r_dw2.font.name = "Calibri"
+    r_dw2.font.size = Pt(9.5)
+    r_dw2.font.color.rgb = dark_rgb
+
     h_dig = doc.add_paragraph()
     h_dig.paragraph_format.space_after = Pt(6)
     r_dig = h_dig.add_run("Quarterly Extended-Family Digest Template")
@@ -2044,6 +2187,8 @@ def build_charter_and_stories(data: Dict[str, Any], docx_path: Path, md_path: Pa
     for idx_mr, it in enumerate(get_marriage_restraint(data), start=1):
         md_lines.append(f"{idx_mr}. {it}")
     md_lines.append("")
+
+    md_lines.extend(["## Die Well", "", get_die_well(data)["charter_line"], ""])
 
     md_lines.extend([
         "## Quarterly Extended-Family Digest Template",
@@ -2487,6 +2632,7 @@ Welcome. If you are opening this folder ten, thirty, or a hundred years from now
 2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `{legacy_model}`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
    - **v6 living-household modules:** `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/{chronicle_year}/letters/sealed_letters_prompts_{chronicle_year}.md`, and `chronicle/{chronicle_year}/courtship_interview_guide.md`.
    - **v7 additions (inside existing modules, no new files):** the Order of Authority above the pillars in `charter/`; a Restraint & Duty element for each rite in `rituals/rites_of_passage_playbook.md` and for the marriage standards in `rituals/alliance_house_and_marriage_formation.md`; the Drift Audit question on the highest standard in `rituals/drift_audit_and_collapse_ledger.md`; a stated purpose and prepared steward for each patrimony entry in `rituals/patrimony_and_stewardship_guide.md`; and the local, private **Beyond the Household** section in `chronicle/{chronicle_year}/house_book_{chronicle_year}.md`.
+   - **v8 addition:** `rituals/die_well.md`, a short optional **Die Well** module on living well now in light of death, spiritual preparation, reconciling relationships, preparing heirs and the handoff to the next steward, funeral or memorial wishes, and where end-of-life documents are kept (location only). The same prompts appear as Section C of the `Patrimony & Household Ledger`, and the Charter carries a brief **Die Well** mention.
 3. **Layer 3 — `chronicle/{chronicle_year}/` (Append-Only Annual Chronicle):** Frozen yearly volumes (`house_book_{chronicle_year}.md` and `.docx`) plus sealed dated letters in `letters/`. Never overwrite prior years—create a new `YYYY/` folder each year.
 4. **`lineage/` (Verified Genealogy & Kin Data):** Live-formula 8-tab Excel workbook (legacy tabs first: Dashboard, Standards & Traditions, Rites & Pace Tracker, Patrimony & Household Ledger; lineage kept as the supporting check), importable `.ics` heritage calendar, machine-readable `summary.json`, raw `family_data.json`, and `verification_guardrails.md`.
 {('5. **`houses/` (Federated Allied Houses):** Sovereign branch folders (`houses/<branch-slug>/`) owned by each married child and their spouse—shared Mother-House trunk, sovereign household branches, 1-page Allied House induction entries, and annual 1–2 page House Book co-authorship.') if legacy_model in ('alliance_house', 'blended') else ''}
@@ -3164,6 +3310,33 @@ Favor what equips the next household to build and serve over passive wealth. The
         encoding="utf-8",
     )
 
+    # v8: short optional Die Well ritual module
+    dw = get_die_well(data)
+    die_well_md = rituals_dir / "die_well.md"
+    dw_lines = [
+        f"# {family_name} — Die Well (v8, Optional)",
+        "",
+        f"*{dw['intro']}*",
+        "",
+        "This short module helps the household prepare, while there is time, for a death that serves and teaches the next generation. It is optional, and each person fills in only what they wish to.",
+        "",
+    ]
+    for idx_dw, (key, label, _prompt) in enumerate(V8_DIE_WELL_FIELDS, start=1):
+        dw_lines.extend([f"## {idx_dw}. {label}", "", dw[key], ""])
+    dw_lines.extend([
+        "## When to Review",
+        "",
+        dw["review_rhythm"],
+        "",
+        "## Note",
+        "",
+        dw["note"],
+        "",
+        "The same items appear as Section C of the `Patrimony & Household Ledger` in the workbook.",
+        "",
+    ])
+    die_well_md.write_text("\n".join(dw_lines), encoding="utf-8")
+
     # 5. Lineage folder
     shutil.copy2(core_outputs["workbook_xlsx"], lineage_dir / Path(core_outputs["workbook_xlsx"]).name)
     shutil.copy2(core_outputs["calendar_ics"], lineage_dir / Path(core_outputs["calendar_ics"]).name)
@@ -3204,6 +3377,7 @@ Favor what equips the next household to build and serve over passive wealth. The
         "co_steward_review_md": str(cs_md),
         "sealed_letters_prompts_md": str(sl_md),
         "courtship_interview_guide_md": str(ci_md),
+        "die_well_md": str(die_well_md),
     }
 
 
