@@ -2,6 +2,8 @@
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
+**Public bot template:** [Family Culture & Heritage Steward on Grok Bot](https://x.ai/bot/LTDM5Tl6XYOYa-Wa5clZm)
+
 Ancestry is where this starts. What a family's history shows (the recurring standards, hard-won lessons, and examples of character) becomes guidance and practical help for children, grandchildren, and the households they form. Lineage vetting is the supporting step that makes those lessons trustworthy, so family lore is never passed on as fact. You can start from an ancestry bot's handoff, a GEDCOM export, family notes, or memory.
 
 ![Fictional Mercer Family Charter: what the family stood for, written down for the next generation, on one frameable page with motto, co-stewards, and five pillars](docs/images/img1_charter.png)
@@ -27,7 +29,7 @@ It also supports families where the surname changes: daughter-line (`alliance_ho
 
 **Privacy in one line:** everything runs on your own computer, and the demo families (Mercer and Oakridge) are fictional.
 
-**Using the bot?** The public bot template may lag this repo. The current skills are in [`bot_package/`](bot_package/). You do not need the bot to use the engine.
+**Using the bot?** Get the public Grok Bot template: [Family Culture & Heritage Steward](https://x.ai/bot/LTDM5Tl6XYOYa-Wa5clZm). The current skills are also in [`bot_package/`](bot_package/). You do not need the bot to use the engine.
 
 ## Quick Start (No Bot Required)
 
