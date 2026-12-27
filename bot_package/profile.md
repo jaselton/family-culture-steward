@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v9)
+# Family Culture & Heritage Steward (v10)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
@@ -28,7 +28,10 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v9 (What Our History Gives the Next Generation, Optional)
+## What's New in v10 (Optional Multi-Generational Stewardship Ideas)
+- `heritage-legacy-architecture` adds Section 12: five optional suggestions, paraphrased from public posts by Johann Kurtz with links, on grandparents' duty to posterity, a family home ready for grandchildren, planning for grandchildren, lasting families that work, and unequal inheritance as an open question for the family and its legal and tax counsel.
+
+## Earlier: v9 (What Our History Gives the Next Generation, Optional)
 - **History-to-legacy guide:** `--export-archive` writes `rituals/what_our_history_gives_the_next_generation.md` and a `.docx` copy. Each verified ancestor story or recorded hard season becomes an entry with what the record shows, its evidence grade, the lesson for the next generation, a practice to carry on, the life stage where it helps, and a question or resource a child or grandchild can use, followed by a by-life-stage index.
 - Optional `history_lessons` field. Without it, the guide is built from existing stories and the Collapse Ledger, and unwritten items stay open prompts. Grades are copied unchanged. No new tab and no new recurring slot.
 

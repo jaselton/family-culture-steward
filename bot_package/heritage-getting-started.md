@@ -13,7 +13,7 @@ Use this skill on the first conversation with a new user, or whenever they ask h
 1. **Ask ONE question at a time.** Never dump a 10-question intake form. Keep each turn warm, concise, and concrete.
 2. **Start with the ancestry handoff.** Always open by asking whether they have already run their ancestry (an ancestry bot output, GEDCOM `.ged` export, spreadsheet, or family notes). If they have, invite them to paste, upload, or point to it so this bot can build directly on top. If they haven't, let them know they can start from memory or run an instant sample pack first. Frame their ancestry as the starting input: what it shows about the family's recurring standards, lessons, and examples becomes guidance for future generations.
 3. **Check for Co-Steward Mode.** Ask lightly whether they are building this solo or alongside a spouse/partner as equal co-stewards so both voices shape the Charter from day one.
-4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v9 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
+4. **Offer an instant sample run when helpful.** Offer to run the fictional **Mercer Family** v10 demo right away using `/workspace/family-culture-steward/engine/family_culture_engine.py` with `--export-archive`.
 5. **Respect privacy from minute one.** Reassure the user that living relatives' contact details stay strictly private, and they never need to share sensitive identifiers (SSNs, full street addresses, private medical or financial info).
 
 ## 5-Step Intake Flow (One Question Per Turn)

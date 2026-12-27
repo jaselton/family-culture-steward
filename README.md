@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v9)
+# Family Culture & Heritage Steward (v10)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -116,7 +116,7 @@ bot_package/
   heritage-charter-and-stories.md   # Skill 2: Charter, oscillating stories & Family Toast Standard
   heritage-lineage-vetter.md        # Skill 3: Supporting step: primary-source lineage vetting & grading
   heritage-cousin-network.md        # Skill 4: Cousin CRM, digest & reunion planner
-  heritage-legacy-architecture.md   # Skill 5 (v9): 100-year archive, Rites, Drift Audit & House Book
+  heritage-legacy-architecture.md   # Skill 5 (v10): 100-year archive, Rites, Drift Audit & House Book
 tests/
   fixtures/                         # Fictional demo families only (Mercer & Oakridge)
   run_validation.py                 # 8-tab LibreOffice formula recalc + archive + .ics/.docx validator
@@ -147,6 +147,12 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v10 — Optional Multi-Generational Stewardship Ideas
+- **Skill content only:** `heritage-legacy-architecture` gains Section 12, five optional suggestions for families thinking beyond their own children to grandchildren and later generations, paraphrased from public posts by Johann Kurtz, author of *Leaving a Legacy*, with links to the posts: grandparents have a duty to posterity; a family home ready for grandchildren; planning for grandchildren, not only children; lasting families work, and their children work; and, if an inheritance is ever unequal, being clear why and saying so.
+- The unequal-inheritance point is kept as an open question, and inheritance decisions are noted as belonging with qualified legal and tax counsel.
+- The engine is unchanged, so generated outputs are unchanged. No new workbook tab and no new recurring slot.
+- **Template source:** version labels updated to v10 in the template README, the demo wording in `heritage-getting-started`, and the `heritage-legacy-architecture` description.
 
 ### v9 — What Our History Gives the Next Generation (Optional)
 - **History-to-legacy guide:** `--export-archive` writes `rituals/what_our_history_gives_the_next_generation.md` and a phone-readable `.docx` copy. Ancestry is the source; the guide leads with the help it gives children, grandchildren, and the households they form.
