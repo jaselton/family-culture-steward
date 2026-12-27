@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v11)
+# Family Culture & Heritage Steward (v12)
 
 **Turn what your ancestry shows into a living legacy that helps the next generation.** A free, open-source Python engine and 5-skill AI bot package for building and actively stewarding a family's legacy: its standards (faith, service, civics, education, traditions), the rites that form the next generation, co-stewardship between spouses, an annual House Book, a patrimony plan, and a platform-independent **100-year portable archive**.
 
@@ -147,6 +147,18 @@ A GEDCOM is a useful supporting input, not a requirement. If you have one, it fi
 - People imported from a GEDCOM with a source citation start as **Probable**; people with no citation start as **Unverified**. Nothing imported is marked Proven until a primary record is checked. A `--family-json` file can carry your own grades, standards, stories, and co-stewards.
 
 ## Changelog
+
+### v12 — Life-Stage Lessons, Work and Service, Succession, and Ancestor Longevity (Optional)
+- **Skill content only:** @@heritage-legacy-architecture@@ adds optional guidance for any family:
+  - Life-stage lessons, each with one character lesson and one action, leading the history guide while keeping every existing entry.
+  - A short charter renewal of about 10 minutes for young children, with long lists of open questions moved to a later-in-the-year follow-up.
+  - A work ladder merged into the existing Age 7, 12, 16, and 18 rites, and service habits distinct from paid work.
+  - Durable assets as a safety net that does not excuse heirs from working.
+  - Die Well succession for several households: a custodian and a successor named by the parents, not by birth order; a complete copy for each household; each household controls its own branch; joint decisions at an existing annual council; and prompts on guardianship with counsel and care of an aging parent.
+  - Limits on reclaiming a hometown or alma mater: the default is to stay engaged, with four legitimate reasons to stop or leave, what comfort looks like, and loyalty from a distance.
+- **New Section 14:** optional ancestor longevity and family health history as possible early warning signs for the next generation, with cautions that it is not medical advice and that lifespan alone does not diagnose anything, and with privacy for living relatives.
+- The engine is unchanged, so generated outputs are unchanged. No new workbook tab and no new recurring slot.
+- **Template source:** version labels updated to v12 in the template README, the demo wording in @@heritage-getting-started@@, and the @@heritage-legacy-architecture@@ description. The Engine Setup and Updates section and the template link are kept.
 
 ### v11 — Don't Abandon Your Hometown or Your Alma Mater (Optional)
 - **Skill content only:** `heritage-legacy-architecture` gains Section 13, an optional principle for any family: don't abandon your hometown or your alma mater, because they become part of your legacy whether you like it or not, and sometimes the hard option is to go back and reclaim them when they have gone astray. Reclaiming is described as civic and institutional engagement.

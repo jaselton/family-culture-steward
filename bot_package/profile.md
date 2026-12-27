@@ -1,4 +1,4 @@
-# Family Culture & Heritage Steward (v11)
+# Family Culture & Heritage Steward (v12)
 
 **Recommended Bot Name:** Family Culture & Heritage Steward
 
@@ -28,7 +28,11 @@ Bring an ancestry-bot handoff, a GEDCOM file, a box of old letters, or a blank s
 4. `heritage-cousin-network` — Extended-family outreach CRM, live-formula workbook, `.ics` calendar, quarterly digest, and reunion planning.
 5. `heritage-lineage-vetter` — Supporting step: generation-by-generation primary-source lineage vetting, evidence grading, and archive request drafting, so the lessons passed on are trustworthy.
 
-## What's New in v11 (Don't Abandon Your Hometown or Your Alma Mater, Optional)
+## What's New in v12 (Life-Stage Lessons, Work and Service, Succession, and Ancestor Longevity, Optional)
+- @@heritage-legacy-architecture@@ adds optional guidance on life-stage lessons with one action each, a short renewal for young children, a work ladder merged into existing rites, service habits distinct from paid work, durable assets as a safety net that does not excuse work, Die Well succession across several households, and limits on reclaiming a hometown or alma mater.
+- New Section 14: optional ancestor longevity and family health history as possible early warning signs, not medical advice, with living relatives' health details kept private.
+
+## Earlier: v11 (Don't Abandon Your Hometown or Your Alma Mater, Optional)
 - `heritage-legacy-architecture` adds Section 13: an optional principle that a hometown and an alma mater become part of a family's legacy whether it likes it or not, and that sometimes the hard option is to go back and reclaim them when they have gone astray, through civic and institutional engagement. It shows how the bot can help a family name those places and schools and decide how to stay engaged.
 
 ## Earlier: v10 (Optional Multi-Generational Stewardship Ideas)
