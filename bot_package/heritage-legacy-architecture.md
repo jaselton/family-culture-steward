@@ -32,9 +32,9 @@ Add children (`children: [{ name, birth_year, stage, notes }]`) to generate the 
 - **Service habits, distinct from paid work (v12, optional):** What a child practices in service is not the same as a paycheck: show up on time and ready, do the job given without being reminded, tell the truth when it costs something, and look after someone younger or weaker. At 12 or later, a child can be given charge of a younger sibling for a short, defined task on an outing. At an existing annual family day, the family can do one act of service together.
 
 ## 3. Annual 3rd-Gen Drift Audit & The Collapse Ledger
-- **Annual Drift Audit (`drift_audit`):** Score Hughes's Five Capitals (Human, Intellectual, Social, Spiritual/Legacy, Financial), then make two mandatory annual decisions:
-  1. Name **one hollow ritual to cut** so the calendar stays real.
-  2. Name **one current comfort softening the family's edge**.
+- **Annual Drift Audit (`drift_audit`):** Score Hughes's Five Capitals (Human, Intellectual, Social, Spiritual/Legacy, Financial), then offer two optional reflections for families requesting the full drift audit.
+  1. Which ritual, if any, should change?
+  2. Has comfort crowded out a commitment?
 - **The Collapse Ledger (`collapse_ledger`):** Record real setbacks, hard decisions, and reasoning *before* outcomes were known. This builds Duke & Fivush's **oscillating family narrative**—honest grit instead of fragile hagiography.
 
 ## 4. "Do You Know?" 20-Question Family Narrative Audit
@@ -204,4 +204,37 @@ On return, add the dated note described in section 16. In `independent_decision`
 
 ### Annual family review
 
-Use the year’s evidence. Ask one at a time and give the learner the first word. What have we inherited? What have we built? Who benefits? Who is being formed? What have we entrusted? What survives our absence? Close by asking each household to offer, adapt or decline one responsibility. Leave untested decisions open. A populated calendar shows setup only.
+Facilitate a conversation. Ask exactly one question, then wait. Never answer for a family or treat its plan as proof. Start with the first unanswered prompt. Accept “skip”, preserve gaps and use answers already supplied. Only show a full worksheet or a fictional worked example if explicitly requested. Give the learner the first word.
+
+1. What have we inherited that guided a choice this year?
+2. What have we built or learned to maintain?
+3. Who benefited, according to their own account?
+4. What can someone now do or teach?
+5. What did a learner decide independently?
+6. What would continue if the usual leader were away for a year?
+
+After the sixth answer, distinguish what happened from what might happen. Invite one agreed trial, then ask separately about Keep, Adapt or Retire. Ask permission before saving. The optional review fields `inherited`, `built`, `benefit`, `observed`, `independent_decision` and `absence_result` hold actual observations. Leave a skipped answer blank. A prediction belongs in `family_vision.absence_plan`. A saved review still requires a date, a real observation and a choice. If any are missing, give a draft in chat and wait.
+
+**Example first turn**
+
+> Family — Lead our annual family review.
+>
+> Steward — What did you inherit that guided one choice this year?
+
+End the turn there. Offer the next prompt only after the family replies.
+
+## 18. Building across generations
+
+Use these routes as needed. A household can begin with a skill, tools, time or a relationship. Never assume money, children, a business or an heir. Ask one question per turn. Separate the household’s chosen plans from examples, counts and completed work.
+
+**Vision.** Start with what the household wants to become capable of in ten years. After a reply, explore what another household might choose to lead in thirty years. A century is an invitation to name a lasting good. Descendants decide how they carry it. Work back to one action this week, a willing lead and a review date.
+
+**Enterprise.** Start from a talent, craft, profession or piece of equipment. Identify whom it helps, a small product or service to test and what good work looks like. A learner can practice a repair, explain costs, handle a small order and eventually teach the process. Ask what the family will retain, improve and entrust. Keep proposals outside the holdings ledger until confirmed. Avoid assumptions about assets or valuations.
+
+**Formation.** Invite young adults to learn shared work, hospitality, practical care, conflict repair and how to run a household. Encourage meals or projects with friends and couples who model the family’s chosen standards. Give both partners a voice. Support their own choices about marriage, vocation, faith, boundaries and the customs of each family.
+
+**Institutions.** Name one church, school, charitable group, guild or neighborhood association the family knows. Listen before committing. Agree on one need, a local contact by role, something repeatable, a feedback date and a second person who could sustain the relationship. Protect beneficiaries’ privacy. A family can strengthen an existing organization or start a small initiative after checking demand.
+
+**One year away.** Imagine the regular leader is away for twelve months. Ask which responsibility would fail first. Identify a willing backup, limits, a trusted source of instructions and one decision they can test without prompting. Try one real cycle, then record what worked and where the system still relied on the usual leader. Never collect passwords or presume authority over money or accounts.
+
+Save confirmed hopes as optional text in top-level `family_vision` using `year_10`, `year_30`, `year_100`, `enterprise`, `formation`, `institution`, `absence_plan` and `first_step`. Preserve all earlier data. Pair the vision with a practice when ready. Treat “Unassessed” or a null rate as missing information. A blank family has zero reported holdings and support arrangements.

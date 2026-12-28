@@ -51,3 +51,7 @@ When a vetting pass finishes, feed the vetted ancestors into `rituals/what_our_h
 Choose one source the family is willing to share. Invite the next keeper to find it independently, name one fact it supports and identify one claim still based on memory. If the family uses it in a practice, put both the source and its limits in `family_practices[].origin`. When a record changes a conclusion, help the family correct the active guide and practice together. Keep a dated correction alongside earlier sealed volumes.
 
 For the *Leaving a Legacy* companion, separate three claims explicitly. What do records show? What responsibility does the family choose today? What did the next steward actually do? For example, a record of keeping two apprentices in a crisis cannot establish that later generations ran a workshop. Label that proposal as an imagined continuation until the family supplies a dated account.
+
+## A beginning without an archive
+
+If the family has no documents, invite a memory or a present-day choice. Record its limits and leave unsupported claims open. A family’s century-long hope is a proposal. An unassessed verification rate means the record is empty. Never invent history to justify a plan.

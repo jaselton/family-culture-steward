@@ -77,6 +77,33 @@ Use the [reading guide](leaving-a-legacy.md) or begin with an ordinary practice.
 - **Plan set up** checks for a calendar entry and a pillar. The succession section reports the latest independent choice through the export date and shows the latest review for that same practice. Its snapshot changes when you regenerate from JSON. The summary counts explicit decision notes, including historical ones, under `legacy_summary.independent_decisions_reported`. It does not measure readiness or assign a score.
 - Keep earlier notes. If the activity ends, choose **Retire** and use `duty_next` to capture what the household still wants to carry. The six annual questions in both House Books help each branch decide for itself.
 
+## A household vision
+
+Under **Purpose**, choose a starting point or open the time horizons. You can save a vision before you have chosen a practice. Optional top-level `family_vision` fields are plain text. The dashboard, worksheet and both House Book formats show only the entries you wrote. They describe your hopes at export time.
+
+```json
+{
+  "family_vision": {
+    "year_10": "Run a repair shop together.",
+    "year_30": "Make room for another household to lead.",
+    "year_100": "Every beginner can find a teacher.",
+    "enterprise": "Learn to restore furniture and estimate a job.",
+    "formation": "Practice sharing household responsibilities.",
+    "institution": "Ask the local school what students need.",
+    "absence_plan": "If the usual organizer is away for a year, who could schedule the workshop?",
+    "first_step": "Ask a mentor to help with one chair this Saturday."
+  }
+}
+```
+
+**Guide our annual review** presents six prompts individually. Answers enter the same dated note as a normal review. `inherited`, `built` and `absence_result` are optional. Use `absence_plan` for predictions and `absence_result` only for observed results. Skip unknowns. Finish with a date, an observation and Keep, Adapt or Retire. Earlier plans remain usable.
+
+## Empty records and unassessed rates
+
+A household with no ledger starts with blank working rows. Example assets and support arrangements belong in teaching materials. Only enter an actual holding under `patrimony_ledger.holdings` with a name, or a support arrangement under `formation_support_entries` with its agreed purpose. For example, a workshop may have an asset class of `Patrimony — Family Enterprise`. Leave values private. An unvalued ledger or a valued item without a classification makes the share unassessed.
+
+Contact health uses dated contacts through the reference date. Missing or future dates remain unassessed and are excluded from the rate. The workbook shows **Unassessed** for rates with no usable data. JSON `health_score` and `verification_rate` are `null` in that case. A measured zero remains zero. Consumers of earlier numeric summaries should handle null before formatting percentages.
+
 ## Recording a rite
 
 ```json

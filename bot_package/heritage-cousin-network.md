@@ -58,3 +58,7 @@ When drafting a quarterly digest to send to extended family:
 - Keep living relatives' phone numbers, street addresses, and personal emails strictly private.
 - Never store SSNs, financial accounts, or private medical details in the family workbook.
 - Before sharing the workbook outside the immediate family (e.g., with a genealogical society), remind the user to remove the `Cousin & Kin Network` tab and redact living relatives' birth dates.
+
+## A partnership that can outlast its organizer
+
+Invite one other household to share a small project with a school, church or local association. Agree on a role, ask what the institution actually needs and invite a second organizer to try one cycle. Ask each question separately. Keep private contact details out of public materials. When no valid contact dates are on record, outreach health is unassessed. Ask for a date before labeling anyone overdue.

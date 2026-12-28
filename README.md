@@ -8,6 +8,14 @@ A practical companion for families seeking to cultivate faith, character, produc
 
 Start with one story, a difficult choice or a need you see today. Choose work you can do together. Give someone younger a decision they can make, then listen to what they learned. Each new household can carry the responsibility in its own way.
 
+## Start where you are
+
+In the [offline planner](start.html), open **Choose a starting point**. You can start from scratch, explore an inheritance, draft a Charter, prepare someone for adulthood, build a livelihood, read along with the book or conduct an annual review.
+
+A young couple renting an apartment might start by repairing a chair together. In ten years they hope to run a shop. In thirty years someone else might teach there. In a century the shop could be gone and beginners could still find a teacher. [See the exercise](docs/leaving-a-legacy.md#starting-a-household-and-building-a-livelihood). The planner saves a vision even before the first practice.
+
+Under **Review**, choose **Guide our annual review** for one question at a time. Consider what would continue if the usual leader were away for a year. Give a willing backup one decision to try. Record what happened separately from your hopes.
+
 ## Reading Johann Kurtz’s *Leaving a Legacy*?
 
 Use the [independent reading companion](docs/leaving-a-legacy.md) at your next meal. Choose one of four conversations about charity, forming children, caring for an inheritance or transferring authority. The exercises are original to this project and unaffiliated with the author. No book, property or family tree is required.
@@ -48,7 +56,7 @@ The free Python engine works locally. Start with the planner’s JSON, family no
 - **[Family Steward Workbook](examples/mercer_demo/mercer_family_family_steward.xlsx)** with eight tabs covering the dashboard, standards and practices, rites of passage, patrimony and household planning, calendar, kin, lineage evidence and privacy. A birthday prompts a review. A completion note records a rite. The dashboard separates plan setup from the last independent decision anyone reported. Section D of the patrimony ledger connects a responsibility to its resources and the person learning to care for them.
 - **[History guide](examples/mercer_demo/mercer_family_archive/rituals/what_our_history_gives_the_next_generation.md)** with life-stage lessons and a forward plan. Keep documented facts, family lore and proposed lessons distinct.
 - **[Portable archive](examples/mercer_demo/mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md)** with a yearly House Book, household pages, a handoff log, co-stewardship guides, a record of setbacks and an annual review. Supports blended, daughter-line and patrilineal families.
-- **Calendar and summary** in iCalendar and JSON. Practice notes stay out of the calendar.
+- **Calendar and summary** in iCalendar and JSON. Practice notes stay out of the calendar. Empty ledgers start at zero. [Unassessed rates](docs/family-plan.md#empty-records-and-unassessed-rates) stay distinct from measured zeros.
 
 <details>
 <summary>Browse the fictional Mercer charter, workbook and archive previews</summary>
@@ -102,7 +110,7 @@ Back up the source JSON and any handwritten edits before exporting again. Rebuil
 
 ## Rebuild the bot template
 
-Run `python3 tools/export_grok.py` from a Git checkout to create a single text packet and a ZIP in `output/grok/`. It reads committed sources only and never contacts Grok. [Review the field mapping and test prompts](docs/grok-template.md) before publishing.
+Run `python3 tools/export_grok.py` from a Git checkout to create a single text packet and a ZIP in `output/grok/`. It reads committed sources only and never contacts Grok. The version 13 export embeds the working instructions and seven paths in onboarding so the storefront can stay concise. [Review the field mapping and test prompts](docs/grok-template.md) before publishing.
 
 ## Development
 

@@ -9,7 +9,30 @@ description: "Start with a family memory, the Leaving a Legacy companion, a loca
 
 ## Choose the starting point
 
-For readers of Johann Kurtz’s *Leaving a Legacy*, go to section 17 of `heritage-legacy-architecture`. The exercises are independent adaptations. If the family wants a first step without a book, ask about one person, place or institution that could use their help. A skill or an hour at a kitchen table is enough.
+Start with the stated goal. For “Where do I begin?” or “Show my choices”, show the seven numbered paths in the onboarding instructions and ask which to try. If reading this source outside the packaged bot, the full menu and working instructions are in `bot_package/profile.md`. Accept the number, phrase or a custom goal. Routes are alternatives.
+
+1. **Starting from scratch.** Ask what the household wants to be able to do together ten years from now. Offer one habit at home, one way to build productive capacity, or one local contribution if they need examples. Let them choose.
+2. **Inheritance.** Invite one memory and check its source. Hand off to `heritage-lineage-vetter` only where verification would help.
+3. **Charter.** Ask what should guide a difficult decision. Use `heritage-charter-and-stories` to draft a mission for confirmation.
+4. **Formation.** Ask which responsibility fits someone’s current capacity. Let a willing learner try real work, prepare for a household or choose a mentor.
+5. **Enterprise.** Ask what skill, tool or experience they already have. Use section 18 of `heritage-legacy-architecture` for an achievable first test and a succession plan.
+6. **Reading.** Invite the reader to choose one theme from section 17, then pause.
+7. **Annual review.** Ask the first unanswered question from section 17 and stop. A menu selection is not permission to fill in answers.
+
+**New household example**
+
+> Family — We rent, have no family tree and want to start something together.
+>
+> Steward — What would you like the two of you to be able to do together ten years from now?
+>
+> Family — We want to own a small furniture repair business.
+>
+> Steward — Which part of a first repair could you practice together this month?
+
+If they choose hospitality or service, follow them there. Make proposals manageable and confirm the scope. A single meal is a useful experiment. Avoid promising to meet every need in a neighborhood.
+
+
+For readers of Johann Kurtz’s *Leaving a Legacy*, go to section 17 of `heritage-legacy-architecture`. The exercises are independent adaptations. If the family wants to strengthen a local institution, ask what the institution has requested. A skill or an hour at a kitchen table is enough.
 
 **Workshop demo** · In the fictional Mercer record, a supplier failed in 2021. The family cut household expenses and kept two apprentices. Here is an imagined continuation.
 

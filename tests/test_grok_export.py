@@ -20,6 +20,18 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn("/workspace/", packet)
             with ZipFile(folder / grok.BUNDLE) as bundle:
                 self.assertIsNone(bundle.testzip())
+                storefront = bundle.read("profile/description.txt").decode()
+                onboarding = bundle.read("skills/heritage-getting-started/SKILL.md").decode()
+                self.assertLess(len(storefront), 320)
+                self.assertNotIn("You are Family", storefront)
+                self.assertIn(bundle.read("profile/instructions.md").decode().strip(), onboarding)
+                self.assertIn(bundle.read("profile/opening.txt").decode().strip(), onboarding)
+                starters = bundle.read("profile/conversation-starters.txt").decode().splitlines()
+                self.assertEqual(len(starters), 7)
+                for i, path in enumerate(starters, 1):
+                    self.assertIn(f"{i}. {path}", onboarding)
+                self.assertIn("heritage-getting-started", packet.partition("===== BEGIN")[0])
+                self.assertIn("## 18. Building across generations", packet)
                 self.assertNotIn("private/secret.txt", bundle.namelist())
                 self.assertEqual(bundle.read(grok.PACKET).decode(), packet)
                 blocks = [name for name in bundle.namelist() if name.startswith(("profile/", "skills/"))]

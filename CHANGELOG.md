@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Grok template version 13
+
+- Keep the public profile short. Embed the operating instructions, opening and seven paths in the packaged onboarding skill.
+- Plan for 10, 30 and 100 years, explore enterprise, household formation and local institutions, and practice succession during a leader’s absence.
+- Facilitate the annual review one question at a time. Preserve answers in dated practice notes.
+- Start empty ledgers at zero. An unassessed contact or verification rate is now JSON null. Count only known contact dates through the export date.
+
+### Earlier companion updates
+
 - Add an independent companion to Johann Kurtz’s *Leaving a Legacy*, with four reading exercises, a fictional workshop, a six-line draft and six annual questions.
 - Connect duties, people served, productive resources, co-stewardship and milestone links to optional practice fields. Report a learner’s decisions, actual effects and remaining mentor duties separately from setup and intended work.
 - Update all five bot skills and add a Git-based export for the template profile, full skills and offline companion.
