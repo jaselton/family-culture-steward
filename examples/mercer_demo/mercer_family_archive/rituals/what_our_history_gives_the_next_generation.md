@@ -40,6 +40,8 @@ Use this guide at gatherings the family already keeps, such as a weekly family m
   - Let the learner lead — Owen picks a question, introduces the guest and invites a cousin to host next time.
 - **Intellectual** · Find one family story and the record behind it.
   - Let the learner lead — Find Walter in the archive without help. Show a cousin which part of his story the source supports and label the rest as family lore.
+- **Service** · Teach one repair on an open Saturday.
+  - Let the learner lead — Teach a neighbor, then watch them try it.
 
 See family_practices.md in this folder for the household plans and dated notes.
 

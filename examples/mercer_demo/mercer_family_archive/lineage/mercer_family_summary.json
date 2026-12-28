@@ -20,14 +20,15 @@
     "children_tracked": 2,
     "legacy_model": "blended",
     "allied_households": 2,
-    "patrimony_holdings": 0,
+    "patrimony_holdings": 2,
     "formation_support_entries": 0,
     "family_practices": {
       "unreviewed": 1,
       "keep": 1,
-      "adapt": 1,
+      "adapt": 2,
       "retire": 0
-    }
+    },
+    "independent_decisions_reported": 1
   },
   "culture_summary": {
     "pillars_defined": 5,

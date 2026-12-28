@@ -72,6 +72,67 @@ def check_planner(tmp: Path) -> None:
         copy = tmp / "copy.json"
         roundtrip.value.save_as(copy)
         assert json.loads(copy.read_text()) == json.loads(source.read_text(encoding="utf-8"))
+
+        # Read along with any of the four themes, without replacing family data.
+        page.click("#clear")
+        for index, field in enumerate(("serves", "teach_back", "resource", "entrusted_decision")):
+            page.click("nav button:first-child")
+            if not page.is_visible("#theme"):
+                page.click("#reading summary")
+            page.select_option("#theme", index=index)
+            page.click("#begin")
+            expect(page.locator("#" + field)).to_be_focused()
+        page.click("nav button:first-child")
+        page.click("#workshop")
+        expect(page.locator("#preview")).to_contain_text("fixed a second tire unaided")
+        expect(page.locator("#holding_id")).to_have_value("SHOP")
+        for width in (360, 768, 1366):
+            page.set_viewport_size({"width": width, "height": 800})
+            for tab in page.locator("nav button").all():
+                tab.click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#own")
+        page.click("#purpose summary")
+        page.fill("#mission", "A place for beginners.")
+        page.fill("#duty", "Teach repairs.")
+        page.fill("#serves", "Newcomers")
+        page.fill("#sign_of_help", "A working bicycle.")
+        page.click("#next")
+        page.fill("#practice", "Open the shop.")
+        page.fill("#learner", "A cousin")
+        page.click("#enterprise summary")
+        page.fill("#resource", "Tools")
+        page.fill("#stewards", "We take turns maintaining the tools.")
+        page.fill("#practice_id", "repairs")
+        page.select_option("#rite_age", "16")
+        page.click("#next")
+        page.click("#authority summary")
+        page.fill("#entrusted_decision", "Pick a repair")
+        page.fill("#limits", "An adult checks tools.")
+        page.click("#pledge summary")
+        expect(page.locator("#statement")).to_contain_text("Newcomers")
+        page.click("#next")
+        page.select_option("#decision", "Retire")
+        page.fill("#date", "2026-12-02")
+        page.fill("#observed", "The shop closed.")
+        page.fill("#independent_decision", "The cousin chose the tools.")
+        page.fill("#benefit", "A visitor repaired a wheel.")
+        page.fill("#still_with_mentor", "Invitations")
+        page.fill("#duty_next", "Teach at the school.")
+        with page.expect_download() as saved:
+            page.click("#save")
+        legacy = tmp / "legacy-plan.json"
+        saved.value.save_as(legacy)
+        page.click("#clear")
+        page.set_input_files("#file", legacy)
+        expect(page.locator("#preview")).to_contain_text("Teach at the school.")
+        expect(page.locator("#mission")).to_have_value("A place for beginners.")
+        invalid = json.loads(legacy.read_text())
+        invalid["family_practices"][0]["holding_id"] = "unknown"
+        page.set_input_files("#file", {"name": "broken.json", "mimeType": "application/json",
+                                       "buffer": json.dumps(invalid).encode()})
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#preview")).to_contain_text("Teach at the school.")
         browser.close()
     assert not errors and not requests, (errors, requests)
 
@@ -84,6 +145,15 @@ def check_planner(tmp: Path) -> None:
     assert summary["legacy_summary"]["family_practices"]["adapt"] == 1
     book = tmp / summary["outputs"]["archive_files"]["house_book_md"]
     assert "Let our guest choose the menu." in book.read_text(encoding="utf-8")
+    result = subprocess.run([
+        sys.executable, str(ROOT / "engine/family_culture_engine.py"), "--family-name", "Workshop",
+        "--family-json", str(legacy), "--outdir", str(tmp), "--as-of", "2026-12-26", "--export-archive",
+    ], check=True, capture_output=True, text=True, timeout=30)
+    summary = json.loads(result.stdout)
+    assert summary["legacy_summary"]["independent_decisions_reported"] == 1
+    book = (tmp / summary["outputs"]["archive_files"]["house_book_md"]).read_text(encoding="utf-8")
+    assert "A visitor repaired a wheel." in book and "Teach at the school." in book
+    assert "A place for beginners." in (tmp / "workshop_family_charter_and_stories.md").read_text()
     print("Offline planner, phone and desktop layouts, JSON round trip and House Book export passed.")
 
 

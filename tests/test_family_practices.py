@@ -129,6 +129,57 @@ class FamilyPracticeTests(unittest.TestCase):
         self.assertEqual(len(workbook.sheetnames), 8)
         workbook.close()
 
+    def test_setup_rites_and_reviews_do_not_prove_a_handoff(self):
+        item = {"practice": "Take turns hosting", "entrusted_decision": "Choose the menu.",
+                "reviews": [{"date": "2026-03-01", "observed": "We met.", "decision": "Keep"},
+                            {"date": "2027-03-01", "observed": "Returned.", "decision": "Adapt",
+                             "independent_decision": "Led without help."}]}
+        data = {"family_practices": [item], "children": [{"name": "R", "birth_year": 2019,
+                "completed_rites": {"7": "Welcomed guests."}}]}
+        self.assertEqual(self.run_engine(data)["legacy_summary"]["independent_decisions_reported"], 0)
+        self.assertEqual(dict(practices.dashboard(data, AS_OF))["Proposed decision"],
+                         "Take turns hosting — Choose the menu.")
+        self.assertEqual(len(practices.independent_decisions(data, date(2027, 3, 1))), 1)
+        item["reviews"][0]["decision"] = "Retire"
+        self.assertNotIn("Proposed decision", dict(practices.dashboard(data, AS_OF)))
+
+    def test_retiring_a_practice_keeps_the_prior_decision_and_the_duty(self):
+        item = {"practice": "Repair day", "practice_id": "bench", "duty": "Teach beginners",
+                "resource": "Tools", "serves": "Neighborhood learners", "holding_id": "SHOP",
+                "rite_age": "16", "entrusted_decision": "=A1", "reviews": [
+                    {"date": "2025-04-11", "observed": "Lesson", "decision": "Keep",
+                     "independent_decision": "=A2", "benefit": "A tire fixed", "still_with_mentor": "Invitations"},
+                    {"date": "2026-09-08", "observed": "Shop closed", "decision": "Retire",
+                     "duty_next": "Branch offers a mending table"}]}
+        data = {"patrimony_ledger": {"holdings": [{"id": "SHOP", "name": "Shop"}]}, "family_practices": [item]}
+        result = self.run_engine(data)
+        self.assertEqual(result["legacy_summary"]["independent_decisions_reported"], 1)
+        dash = dict(practices.dashboard(data, AS_OF))
+        self.assertIn("=A2", dash["Last independent decision"])
+        self.assertIn("mending table", dash["Next step for this practice"])
+        wb = openpyxl.load_workbook(self.out / "reed_family_steward.xlsx")
+        for name, value in [("Patrimony & Household Ledger", "=A2"), ("Rites & Pace Tracker", "=A1")]:
+            self.assertEqual(next(c for row in wb[name] for c in row if c.value == value).data_type, "s")
+        wb.close()
+        hb = self.archive / "chronicle/2026/house_book_2026"
+        for text in (hb.with_suffix(".md").read_text(), "\n".join(p.text for p in Document(hb.with_suffix(".docx")).paragraphs)):
+            self.assertIn("mending table", text)
+            self.assertIn("bench · Repair day", text)
+            self.assertIn("Neighborhood learners", text)
+            self.assertNotIn("A tire fixed", text)
+        self.assertNotIn("Neighborhood learners", (self.out / "reed_family_heritage.ics").read_text())
+
+    def test_invalid_companion_links_and_review_fields(self):
+        item = {"practice": "Host", "practice_id": "host"}
+        for patch in ({"holding_id": "missing"}, {"rite_age": "14"}, {"serves": []},
+                      {"reviews": [{"date": "2026-03-01", "decision": "Keep", "observed": "Tried",
+                                    "independent_decision": True}]}):
+            with self.subTest(patch=patch):
+                self.assertIn("family_practices", self.run_engine({"family_practices": [item | patch]}, success=False))
+        self.assertIn("unique", self.run_engine({"family_practices": [item, item]}, success=False))
+        self.assertIn("holding_id", self.run_engine({"family_practices": [item | {"holding_id": "shop"}],
+                      "patrimony_ledger": {"holdings": [{"id": "shop"}, {"id": "shop"}]}}, success=False))
+
     def test_bad_records_fail_before_writing(self):
         self.assertIn("Input file not found", self.run_engine(None, success=False))
         for invalid in ({}, [{"practice": "  "}], [{"practice": "x", "reviews": "one"}],

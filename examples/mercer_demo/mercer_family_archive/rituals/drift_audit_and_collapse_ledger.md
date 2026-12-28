@@ -1,6 +1,8 @@
 # Mercer Family — Annual 3rd-Gen Drift Audit & Collapse Ledger
 
 ## Annual 3rd-Gen Drift Audit (2026)
+Before the next gathering, take turns naming the decisions each of you makes in work, hospitality, worship, teaching and care. Where is one of you carrying too much? Invite another household to say which responsibility it wants to share or change. Let it decide.
+
 Open [What we want to pass on](family_practices.md) together. Ask the youngest person who led a practice what they would change. Put their own words in the House Book with permission. Check the [steward handoff log](../STEWARD-HANDOFF.md) for anything another person could not find or open.
 
 1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
