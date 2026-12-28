@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validation suite for Family Culture & Heritage Steward Engine (v9).
+Validation suite for Family Culture & Heritage Steward Engine.
 Runs 2 clean-room fictional benchmarks:
   1. mercer_full (4-gen GEDCOM+JSON, full v3 Co-Steward, Rites & Pace Tracker, --export-archive, --chronicle-year)
   2. oakridge_starter (1-gen JSON only, backward-compatible mode without --export-archive)
@@ -11,6 +11,7 @@ validates .ics RFC 5545 structure, validates .docx Charter and Annual House Book
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -32,11 +33,21 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
     """Recalculate workbook via LibreOffice headless and verify 0 formula errors across all 8 tabs."""
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
+        binary = shutil.which("libreoffice") or shutil.which("soffice")
+        mac_app = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+        if not binary and mac_app.is_file():
+            binary = str(mac_app)
+        if not binary:
+            return False, {"error": "Install LibreOffice Calc to recalculate and check the workbooks."}
         cmd = [
-            "libreoffice", "--headless", "--convert-to", "xlsx",
+            binary, f"-env:UserInstallation={(tmp_path / 'profile').as_uri()}",
+            "--headless", "--convert-to", "xlsx",
             "--outdir", str(tmp_path), str(xlsx_path),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return False, {"error": f"LibreOffice failed: {exc}"}
         if res.returncode != 0:
             return False, {"error": f"LibreOffice failed: {res.stderr}"}
 
@@ -79,6 +90,9 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
             "pillars": by_label.get("Core Family Pillars Defined"),
             "readiness": by_label.get("Overall Culture Readiness"),
             "rites_completed": by_label.get("Completed Milestones"),
+            "rites_review": by_label.get("Milestones to Review"),
+            "unreviewed": by_label.get("Practices Awaiting a First Review"),
+            "reviewed": by_label.get("Practices Reviewed"),
             "rites_active": by_label.get("Active Milestones (<= 1 Year)"),
             "rites_upcoming": by_label.get("Upcoming Milestones"),
             "next_milestone_year": by_label.get("Next Milestone Target Year"),
@@ -169,6 +183,7 @@ def validate_docx(docx_path: Path) -> Tuple[bool, dict]:
 def validate_archive(archive_dir: Path, chronicle_year: int) -> Tuple[bool, dict]:
     required_rel = [
         "README-FOR-THE-NEXT-STEWARD.md",
+        "rituals/family_practices.md",
         "rituals/rites_of_passage_playbook.md",
         "rituals/alliance_house_and_marriage_formation.md",
         "houses/README-ALLIED-HOUSES.md",
@@ -352,8 +367,27 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
     v7_ok, v7_info = validate_v7(out_dir, outs_slug(summary), expect_archive, chronicle_year)
     v8_ok, v8_info = validate_v8(out_dir, outs_slug(summary), expect_archive)
     v9_ok, v9_info = validate_v9(out_dir, outs_slug(summary), expect_archive)
-    all_ok = xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok and v9_ok
+    if "error" in xlsx_info:
+        return False, {"case": name, "error": xlsx_info["error"]}
+    dash = xlsx_info["dashboard_evaluated"]
+    worksheet = (out_dir / outs["family_practices_md"]).read_text(encoding="utf-8")
+    if expect_archive:
+        hb = arch_dir / f"chronicle/{chronicle_year}/house_book_{chronicle_year}"
+        practice_ok = (
+            (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (1, 1, 1, 2)
+            and "Clara will ask the neighbor first" in worksheet
+            and worksheet == (arch_dir / "rituals/family_practices.md").read_text(encoding="utf-8")
+            and all("2026-05-18 · Adapt" in text and "2026-11-29 · Keep" in text
+                    for text in (hb.with_suffix(".md").read_text(encoding="utf-8"), _docx_text(hb.with_suffix(".docx"))))
+        )
+    else:
+        practice_ok = (
+            (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (0, 0, 0, 0)
+            and "Choose one practice" in worksheet
+        )
+    all_ok = practice_ok and xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok and v9_ok
     return all_ok, {
+        "practice_ok": practice_ok,
         "v9_ok": v9_ok,
         "v9": v9_info,
         "v8_ok": v8_ok,
@@ -408,7 +442,7 @@ def main() -> int:
             overall_ok = False
 
     print("=" * 72)
-    print("FAMILY CULTURE & HERITAGE STEWARD — v9 VALIDATION SCORECARD")
+    print("FAMILY CULTURE & HERITAGE STEWARD — VALIDATION SCORECARD")
     print("=" * 72)
     for r in results:
         status = "PASS" if r.get("pass") else "FAIL"
@@ -416,6 +450,7 @@ def main() -> int:
         if "error" in r:
             print(f"  ERROR: {r['error']}")
             continue
+        print(f"  Practice and rite checks: {'PASS' if r['practice_ok'] else 'FAIL'}")
         x = r["xlsx"]
         print(f"  Workbook (.xlsx): {'PASS' if r['xlsx_ok'] else 'FAIL'} | {x['sheets']} tabs | {x['formula_count']} live formulas | {len(x['formula_errors'])} LibreOffice formula errors")
         if x["formula_errors"]:

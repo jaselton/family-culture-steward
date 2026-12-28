@@ -22,7 +22,7 @@ Ancestry is the source. For each pillar, this plan sets what the family's histor
 |---|---|---|---|
 | Faith | The Mercer charter standard is to tell the whole truth, honor commitments, and practice daily gratitude. No separate ancestor lesson is recorded for this pillar yet. | Tell the whole truth, honor commitments, and practice daily gratitude. | Read the Family Charter aloud at the annual Charter Reading and House Book Sealing. |
 | Family | The Mercer Dispatch and the biennial summer reunion keep cousins a living network. | Keep cousins a living network through steady contact and shared reunions. | At the biennial summer reunion, keep one cousin connection the household already practices. |
-| Service | Arthur Mercer helped neighbors in the 1936 freeze and served as a volunteer fire captain. Walter Mercer served as a Navy radioman and later taught neighborhood children to fix a bicycle chain. Military service is part of Walter's story; it is not required of anyone. | Build things that last and show up first when a neighbor needs a hand. | At the Spring Family Service Day, do one hands-on act of service together. |
+| Service | Walter’s Navy service is documented. The stories about Arthur helping neighbors during the freeze and Walter teaching bicycle repair are family lore. | Build things that last and show up first when a neighbor needs a hand. | At the Spring Family Service Day, do one hands-on act of service together. |
 | Intellectual | The household standard is to read primary sources, write clearly, and never pass on an unverified rumor. The 2021 supply-chain setback records a decision to protect quality and loyalty under stress. | Read primary sources, write clearly, and never pass on an unverified rumor. | At the Forebears & Stories Evening, check one family story against its source. |
 | Physical | The family keeps the Autumn Hocking Hills ridge hike and the Summer Backcountry Challenge Hike. | Train the body, love the outdoors, and stay calm under hard weather. | At the Summer Backcountry Challenge Hike, finish the trail together. |
 
@@ -31,6 +31,17 @@ Ancestry is the source. For each pillar, this plan sets what the family's histor
 ## How to Use This Guide
 
 Use this guide at gatherings the family already keeps, such as a weekly family meal, an annual heritage moment, or a rite of passage. Pick the entries for the life stage a child is entering. No new recurring slot is needed.
+
+## Practices to try together
+
+- **Service** · Help a neighbor plant a kitchen garden.
+  - Let the learner lead — Clara asks what the neighbor wants to grow, then shows Owen how to sow a row and lets him finish it.
+- **Family** · Host one cousin at the family table.
+  - Let the learner lead — Owen picks a question, introduces the guest and invites a cousin to host next time.
+- **Intellectual** · Find one family story and the record behind it.
+  - Let the learner lead — Find Walter in the archive without help. Show a cousin which part of his story the source supports and label the rest as family lore.
+
+See family_practices.md in this folder for the household plans and dated notes.
 
 ## Lessons by Source
 

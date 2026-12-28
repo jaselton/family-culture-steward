@@ -6,6 +6,8 @@
 - **Target / Launch Year:** 2037+
 - **Notes:** Age 12 Threshold (2027), Age 16 Courtship/Vetting Standards (2031), Age 21 Alliance Readiness (2036).
 
+Use [What we choose for our home](OUR-HOME.md) to decide what to keep from each side and what to begin together. The household writes this page when it is ready.
+
 ## Sovereignty & Mission-Command Rule
 This folder belongs 100% to **Clara Mercer & Future Spouse**. The Mother-House provides shared memory, hospitality, and pull-based reserves, never oversight or household micromanagement.
 

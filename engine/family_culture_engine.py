@@ -3,11 +3,12 @@
 Family Culture & Heritage Steward Engine
 ========================================
 Clean-room CLI tool that turns a family's GEDCOM (.ged) and/or structured JSON/CSV
-into four concrete, shareable heritage deliverables:
+into a set of private family materials:
   1. Live-formula Excel workbook (<slug>_family_steward.xlsx)
   2. Printable Family Charter & Ancestor Story Book (<slug>_family_charter_and_stories.docx + .md)
   3. Importable RFC 5545 annual calendar (<slug>_family_heritage.ics)
   4. Machine-readable summary (<slug>_summary.json)
+  5. Family practice worksheet (<slug>_family_practices.md) and optional portable archive
 
 Zero hardcoded family data. 100% generic and brand-neutral.
 """
@@ -26,6 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import openpyxl
+from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from docx import Document
@@ -33,6 +35,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
+
+if __package__:
+    from . import family_practices
+else:
+    import family_practices
 
 
 # ---------------------------------------------------------------------------
@@ -56,6 +63,7 @@ STATUS_STYLES = {
     "OVERDUE": ("FCE8E6", "8C1D18"),
     "Disproved": ("F3E5F5", "4A148C"),
     "COMPLETED": ("E6F4EA", "1E4620"),
+    "REVIEW": ("FCE8E6", "8C1D18"),
     "ACTIVE": ("FEF7E0", "7A4F01"),
     "UPCOMING": ("E8EEF5", "1B365D"),
 }
@@ -336,7 +344,7 @@ def get_history_lessons(data: Dict[str, Any]) -> Dict[str, Any]:
                 "pillar": _v9_text(st.get("pillar")),
                 "what_the_record_shows": _v9_text(st.get("verified_facts")),
                 "citation": _v9_text(st.get("citation")),
-                "evidence_note": "",
+                "evidence_note": ("Family lore (unverified) — " + _v9_text(st["family_lore"])) if st.get("family_lore") else "",
                 "lesson": "",
                 "practice": "",
                 "life_stage": "",
@@ -434,9 +442,16 @@ def history_lessons_markdown(data: Dict[str, Any]) -> str:
         g["how_to_use"],
         "",
     ])
+    if data.get("family_practices"):
+        lines.extend(["## Practices to try together", ""])
+        for item in data["family_practices"]:
+            lines.append(f"- **{item.get('pillar') or 'Family practice'}** · {item['practice']}")
+            if item.get("teach_back"):
+                lines.append(f"  - Let the learner lead — {item['teach_back']}")
+        lines.extend(["", "See family_practices.md in this folder for the household plans and dated notes.", ""])
     if not g["entries"]:
         lines.extend([
-            "_No ancestor stories or hard seasons are recorded yet. Add one verified ancestor story, then write the lesson, the practice, the life stage, and a question for the next generation._",
+            "_No ancestor stories or hard seasons are recorded yet. Start with a memory labeled as such, or tell the next generation why you chose a new practice._",
             "",
         ])
         return "\n".join(lines)
@@ -529,9 +544,9 @@ def write_history_lessons_docx(data: Dict[str, Any], path: Path) -> None:
         if rows:
             _v12_flush_table(doc, rows)
             doc._v12_table_rows = None
-        bullet = line.startswith("- ")
+        bullet = line.lstrip().startswith("- ")
         if bullet:
-            line = line[2:]
+            line = line.lstrip()[2:]
         p = doc.add_paragraph(style="List Bullet" if bullet else None)
         # Render **bold** markers.
         parts = line.split("**")
@@ -606,8 +621,10 @@ def get_forward_plan(data: Dict[str, Any]) -> Dict[str, Any]:
             "history_shows": shows,
             "carry_forward": carry,
             "next_step": step,
+            "has_step": step != V15_OPEN,
         })
     return {
+        "has_horizon": bool(_v9_text(fp.get("horizon"))),
         "horizon": _v9_text(fp.get("horizon")) or "(Open prompt: what do we hope our children and grandchildren will be known for?)",
         "rows": rows,
         "status": _v9_text(fp.get("status")),
@@ -959,18 +976,22 @@ def merge_family_data(
         "history_lessons": {},
         # v15 optional purpose questions
         "purpose_questions": {},
+        "family_practices": [],
     }
 
     if json_path and json_path.exists():
         with json_path.open("r", encoding="utf-8") as f:
             loaded = json.load(f)
+        if not isinstance(loaded, dict):
+            raise ValueError("The family JSON must contain an object.")
+        data["family_practices"] = loaded.get("family_practices", [])
         for key in (
             "family_name", "motto", "mission", "reunion_next",
             "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
             "patrimony_ledger", "prayer_ledger", "co_steward_review", "sealed_letters",
             "order_of_authority", "rite_restraint_and_duty", "beyond_the_household",
             "die_well",
-            "history_lessons",
+            "history_lessons", "forward_plan",
             "purpose_questions",
         ):
             if loaded.get(key):
@@ -1146,6 +1167,7 @@ def merge_family_data(
                 })
                 existing_cal_titles.add(title.lower())
 
+    family_practices.validate(data, {age for age, _, _ in get_rite_milestones(data["legacy_model"])})
     data["lineage"].sort(key=lambda x: (int(x.get("generation") or 99), str(x.get("name", ""))))
     data["calendar_events"].sort(key=lambda x: (int(x.get("month") or 12), int(x.get("day") or 31), str(x.get("title", ""))))
 
@@ -1502,6 +1524,42 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_pillars.freeze_panes = "A5"
     _auto_fit(ws_pillars)
 
+    # Keep the action plan beside the standards without changing the eight-tab layout.
+    practice_header = pil_sum_row + 3
+    ws_pillars.merge_cells(start_row=practice_header - 1, start_column=1, end_row=practice_header - 1, end_column=6)
+    banner = ws_pillars.cell(practice_header - 1, 1, "WHAT WE WANT TO PASS ON   /   Record dated reviews in family_practices in your family JSON.")
+    banner.font, banner.fill = hdr_font, subhdr_fill
+    ws_pillars.row_dimensions[practice_header - 1].height = 22
+    for col, label in enumerate(("Pillar", "Practice and occasion", "Guide and learner", "Let them lead",
+                                 "In their own home", "Latest review and next step"), 1):
+        cell = ws_pillars.cell(practice_header, col, label)
+        cell.fill, cell.font, cell.border = hdr_fill, hdr_font, hdr_border
+        cell.alignment = Alignment(vertical="center", wrap_text=True)
+    ws_pillars.row_dimensions[practice_header].height = 30
+    for col, width in zip("ABCDEF", (20, 42, 30, 38, 42, 38)):
+        ws_pillars.column_dimensions[col].width = width
+    for r in range(pil_start, pil_end + 1):
+        ws_pillars.row_dimensions[r].height = 88
+    items = data.get("family_practices", [])
+    for idx, item in enumerate(items or [{}], 1):
+        notes = family_practices.reviews(item, as_of)
+        latest = notes[-1] if notes else {}
+        review = (f"{latest['date']} · {latest['decision']}\n{latest.get('next_step', '')}" if latest
+                  else item.get("review_at") or "Ask what worked at the next gathering.")
+        values = (item.get("pillar") or "Choose a pillar",
+                  "\n".join(filter(None, (item.get("practice"), item.get("occasion")))) or "What small job can we do together?",
+                  (item.get("mentor") or "Who can show us?") + "\n→ " + (item.get("learner") or "Who wants a turn?"),
+                  item.get("teach_back") or "What can they teach someone else?",
+                  item.get("household") or "What would they keep or change?", review)
+        row = practice_header + idx
+        for col, text in enumerate(values, 1):
+            cell = ws_pillars.cell(row, col, text)
+            cell.data_type = "s"
+            cell.fill, cell.border = (zebra if idx % 2 else white_fill), thin
+            cell.font = bold_font if col == 1 else body_font
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+        ws_pillars.row_dimensions[row].height = 100
+
     # ------------------------------------------------------------------
     # Tab 6: Rites & Pace Tracker (v3 Live-Formula Milestone Tracker)
     # ------------------------------------------------------------------
@@ -1509,16 +1567,16 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         "Child Name", "Birth Year", "Current Age", "Milestone Age",
         "Rite / Pace Check", "Target Year", "Years Until", "Status",
         "Milestone Focus & Notes",
-        "Restraint & Duty (v7)",
+        "Restraint & Duty (v7)", "Completion note · what happened?",
     ]
     _style_banner(
         ws_rites, len(rites_headers),
         f"{family_name} — Rites of Passage & Age-Indexed Pace Tracker",
-        "Live-formula milestone schedule (Ages 7, 12, 16, 18, 21, 25, 30). No sensitive PII stored.",
+        "Past dates prompt a review. Enter a completion note in K only after the rite. Save it in family JSON before regenerating.",
     )
 
     children_list = data.get("children") or []
-    rites_entries: List[Tuple[int, str, int, int, str, str]] = []
+    rites_entries: List[Tuple[int, str, int, int, str, str, str, str]] = []
     for ch in children_list:
         cname = str(ch.get("name", "")).strip()
         byear = ch.get("birth_year")
@@ -1528,7 +1586,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         custom_note = str(ch.get("notes", "")).strip()
         for m_age, m_title, m_focus in get_rite_milestones(str(data.get("legacy_model", "blended"))):
             note_txt = m_focus if not custom_note else (f"{m_focus} ({custom_note})" if m_age == 7 else m_focus)
-            rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt, get_rite_restraint(data, m_age)))
+            completed = ch.get("completed_rites", {}).get(str(m_age), "")
+            rites_entries.append((byear_i + m_age, cname, byear_i, m_age, m_title, note_txt, get_rite_restraint(data, m_age), completed))
     rites_entries.sort(key=lambda x: (x[0], x[1], x[3]))
 
     rites_hdr_row = 6
@@ -1571,8 +1630,12 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         c.border = hdr_border
     ws_rites.row_dimensions[rites_hdr_row].height = 24
 
+    def milestone_status(r: int) -> str:
+        return (f'=IF(ISNUMBER(G{r}),IF(LEN(TRIM(K{r}))>0,"COMPLETED",'
+                f'IF(G{r}<0,"REVIEW",IF(G{r}<=1,"ACTIVE","UPCOMING"))),"")')
+
     if rites_entries:
-        for idx, (_ty, cname, byear_i, m_age, m_title, m_focus, m_restraint) in enumerate(rites_entries):
+        for idx, (_ty, cname, byear_i, m_age, m_title, m_focus, m_restraint, completed) in enumerate(rites_entries):
             r = rites_start + idx
             fill = zebra if idx % 2 == 1 else white_fill
             vals = [
@@ -1583,9 +1646,10 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
                 m_title,
                 f"=B{r}+D{r}",
                 f"=F{r}-YEAR('Family Dashboard'!$B$4)",
-                f"=IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\"))",
+                milestone_status(r),
                 m_focus,
                 m_restraint,
+                completed,
             ]
             for col_idx, v in enumerate(vals, start=1):
                 cell = ws_rites.cell(row=r, column=col_idx, value=v)
@@ -1596,12 +1660,12 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
                     cell.alignment = Alignment(horizontal="center", vertical="center")
                     cell.number_format = "0"
                 elif col_idx == 8:
-                    yrs_preview = (byear_i + m_age) - as_of.year
-                    st_preview = "COMPLETED" if yrs_preview < 0 else ("ACTIVE" if yrs_preview <= 1 else "UPCOMING")
-                    _apply_status_style(cell, st_preview)
+                    cell.alignment = Alignment(horizontal="center", vertical="center")
                 else:
+                    if col_idx == 11:
+                        cell.data_type = "s"
                     cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
-            ws_rites.row_dimensions[r].height = 28
+            ws_rites.row_dimensions[r].height = 90
     else:
         r = rites_start
         vals = [
@@ -1612,7 +1676,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             "Milestone rows auto-populate for Ages 7, 12, 16, 18, 21, 25, 30",
             f"=IF(AND(ISNUMBER(B{r}),ISNUMBER(D{r})),B{r}+D{r},\"\")",
             f"=IF(ISNUMBER(F{r}),F{r}-YEAR('Family Dashboard'!$B$4),\"\")",
-            f"=IF(ISNUMBER(G{r}),IF(G{r}<0,\"COMPLETED\",IF(G{r}<=1,\"ACTIVE\",\"UPCOMING\")),\"\")",
+            milestone_status(r),
             "Add children: [{name, birth_year}] to your family JSON to activate live milestone tracking.",
             "Each rite also carries a restraint-and-duty element (see rites_of_passage_playbook.md).",
         ]
@@ -1625,12 +1689,18 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ws_rites.row_dimensions[r].height = 26
 
     ws_rites.freeze_panes = "A7"
-    ws_rites.auto_filter.ref = f"A6:J{rites_end}"
+    ws_rites.auto_filter.ref = f"A6:K{rites_end}"
+    for status in ("COMPLETED", "REVIEW", "ACTIVE", "UPCOMING"):
+        bg, fg = STATUS_STYLES[status]
+        ws_rites.conditional_formatting.add(f"H{rites_start}:H{rites_end}", FormulaRule(
+            formula=[f'$H{rites_start}="{status}"'], fill=PatternFill("solid", fgColor=bg),
+            font=Font(bold=True, color=fg)))
     _auto_fit(ws_rites, min_width=12, max_width=46)
     ws_rites.column_dimensions["A"].width = 22
     ws_rites.column_dimensions["E"].width = 30
     ws_rites.column_dimensions["I"].width = 48
     ws_rites.column_dimensions["J"].width = 44
+    ws_rites.column_dimensions["K"].width = 38
 
     # ------------------------------------------------------------------
     # Tab 7: Methodology & Privacy Guide
@@ -2009,10 +2079,18 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     r_cal = cult_rows["Annual Calendar Events"]
     r_pil = cult_rows["Core Family Pillars Defined"]
 
+    _dash_section("WHAT WE WANT TO PASS ON", "sub")
+    counts = family_practices.summary(data, as_of)
+    _dash_rows([
+        ("Practices Awaiting a First Review", counts["unreviewed"], "0", "See Family Standards & Traditions below the pillars"),
+        ("Practices Reviewed", len(items) - counts["unreviewed"], "0", "One per practice with a dated note as of export"),
+    ])
+
     # Section: Rites of Passage
     _dash_section("RITES OF PASSAGE & PACE TRACKER")
     _dash_rows([
         ("Completed Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"COMPLETED\")", "0", "Rites and Pace Checks already completed"),
+        ("Milestones to Review", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"REVIEW\")", "0", "Target year passed without a completion note"),
         ("Active Milestones (<= 1 Year)", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"ACTIVE\")", "0", "Milestones occurring this year or next"),
         ("Upcoming Milestones", f"=COUNTIF('Rites & Pace Tracker'!H{rites_start}:H{rites_end},\"UPCOMING\")", "0", "Future age-tiered rites scheduled ahead"),
         ("Next Milestone Target Year", "='Rites & Pace Tracker'!H4", "0", "Earliest upcoming or active milestone year across tracked children"),
@@ -2921,9 +2999,16 @@ def build_house_book_docx(
         rv.font.size = Pt(10)
         rv.font.color.rgb = dark_rgb
 
+    add_section_heading("5. " + family_practices.REVIEW_TITLE)
+    for label, text in family_practices.annual_notes(data, as_of, chronicle_year):
+        p = doc.add_paragraph()
+        p.paragraph_format.keep_together = True
+        p.add_run(label + "\n").bold = True
+        p.add_run(text)
+
     mg_chapters = marriage_guideposts.get("chapters") or []
     mg_prompts = marriage_guideposts.get("courtship_interview_prompts") or []
-    next_sec = 5
+    next_sec = 6
     if mg_chapters or mg_prompts:
         add_section_heading(f"{next_sec}. Marriage & Partnership Guideposts (Verified Chapters)")
         next_sec += 1
@@ -3057,6 +3142,9 @@ def build_portable_archive(
     for d in (charter_dir, rituals_dir, chron_dir, letters_dir, lineage_dir):
         d.mkdir(parents=True, exist_ok=True)
 
+    handoff_path = archive_dir / "STEWARD-HANDOFF.md"
+    family_practices.write_once(handoff_path, family_practices.HANDOFF)
+
     # 1. README-FOR-THE-NEXT-STEWARD.md
     cs_line = (
         ", ".join(f"{c.get('name', '')} ({c.get('role', 'Co-Steward')})" for c in co_stewards if c.get("name"))
@@ -3069,6 +3157,12 @@ def build_portable_archive(
 *Current Co-Stewards: {cs_line}*
 
 Welcome. If you are opening this folder ten, thirty, or a hundred years from now, it was built so you do not need any proprietary app, subscription, or cloud login to read, verify, or carry forward our family's story and standards.
+
+## Start at the next family meal
+
+Open [What we want to pass on](rituals/family_practices.md). Invite someone younger to lead one small part. At your next gathering, ask what they would keep or change. Save a dated note for the [House Book](chronicle/{chronicle_year}/house_book_{chronicle_year}.md). Use the [steward handoff log](STEWARD-HANDOFF.md) to check that someone else can open a backup, find a source and add their own account.
+
+The handoff log and each household’s `OUR-HOME.md` are yours to edit. Other generated pages and workbooks are replaced on export. Keep your source JSON and sealed years backed up separately.
 
 ## How This 3-Layer Archive Is Organized
 1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
@@ -3099,6 +3193,8 @@ Do not let this become a museum. Review the Charter once a year, cut any ritual 
     shutil.copy2(core_outputs["charter_docx"], charter_docx_dest)
 
     # 3. Layer 2: rituals/
+    practice_path = rituals_dir / "family_practices.md"
+    shutil.copy2(core_outputs["family_practices_md"], practice_path)
     child_lines = []
     if children:
         child_lines.append("## Active Household Milestone Schedule")
@@ -3326,6 +3422,7 @@ How a prospective spouse is weighed, in order:
             hh_slug = slugify(str(hh.get("slug") or hh_name))
             b_dir = houses_dir / hh_slug
             b_dir.mkdir(parents=True, exist_ok=True)
+            family_practices.write_once(b_dir / "OUR-HOME.md", family_practices.HOUSEHOLD)
             allied_house_dirs.append(str(b_dir))
             branch_links.append(f"- [`{hh_slug}/`](./{hh_slug}/README.md) — **{hh_name}** ({hh_couple} • Surname: {hh_surname} • Status: {hh_status})")
             (b_dir / "README.md").write_text(
@@ -3336,6 +3433,8 @@ How a prospective spouse is weighed, in order:
 - **Status:** {hh_status}
 - **Target / Launch Year:** {hh_launch}
 - **Notes:** {hh_notes or "Sovereign household branch federated with the Mother-House trunk."}
+
+Use [What we choose for our home](OUR-HOME.md) to decide what to keep from each side and what to begin together. The household writes this page when it is ready.
 
 ## Sovereignty & Mission-Command Rule
 This folder belongs 100% to **{hh_couple}**. The Mother-House provides shared memory, hospitality, and pull-based reserves, never oversight or household micromanagement.
@@ -3391,7 +3490,7 @@ Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, pho
         f"""# {family_name} — Annual 3rd-Gen Drift Audit & Collapse Ledger
 
 ## Annual 3rd-Gen Drift Audit ({drift_audit.get('year', chronicle_year)})
-Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% of multi-generational transitions fail from trust/communication breakdown, 25% from unprepared heirs, and 15% from missing shared mission. Run this audit once a year:
+Open [What we want to pass on](family_practices.md) together. Ask the youngest person who led a practice what they would change. Put their own words in the House Book with permission. Check the [steward handoff log](../STEWARD-HANDOFF.md) for anything another person could not find or open.
 
 1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
 2. **One Hollow Ritual Cut This Year:** {drift_audit.get('ritual_to_cut', 'TBD')}
@@ -3519,6 +3618,9 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         f"- **Next Year Focus:** {drift_audit.get('next_year_focus', 'TBD')}",
         f"- **{V7_DRIFT_QUESTION}** {get_drift_authority_answer(data)}",
     ])
+    chron_lines.extend(["", f"## {family_practices.REVIEW_TITLE}", ""])
+    for label, text in family_practices.annual_notes(data, as_of, chronicle_year):
+        chron_lines.append(f"- **{label}** — {text}")
     beyond_md = get_beyond_household(data)
     chron_lines.extend([
         "",
@@ -3801,7 +3903,6 @@ Favor what equips the next household to build and serve over passive wealth. The
     # 5. Lineage folder
     shutil.copy2(core_outputs["workbook_xlsx"], lineage_dir / Path(core_outputs["workbook_xlsx"]).name)
     shutil.copy2(core_outputs["calendar_ics"], lineage_dir / Path(core_outputs["calendar_ics"]).name)
-    shutil.copy2(core_outputs["summary_json"], lineage_dir / Path(core_outputs["summary_json"]).name)
     (lineage_dir / "family_data.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     vg_path = lineage_dir / "verification_guardrails.md"
@@ -3820,6 +3921,8 @@ Favor what equips the next household to build and serve over passive wealth. The
     return {
         "archive_dir": str(archive_dir),
         "readme_next_steward": str(readme_path),
+        "steward_handoff_md": str(handoff_path),
+        "family_practices_md": str(practice_path),
         "charter_md": str(charter_md_dest),
         "charter_docx": str(charter_docx_dest),
         "rites_playbook_md": str(rites_md),
@@ -3918,6 +4021,7 @@ def build_summary(
             "allied_households": len(data.get("allied_households") or []),
             "patrimony_holdings": len(holdings),
             "formation_support_entries": len(support),
+            "family_practices": family_practices.summary(data, as_of),
         },
         "culture_summary": {
             "pillars_defined": len(data["pillars"]),
@@ -3991,10 +4095,16 @@ def main() -> int:
     if as_of is None:
         parser.error(f"Invalid --as-of date: {args.as_of}")
 
+    for path in (args.gedcom, args.family_json, args.family_csv):
+        if path is not None and not path.is_file():
+            parser.error(f"Input file not found: {path}")
+    try:
+        data = merge_family_data(args.family_name, args.gedcom, args.family_json, args.family_csv)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+
     args.outdir.mkdir(parents=True, exist_ok=True)
     slug = slugify(args.family_name)
-
-    data = merge_family_data(args.family_name, args.gedcom, args.family_json, args.family_csv)
 
     xlsx_path = args.outdir / f"{slug}_family_steward.xlsx"
     docx_path = args.outdir / f"{slug}_family_charter_and_stories.docx"
@@ -4002,11 +4112,14 @@ def main() -> int:
     ics_path = args.outdir / f"{slug}_family_heritage.ics"
     summary_path = args.outdir / f"{slug}_summary.json"
 
+    practice_path = args.outdir / f"{slug}_family_practices.md"
+    practice_path.write_text(family_practices.worksheet(data, as_of, get_forward_plan(data)), encoding="utf-8")
     build_workbook(data, xlsx_path, as_of)
     build_charter_and_stories(data, docx_path, md_path, as_of)
     ics_count = build_ics_calendar(data, ics_path, as_of)
 
     outputs = {
+        "family_practices_md": str(practice_path),
         "workbook_xlsx": str(xlsx_path),
         "charter_docx": str(docx_path),
         "charter_md": str(md_path),
@@ -4014,8 +4127,6 @@ def main() -> int:
         "summary_json": str(summary_path),
     }
     chronicle_year = args.chronicle_year if args.chronicle_year is not None else as_of.year
-    summary = build_summary(data, as_of, outputs, ics_count, summary_path)
-
     if args.export_archive is not None:
         archive_target = (
             args.outdir / f"{slug}_archive"
@@ -4032,14 +4143,21 @@ def main() -> int:
         )
         outputs["archive_dir"] = archive_outputs["archive_dir"]
         outputs["archive_files"] = archive_outputs
-        summary = build_summary(data, as_of, outputs, ics_count, summary_path)
-        # The archived copy lives in <archive>/lineage/, so its paths are relative to that folder.
-        build_summary(
-            data, as_of, outputs, ics_count,
-            archive_target / "lineage" / summary_path.name,
-            base_dir=archive_target / "lineage",
-        )
+        # A copy of the archive must work after it leaves the original output folder.
+        lineage_dir = archive_target / "lineage"
+        archive_summary_path = lineage_dir / summary_path.name
+        portable_outputs = {
+            **outputs,
+            "family_practices_md": archive_outputs["family_practices_md"],
+            "charter_md": archive_outputs["charter_md"],
+            "charter_docx": archive_outputs["charter_docx"],
+            "workbook_xlsx": str(lineage_dir / xlsx_path.name),
+            "calendar_ics": str(lineage_dir / ics_path.name),
+            "summary_json": str(archive_summary_path),
+        }
+        build_summary(data, as_of, portable_outputs, ics_count, archive_summary_path)
 
+    summary = build_summary(data, as_of, outputs, ics_count, summary_path)
     print(json.dumps(summary, indent=2))
     return 0
 

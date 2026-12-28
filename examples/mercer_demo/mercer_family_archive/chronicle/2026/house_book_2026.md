@@ -21,6 +21,12 @@
 - **Next Year Focus:** Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls.
 - **Where this year did comfort, status, or capability overrule the family's highest standard?** (Answer together at the annual Drift Audit.)
 
+## What we passed on
+
+- **2026-05-18 · Adapt · Help a neighbor plant a kitchen garden.** — Clara chose the seeds before we asked. Our neighbor wanted basil for soup, so we took the beans home.  Next time — Clara will ask the neighbor first and let Owen lead the planting.
+- **2026-11-29 · Keep · Host one cousin at the family table.** — Owen asked who taught us to cook. A cousin brought out a handwritten recipe and asked to host next time.  Next time — Ask the cousin to pick a recipe and invite someone who remembers making it.
+- **For the next household** — What should we keep, adapt or retire? What help would you welcome from us?
+
 ## Beyond the Household (Local & Private)
 *Local and private. Keep this section inside the household archive and do not publish it.*
 - **Church, Civic Body, or Service Commitment:** (Name the church, civic body, or service commitment this household belongs to.)

@@ -45,3 +45,7 @@ When a vetted ancestor is used in the guide `rituals/what_our_history_gives_the_
 
 ## End by Feeding the History Guide (v15)
 When a vetting pass finishes, feed the vetted ancestors into `rituals/what_our_history_gives_the_next_generation.md`. Draft candidate lessons and practices grounded only in the vetted record, keep each grade unchanged, and present the drafts for the family to confirm or edit. Leave unconfirmed items marked as drafts or as open prompts.
+
+## Give the next steward a turn
+
+Choose one source the family is willing to share. Invite the next keeper to find it independently, name one fact it supports and identify one claim still based on memory. If the family uses it in a practice, put both the source and its limits in `family_practices[].origin`. When a record changes a conclusion, help the family correct the active guide and practice together. Keep a dated correction alongside earlier sealed volumes.

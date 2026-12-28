@@ -512,7 +512,7 @@
       "generation_label": "Gen 4 \u2014 Great-Grandfather",
       "evidence_grade": "Proven",
       "pillar": "Service",
-      "story": "Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.",
+      "story": "Arthur Mercer was born in Columbus in 1894 and worked as a machinist in Dayton. Walter remembered him opening his workshop before dawn in the 1936 freeze to help neighbors repair their pipes. That part comes from a family recollection.",
       "verified_facts": "Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971.",
       "citation": "1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.",
       "family_lore": "The 1936 winter-freeze pipe story comes from Walter Mercer's oral recollections recorded in 1998 \u2014 treasured tradition, not yet corroborated by a local newspaper clipping.",
@@ -527,7 +527,7 @@
       "generation_label": "Gen 3 \u2014 Grandfather",
       "evidence_grade": "Proven",
       "pillar": "Service",
-      "story": "At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.",
+      "story": "A 1944 muster roll lists Walter Mercer as a Navy radioman. The cousins also tell a story about his hardware store, where a child with a broken bicycle would learn to fix the chain. The store story is family lore.",
       "verified_facts": "Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH.",
       "citation": "1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).",
       "family_lore": "Cousins recall Walter keeping a jar of spare bike bolts under the front counter specifically for neighborhood kids.",
@@ -598,7 +598,10 @@
       "name": "Owen Mercer",
       "birth_year": 2019,
       "stage": "early_childhood",
-      "notes": "Entering Age 7 First Responsibility milestone."
+      "notes": "Took charge of a household task at seven.",
+      "completed_rites": {
+        "7": "Owen packed the garden kit and checked it back in after service day."
+      }
     }
   ],
   "collapse_ledger": [
@@ -765,7 +768,7 @@
         },
         {
           "pillar": "Service",
-          "history_shows": "Arthur Mercer helped neighbors in the 1936 freeze and served as a volunteer fire captain. Walter Mercer served as a Navy radioman and later taught neighborhood children to fix a bicycle chain. Military service is part of Walter's story; it is not required of anyone.",
+          "history_shows": "Walter\u2019s Navy service is documented. The stories about Arthur helping neighbors during the freeze and Walter teaching bicycle repair are family lore.",
           "carry_forward": "Build things that last and show up first when a neighbor needs a hand.",
           "next_step": "At the Spring Family Service Day, do one hands-on act of service together."
         },
@@ -791,5 +794,59 @@
     "young_adult_live_for": "(Open prompt: the young person answers in their own words.)",
     "young_adult_die_for": "(Open prompt: the young person answers in their own words.)",
     "renewal": "Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it."
-  }
+  },
+  "family_practices": [
+    {
+      "pillar": "Service",
+      "origin": "Walter said Arthur opened his workshop before dawn to fix pipes for neighbors in 1936. This is family lore. The records establish Arthur\u2019s work as a machinist.",
+      "standard": "Notice a need, ask first and leave someone else able to help.",
+      "practice": "Help a neighbor plant a kitchen garden.",
+      "occasion": "Spring Family Service Day",
+      "mentor": "Thomas",
+      "learner": "Clara",
+      "teach_back": "Clara asks what the neighbor wants to grow, then shows Owen how to sow a row and lets him finish it.",
+      "household": "In a home without a yard, share herbs from a windowsill. Ask the other side of the family what they grow or cook.",
+      "review_at": "Supper after Service Day",
+      "reviews": [
+        {
+          "date": "2026-05-18",
+          "observed": "Clara chose the seeds before we asked. Our neighbor wanted basil for soup, so we took the beans home.",
+          "decision": "Adapt",
+          "next_step": "Clara will ask the neighbor first and let Owen lead the planting."
+        }
+      ]
+    },
+    {
+      "pillar": "Family",
+      "origin": "At the 2026 branch picnic we recorded two elders telling family stories. The picnic is in our House Book.",
+      "standard": "Make room for cousins from every branch to know one another.",
+      "practice": "Host one cousin at the family table.",
+      "occasion": "Sunday supper, in person or by phone",
+      "mentor": "Hannah",
+      "learner": "Owen",
+      "teach_back": "Owen picks a question, introduces the guest and invites a cousin to host next time.",
+      "household": "Each new household brings a dish or a story from its own family. The hosts decide which stories may be saved.",
+      "review_at": "Annual Charter Reading",
+      "reviews": [
+        {
+          "date": "2026-11-29",
+          "observed": "Owen asked who taught us to cook. A cousin brought out a handwritten recipe and asked to host next time.",
+          "decision": "Keep",
+          "next_step": "Ask the cousin to pick a recipe and invite someone who remembers making it."
+        }
+      ]
+    },
+    {
+      "pillar": "Intellectual",
+      "origin": "The 1944 muster roll supports Walter\u2019s Navy service. The bicycle repair story is an oral tradition.",
+      "standard": "Let the next steward check our work and correct us.",
+      "practice": "Find one family story and the record behind it.",
+      "occasion": "Forebears & Stories Evening",
+      "mentor": "Hannah",
+      "learner": "A volunteer from the next generation",
+      "teach_back": "Find Walter in the archive without help. Show a cousin which part of his story the source supports and label the rest as family lore.",
+      "household": "Keep a copy that opens without the older steward\u2019s account. Add a story from the other side with permission.",
+      "review_at": "House Book sealing"
+    }
+  ]
 }

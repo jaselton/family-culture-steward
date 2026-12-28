@@ -4,6 +4,12 @@
 
 Welcome. If you are opening this folder ten, thirty, or a hundred years from now, it was built so you do not need any proprietary app, subscription, or cloud login to read, verify, or carry forward our family's story and standards.
 
+## Start at the next family meal
+
+Open [What we want to pass on](rituals/family_practices.md). Invite someone younger to lead one small part. At your next gathering, ask what they would keep or change. Save a dated note for the [House Book](chronicle/2026/house_book_2026.md). Use the [steward handoff log](STEWARD-HANDOFF.md) to check that someone else can open a backup, find a source and add their own account.
+
+The handoff log and each household’s `OUR-HOME.md` are yours to edit. Other generated pages and workbooks are replaced on export. Keep your source JSON and sealed years backed up separately.
+
 ## How This 3-Layer Archive Is Organized
 1. **Layer 1 — `charter/` (Living Constitution):** Our one-page printable Family Charter (`.md` and `.docx`). Edit rarely, only by shared stewardship consensus.
 2. **Layer 2 — `rituals/` (Repeatable Playbooks):** Plain-text guides for our Rites of Passage & Age-Indexed Pace Checks, the Alliance-House & Marriage Formation Playbook (`alliance_house_and_marriage_formation.md`, legacy model: `blended`), the Annual 3rd-Gen Drift Audit & Collapse Ledger, the Emory "Do You Know?" 20-Question Narrative Guide, and the Annual Co-Steward Retreat Agenda.
