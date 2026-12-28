@@ -1,23 +1,25 @@
 ---
 name: heritage-cousin-network
-description: Keeps the extended family a living community that carries the family legacy forward, so cousins stay connected rather than strangers who share a surname. Invokes the Family Culture & Heritage Engine to produce the live-formula 8-tab .xlsx Family Steward Workbook (including the Cousin & Kin Network), .ics heritage calendar, quarterly family digest draft, and reunion planner.
+description: "Keeps the extended family a living community that carries the family legacy forward, so cousins stay connected rather than strangers who share a surname. Invokes the Family Culture & Heritage Engine to produce the live-formula 8-tab .xlsx Family Steward Workbook (including the Cousin & Kin Network), .ics heritage calendar, quarterly family digest draft, and reunion planner."
 ---
 
 # Heritage Cousin & Kin Network
 
 Use this skill when the user wants to map extended relatives, track outreach cadences, generate their live-formula Family Steward workbook, export an Apple/Google `.ics` heritage calendar, draft a quarterly family digest, or plan a family reunion.
 
+## A community for the next generation
+
+Ask which family, neighbor, church, school or trade group would welcome a shared project. Invite a willing household to host, a mentor to teach and a younger person to make one decision, such as arranging the next visit. A supper or repair day can help young adults build friendships and meet people who share their commitments. Respect their choices about relationships and marriage. Ask the people served what changed. Keep their feedback private and draft invitations only on request. Use section 17 of `heritage-legacy-architecture` to record the handoff.
+
 ## Why This Matters
 Extended families drift apart by default when contact relies on chance. A lightweight rhythm—branch directory, realistic outreach cadences (60–120 days), a shared heritage calendar, and a crisp quarterly digest—keeps cousins connected across cities and generations.
 
 ## Running the Family Culture & Heritage Engine
-Invoke the clean-room engine to generate or refresh the family materials:
+When requested and available, run from the project root. Use `--family-csv` for a kin directory or `--gedcom` for genealogy.
 ```bash
-python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
+python3 engine/family_culture_engine.py \
   --family-name "<Family Name>" \
-  [--gedcom "<path/to/tree.ged>"] \
-  [--family-json "<path/to/family.json>"] \
-  [--family-csv "<path/to/kin.csv>"] \
+  --family-json "<path/to/family.json>" \
   --outdir "<output_dir>"
 ```
 

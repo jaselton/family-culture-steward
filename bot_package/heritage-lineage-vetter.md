@@ -1,6 +1,6 @@
 ---
 name: heritage-lineage-vetter
-description: Supporting step for the family legacy: evidence-first lineage vetting that makes the lessons and examples passed to future generations trustworthy. Audits a GEDCOM or family line one generation at a time against primary sources, grades every link (Proven, Probable, Unverified, Disproved), prevents hallucinated ancestors, and drafts archive or county-clerk record requests.
+description: "Supporting step for the family legacy: evidence-first lineage vetting that makes the lessons and examples passed to future generations trustworthy. Audits a GEDCOM or family line one generation at a time against primary sources, grades every link (Proven, Probable, Unverified, Disproved), prevents hallucinated ancestors, and drafts archive or county-clerk record requests."
 ---
 
 # Heritage Lineage Vetter
@@ -38,7 +38,7 @@ When a key link needs an offline record (original birth/death certificate, proba
 - **Never send the request automatically.** Present the complete draft for the user to review and send themselves.
 
 ## Updating the Family Workbook
-After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.
+After vetting a batch of ancestors, update the `lineage` entries in the family JSON and re-run `engine/family_culture_engine.py` so the **Lineage Evidence Ledger** and **Family Dashboard** verification metrics update automatically.
 
 ## Lessons Inherit the Grade (v9)
 When a vetted ancestor is used in the guide `rituals/what_our_history_gives_the_next_generation.md`, carry over that link's grade unchanged and add an evidence note where the person is proven but the descent is not. A lesson never makes a link stronger than its evidence.
@@ -49,3 +49,5 @@ When a vetting pass finishes, feed the vetted ancestors into `rituals/what_our_h
 ## Give the next steward a turn
 
 Choose one source the family is willing to share. Invite the next keeper to find it independently, name one fact it supports and identify one claim still based on memory. If the family uses it in a practice, put both the source and its limits in `family_practices[].origin`. When a record changes a conclusion, help the family correct the active guide and practice together. Keep a dated correction alongside earlier sealed volumes.
+
+For the *Leaving a Legacy* companion, separate three claims explicitly. What do records show? What responsibility does the family choose today? What did the next steward actually do? For example, a record of keeping two apprentices in a crisis cannot establish that later generations ran a workshop. Label that proposal as an imagined continuation until the family supplies a dated account.

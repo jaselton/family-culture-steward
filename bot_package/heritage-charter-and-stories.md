@@ -1,11 +1,15 @@
 ---
 name: heritage-charter-and-stories
-description: Co-writes a frameable one-page Family Charter with co-steward authorship that records what the family stands for and hands it to the next generation, defines age-tiered family traditions and rites of passage, enforces the oscillating narrative and Family Toast Standard, and turns verified ancestors into vivid dinner-table lessons tied to calendar anniversaries.
+description: "Co-writes a frameable one-page Family Charter with co-steward authorship that records what the family stands for and hands it to the next generation, defines age-tiered family traditions and rites of passage, enforces the oscillating narrative and Family Toast Standard, and turns verified ancestors into vivid dinner-table lessons tied to calendar anniversaries."
 ---
 
 # Heritage Charter & Living Ancestor Stories
 
 Use this skill when the user wants to draft or refine their **Family Charter**, define **age-tiered traditions and milestones**, or turn genealogy records and old letters into **living dinner-table stories** that give the next generation guidance and practical help. The family's history is the source material; the legacy it informs is the goal.
+
+## A mission that can guide a hard choice
+
+Ask what good should still exist in three generations. Look for a choice the family remembers making under pressure. Distinguish the evidence, the lesson the family draws and the duty it freely chooses today. Invite each co-steward to name one contribution and a decision they are willing to entrust. Use agreed wording for `mission`. Develop one six-line draft with section 17 of `heritage-legacy-architecture`. Preserve the original story if a later household chooses another practice.
 
 ## Part 1: Co-Writing the One-Page Family Charter
 A great Family Charter fits on **one clean, frameable page** that kids actually read and hear at the dinner table—not a corporate mission statement full of buzzwords.
@@ -45,7 +49,7 @@ When drafting an ancestor story from a GEDCOM entry, census record, letter, or o
   - Any oral tradition, family legend, or uncorroborated story MUST be labeled clearly under **Family Lore (Unverified Tradition)**.
 
 ## Packaging Deliverables
-Save the updated pillars, stories, and guardrails into the family's JSON file and re-run `/workspace/family-culture-steward/engine/family_culture_engine.py` (with `--export-archive` when updating the 100-year archive).
+Save the updated pillars, stories, and guardrails into the family's JSON file and re-run `engine/family_culture_engine.py` (with `--export-archive` when updating the 100-year archive).
 
 ## What Our History Gives the Next Generation (standard part of the build)
 The ancestor stories in the Charter & Story Book feed the archive guide `rituals/what_our_history_gives_the_next_generation.md`, a standard part of every build, which pairs each verified ancestor or recorded hard season with a lesson, a practice to carry on, the life stage where it helps, and a question or resource for a child or grandchild. Include this guide in every build. Draft candidate lessons and practices grounded only in the record and present them for the family to confirm or edit. Mark unconfirmed lessons as drafts, or leave them as open prompts. Keep each story's evidence grade with its lesson, and never upgrade a grade.

@@ -1,19 +1,31 @@
 # Family Culture & Heritage Steward
 
-**What do you hope your grandchildren will still do when you’re no longer there to remind them?**
+*Build a family worthy of inheritance.*
 
-Start with one family story, a lesson from a hard year, or a tradition you wish you’d had. Choose something to do together, give someone younger a real part, then let them lead. When they form a household of their own, they decide what to keep, change or begin.
+A practical companion for families seeking to cultivate faith, character, productive enterprise, enduring relationships and responsible stewardship across generations.
+
+**What good should still exist in three generations because your family took responsibility for it?**
+
+Start with one story, a difficult choice or a need you see today. Choose work you can do together. Give someone younger a decision they can make, then listen to what they learned. Each new household can carry the responsibility in its own way.
+
+## Reading Johann Kurtz’s *Leaving a Legacy*?
+
+Use the [independent reading companion](docs/leaving-a-legacy.md) at your next meal. Choose one of four conversations about charity, forming children, caring for an inheritance or transferring authority. The exercises are original to this project and unaffiliated with the author. No book, property or family tree is required.
+
+In the [offline planner](start.html), expand the reading conversation under **Purpose** and choose **See the Mercer workshop**. In this fictional exercise the family kept two apprentices during a crisis. Years later an apprentice chooses a repair and teaches a neighbor, who fixes a second tire unaided. The owner still organizes the event. **Who should arrange the next one?**
+
+[Read the six annual questions](docs/leaving-a-legacy.md#six-questions-for-the-house-book) · [Prepare a Grok template update](docs/grok-template.md) · [Explore the five skills](bot_package/)
 
 ## Try it at your next family meal
 
 1. **[Get the offline planner](start.html)**. On GitHub, choose **Download raw file** and open the saved `start.html` in your browser. No installation, account or family tree is needed.
-2. Choose **See an example** to meet the fictional Mercers, or start with your own memory. Pick a small job and someone who wants to learn it.
+2. Choose **See an example** for the fictional Mercer garden or start with your own memory. In **Work**, enter a small job. In **Handoff**, offer a willing learner a decision and open **Read our draft aloud**.
 3. **Print this page** makes a keepsake for the selected practice. **Save plan** downloads all your practices in one JSON file. Keep that file private. The planner has no autosave.
 4. After you try it, choose **Open a plan** and add a dated note under **Review**. Ask the learner what they would keep, adapt or retire. Save the updated copy.
 
 [See a finished plan](examples/mercer_demo/mercer_family_family_practices.md) · [Read the Annual House Book](examples/mercer_demo/mercer_family_archive/chronicle/2026/house_book_2026.md) · [Use the Grok Bot template](https://x.ai/bot/LTDM5Tl6XYOYa-Wa5clZm) · [Run the Python engine](#build-the-full-archive)
 
-[![The offline family planner showing Clara teaching Owen to plant a kitchen garden, with a printable keepsake beside it](docs/images/planner.png)](start.html)
+[![The offline family planner and the Mercer workshop keepsake showing the apprentice’s decision and the neighbor’s result](docs/images/planner.png)](start.html)
 
 ## How a tradition changes hands
 
@@ -33,7 +45,7 @@ Years later, Clara brings bean seeds to a neighbor who wants basil for soup. **A
 The free Python engine works locally. Start with the planner’s JSON, family notes in structured JSON, a GEDCOM export or a CSV of living kin. The [five bot skills](bot_package/) are optional.
 
 - **[Charter and Story Book](examples/mercer_demo/mercer_family_family_charter_and_stories.md)** in Word and Markdown. Set your order of authority and shared standards. The default pillars are Faith, Family, Service, Intellectual and Physical. Families can rename or replace them.
-- **[Family Steward Workbook](examples/mercer_demo/mercer_family_family_steward.xlsx)** with eight tabs covering the dashboard, standards and practices, rites of passage, patrimony and household planning, calendar, kin, lineage evidence and privacy. A passed birthday prompts a review. A completion note records a rite.
+- **[Family Steward Workbook](examples/mercer_demo/mercer_family_family_steward.xlsx)** with eight tabs covering the dashboard, standards and practices, rites of passage, patrimony and household planning, calendar, kin, lineage evidence and privacy. A birthday prompts a review. A completion note records a rite. The dashboard separates plan setup from the last independent decision anyone reported. Section D of the patrimony ledger connects a responsibility to its resources and the person learning to care for them.
 - **[History guide](examples/mercer_demo/mercer_family_archive/rituals/what_our_history_gives_the_next_generation.md)** with life-stage lessons and a forward plan. Keep documented facts, family lore and proposed lessons distinct.
 - **[Portable archive](examples/mercer_demo/mercer_family_archive/README-FOR-THE-NEXT-STEWARD.md)** with a yearly House Book, household pages, a handoff log, co-stewardship guides, a record of setbacks and an annual review. Supports blended, daughter-line and patrilineal families.
 - **Calendar and summary** in iCalendar and JSON. Practice notes stay out of the calendar.
@@ -78,7 +90,7 @@ For your family, replace the name and point to the JSON you saved in the planner
   --outdir output/our_family --export-archive
 ```
 
-Start with `output/our_family/our_family_family_practices.md`. The planner captures practices. The larger engine supplies starter text for missing charter fields. Review those defaults before adopting them. The [input guide](docs/family-plan.md) explains how to add existing records, change the pillars, record completed rites and preserve your work over time.
+Start with `output/our_family/our_family_family_practices.md`. The planner captures practices and an optional shared mission. The larger engine supplies starter text for missing charter fields. Review those defaults before adopting them. The [input guide](docs/family-plan.md) explains how to add existing records, change the pillars, record completed rites and preserve your work over time.
 
 ## Privacy and preservation
 
@@ -87,6 +99,10 @@ The planner and Python engine run on your device. A hosted bot receives what you
 The saved plan includes **all fields in the input file**, even those the planner does not display. The archive includes a full copy of your merged data. Share only a reviewed extract, especially when living relatives, private reflections or locations of documents are involved.
 
 Back up the source JSON and any handwritten edits before exporting again. Rebuilding the same year replaces generated files, including the workbook and that year’s House Book. The engine preserves existing `STEWARD-HANDOFF.md` and `OUR-HOME.md` pages. Keep sealed years in separate backups.
+
+## Rebuild the bot template
+
+Run `python3 tools/export_grok.py` from a Git checkout to create a single text packet and a ZIP in `output/grok/`. It reads committed sources only and never contacts Grok. [Review the field mapping and test prompts](docs/grok-template.md) before publishing.
 
 ## Development
 

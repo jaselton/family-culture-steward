@@ -1,6 +1,6 @@
 ---
 name: heritage-legacy-architecture
-description: "Build a living family legacy through shared practices, formation of new households, age-tiered rites, co-stewardship, an Annual House Book and a portable archive that another person can take over."
+description: "Guide the independent Leaving a Legacy reading companion, family enterprise, formation, practical charity and the transfer of real responsibility. Build a House Book and portable archive."
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
@@ -8,6 +8,8 @@ description: "Build a living family legacy through shared practices, formation o
 Use this skill when a user wants their family culture to **survive Generation 2 and Generation 3**—moving beyond a one-time starter pack into a repeatable, co-stewarded, platform-independent legacy system. Ancestry supplies the raw material: the recurring standards, lessons, and examples in the family's history become guidance and practical help for the next generation, and lineage vetting keeps that material trustworthy.
 
 ## Start with one handoff
+
+For the book companion, enterprise or a specific transfer of responsibility, use **section 17**.
 
 For a family starting small, go directly to **section 16**. Ask who could teach a practice if its usual leader were away. Use the answer to decide what to work on first. Offer the remaining modules as the family needs them.
 
@@ -39,15 +41,14 @@ Add children (`children: [{ name, birth_year, stage, notes }]`) to generate the 
 Use the generated `rituals/do_you_know_20_questions.md` guide at the dinner table or on road trips. Never treat it as a pop quiz—the **ongoing process of telling real stories** is what drives resilience.
 
 ## 5. Exporting the 3-Layer 100-Year Portable Archive & Annual House Book
-Run the engine with `--export-archive` and `--chronicle-year`:
+When requested and available, run from the project root. Add `--gedcom` only for a provided file.
 ```bash
-python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
+python3 engine/family_culture_engine.py \
   --family-name "<Family Name>" \
   --family-json "<path/to/family.json>" \
-  [--gedcom "<path/to/tree.ged>"] \
   --outdir "<output_dir>" \
   --export-archive \
-  --chronicle-year 2026
+  --chronicle-year "<year>"
 ```
 This writes a platform-independent folder (`README-FOR-THE-NEXT-STEWARD.md`, `charter/`, `rituals/`, `chronicle/YYYY/house_book_YYYY.docx`, and `lineage/`) built for the **3-2-1 backup standard** (3 copies, 2 media, 1 printed & bound physical copy per year).
 
@@ -69,7 +70,7 @@ For families operating under `legacy_model: "alliance_house"` (e.g., all-daughte
 
 
 ## 8. Patrimony, Stewardship & Living Household Modules (v6)
-- **Tab 8 — Patrimony & Household Ledger (Planning Tool Only, Not Legal/Tax Advice):**
+- **Tab 4 — Patrimony & Household Ledger (Planning Tool Only, Not Legal/Tax Advice):**
   - **Patrimony vs. Liquid-Cash Audit:** Tracks productive/durable assets (Mother-House hospitality anchor, family enterprise, real assets) alongside strategic reserves and liquid cash, leaving all monetary cells blank by default until co-stewards fill them privately with their attorney/CPA.
   - **Zero-Strings Reconciliation Protocol:** Resolves the tension between rewarding stewardship and avoiding in-law control via three explicit up-front modes: (1) *Clean Gift* (purpose decided privately up front, zero strings/veto afterward), (2) *Arm's-Length Deal* (written terms separating business accountability from family affection), and (3) *Shared Mother-House Patrimony* (Mother-House owns & hosts outright).
 - **Living Household Archive Modules:** Automatically exports `rituals/patrimony_and_stewardship_guide.md`, `rituals/family_prayer_and_gratitude_ledger.md`, `rituals/reading_canon_by_age.md`, `rituals/co_steward_10min_review.md`, `chronicle/<year>/letters/sealed_letters_prompts_<year>.md`, and `chronicle/<year>/courtship_interview_guide.md`.
@@ -179,3 +180,28 @@ Use an optional top-level `family_practices` array in the existing family JSON. 
 - The engine prints the year’s notes under **What we passed on** in both House Books. Private reflections stay out of calendar invitations and cousin digests. The workbook shows the current plan below the pillars on **Family Standards & Traditions**.
 - A target birthday prompts a conversation. The family can record a completed rite in the child’s `completed_rites` object, for example `{"7": "Packed the garden kit and checked the tools back in."}`. Use the milestone age as the key only when the family confirms completion. A practice review alone never completes a rite.
 - Invite each household to use its own `OUR-HOME.md`. Use `STEWARD-HANDOFF.md` with the next keeper to test a backup and write down what needs fixing. These pages are created once per location. Preserve their contents and protect sealed volumes. Never claim the handoff succeeded until the family tries it.
+
+## 17. Independent companion to Johann Kurtz’s *Leaving a Legacy*
+
+These are original exercises for readers. Attribute the book to Kurtz, distinguish the family’s answers from his views and avoid any claim of affiliation. The [reading guide](https://github.com/jaselton/family-culture-steward/blob/main/docs/leaving-a-legacy.md) links to his interviews. No book or genealogy is required to do the work.
+
+Choose one conversation and ask one question at a time. Use the family’s faith and vocation as they describe them. For a Christian family, invite them to name how love of God and neighbor shapes a specific choice. A family with no history to draw on can start by returning a kindness it received.
+
+1. **Giving Is Not Charity** — Who would miss you if your family stopped showing up? Invite a real person, parish, school or local institution to say what would help. Choose a recurring responsibility the family can sustain. Avoid publishing names or needs.
+2. **Raising Children Worthy of Empires** — What useful work can a willing young person learn, lead and teach? Fit the task to capacity. Let a child welcome a guest, a teen plan a session or a young adult maintain a partnership. Invite friendships and mentors through meals, shared projects, worship and service. Let adults make their own choices about vocation, marriage and a new home.
+3. **A Thousand Year Estate** — What will the family build, earn, repair or maintain? A kitchen, skill, library, trade, business or plot of land can serve a purpose. Ask who tends it, what it costs in time, and who benefits. Give each co-steward a voice in earning, care, education, hospitality and faith. Ask what the duty would look like if the asset disappeared. Include a way for the next generation to create something productive of its own.
+4. **How They Take Power** — Which decision will an older steward stop making? Agree on the scope, when to ask for help and what happens if the learner declines. Try one complete cycle, then let the learner teach another person. Give each new household freedom to blend traditions from both sides and choose its own form of service.
+
+### A draft for the next meal
+
+Offer six short lines first. Use the family’s words for the responsibility, people served, resource, willing learner, independent choice being offered and observable sign of help. Mark gaps as open. If helpful, offer this sentence to complete together.
+
+> Because we believe _____, we will use _____ to serve _____. This year _____ will decide _____. We will know it helped when _____.
+
+With agreement, put the shared purpose in the top-level `mission`. Add one practice using section 16. Optional text fields are `duty`, `serves`, `resource`, `stewards`, `entrusted_decision`, `limits` and `sign_of_help`. A unique `practice_id` follows the work across the workbook and House Book. Link `holding_id` only to an actual ID in `patrimony_ledger.holdings`. Use a text `rite_age` from 7, 12, 16, 18, 21, 25 or 30 for a related milestone. Never certify completion from a link.
+
+On return, add the dated note described in section 16. In `independent_decision` record only an actual choice, including who made it. If none occurred, leave that field empty and describe the attempt in `observed`. Record the effect on the recipient in `benefit`, what still depended on the mentor in `still_with_mentor`, and what survives a change or retirement in `duty_next`. The next proposed decision goes in `next_step`. Keep old notes intact.
+
+### Annual family review
+
+Use the year’s evidence. Ask one at a time and give the learner the first word. What have we inherited? What have we built? Who benefits? Who is being formed? What have we entrusted? What survives our absence? Close by asking each household to offer, adapt or decline one responsibility. Leave untested decisions open. A populated calendar shows setup only.

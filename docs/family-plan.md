@@ -36,6 +36,47 @@ Only `practice` is required inside a practice. All other text fields may be omit
 
 **Opening an existing family file** preserves unrelated fields. Save a copy before making changes and keep the newest download. Open a source plan, not a generated summary. The planner edits the practice’s pillar label without rewriting the charter. To change the charter itself, edit `pillars` in the JSON. The [Mercer fixture](../tests/fixtures/mercer_family.json) shows the full format. The [Oakridge fixture](../tests/fixtures/oakridge_starter.json) is a smaller example.
 
+## The optional legacy companion
+
+Use the [reading guide](leaving-a-legacy.md) or begin with an ordinary practice. Enter a shared `mission` in **Purpose** to update the Charter across all practices. The existing `standard` can express the faith or conviction behind an individual choice. All the added practice and review fields are optional strings.
+
+```json
+{
+  "mission": "We share useful work with our neighbors.",
+  "patrimony_ledger": {"holdings": [{"id": "SHOP", "name": "Workshop"}]},
+  "family_practices": [{
+    "practice_id": "bench",
+    "practice": "Host a repair lesson.",
+    "duty": "Keep a place for a beginner.",
+    "serves": "New learners at the parish.",
+    "resource": "A workbench and time to teach.",
+    "stewards": "One host invites learners. The other maintains the shop.",
+    "learner": "A returning apprentice",
+    "entrusted_decision": "Choose a repair to teach.",
+    "limits": "The owner supervises safety.",
+    "sign_of_help": "A learner repeats the repair unaided.",
+    "holding_id": "SHOP",
+    "rite_age": "16",
+    "reviews": [{
+      "date": "2026-11-07",
+      "decision": "Adapt",
+      "observed": "A neighbor learned to patch a tire.",
+      "independent_decision": "The apprentice chose the repair and led the lesson.",
+      "benefit": "The neighbor repaired a second tire alone.",
+      "still_with_mentor": "The owner invited everyone.",
+      "duty_next": "Another branch can teach mending.",
+      "next_step": "Offer the apprentice the next round of invitations."
+    }]
+  }]
+}
+```
+
+- Use a unique `practice_id` to recognize the same practice in the standards, rites, ledger and House Book. Keep it stable. Link a `holding_id` only to a unique explicit ID in `patrimony_ledger.holdings`. If you have no asset ledger, use the free-text `resource` alone. The planner shows existing holdings and leaves ownership and values alone.
+- A text `rite_age` links a practice to a suggested milestone below the rites table. This does not mark a child’s rite complete. The **Beyond the Household** section links the people served to practices reviewed in that volume.
+- Use `entrusted_decision` for the offer. Use `independent_decision` only for a decision that actually happened. Name the decision-maker in the note. If nobody acted independently, leave it blank and put the attempt in `observed`. Negative feedback and uncertainty belong in `benefit` too.
+- **Plan set up** checks for a calendar entry and a pillar. The succession section reports the latest independent choice through the export date and shows the latest review for that same practice. Its snapshot changes when you regenerate from JSON. The summary counts explicit decision notes, including historical ones, under `legacy_summary.independent_decisions_reported`. It does not measure readiness or assign a score.
+- Keep earlier notes. If the activity ends, choose **Retire** and use `duty_next` to capture what the household still wants to carry. The six annual questions in both House Books help each branch decide for itself.
+
 ## Recording a rite
 
 ```json
