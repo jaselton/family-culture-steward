@@ -21,7 +21,13 @@
     "legacy_model": "blended",
     "allied_households": 2,
     "patrimony_holdings": 0,
-    "formation_support_entries": 0
+    "formation_support_entries": 0,
+    "family_practices": {
+      "unreviewed": 1,
+      "keep": 1,
+      "adapt": 1,
+      "retire": 0
+    }
   },
   "culture_summary": {
     "pillars_defined": 5,
@@ -68,15 +74,18 @@
     "verification_rate": 0.2857
   },
   "outputs": {
-    "workbook_xlsx": "../../mercer_family_family_steward.xlsx",
-    "charter_docx": "../../mercer_family_family_charter_and_stories.docx",
-    "charter_md": "../../mercer_family_family_charter_and_stories.md",
-    "calendar_ics": "../../mercer_family_family_heritage.ics",
-    "summary_json": "../../mercer_family_summary.json",
+    "family_practices_md": "../rituals/family_practices.md",
+    "workbook_xlsx": "mercer_family_family_steward.xlsx",
+    "charter_docx": "../charter/mercer_family_family_charter.docx",
+    "charter_md": "../charter/mercer_family_family_charter.md",
+    "calendar_ics": "mercer_family_family_heritage.ics",
+    "summary_json": "mercer_family_summary.json",
     "archive_dir": "..",
     "archive_files": {
       "archive_dir": "..",
       "readme_next_steward": "../README-FOR-THE-NEXT-STEWARD.md",
+      "steward_handoff_md": "../STEWARD-HANDOFF.md",
+      "family_practices_md": "../rituals/family_practices.md",
       "charter_md": "../charter/mercer_family_family_charter.md",
       "charter_docx": "../charter/mercer_family_family_charter.docx",
       "rites_playbook_md": "../rituals/rites_of_passage_playbook.md",

@@ -11,7 +11,7 @@ Use this skill when the user wants to map extended relatives, track outreach cad
 Extended families drift apart by default when contact relies on chance. A lightweight rhythm—branch directory, realistic outreach cadences (60–120 days), a shared heritage calendar, and a crisp quarterly digest—keeps cousins connected across cities and generations.
 
 ## Running the Family Culture & Heritage Engine
-Invoke the clean-room engine to generate or refresh all four deliverables:
+Invoke the clean-room engine to generate or refresh the family materials:
 ```bash
 python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
   --family-name "<Family Name>" \
@@ -24,7 +24,7 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
 ### What the Engine Produces
 1. **`<slug>_family_steward.xlsx`** — 8-tab live-formula workbook:
    - `Family Dashboard`: Live cross-sheet KPIs, legacy sections first (order of authority, standards, rites, patrimony, kin), with lineage verification rate and generations covered below them as the supporting check.
-   - `Family Standards & Traditions`: Core pillars, weekly/annual practices, and age-tiered milestones.
+   - `Family Standards & Traditions`: Core pillars, weekly and annual practices, and a plan for the next person to lead.
    - `Rites & Pace Tracker`: Children's age-tiered rites and pace checks (Ages 7, 12, 16, 18, 21, 25, 30).
    - `Patrimony & Household Ledger`: Planning-only patrimony and formation-support ledger (not legal or tax advice).
    - `Annual Family Calendar`: Chronological birthdays, weddings, ancestor anniversaries, traditions, and reunions.
@@ -34,6 +34,12 @@ python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
 2. **`<slug>_family_charter_and_stories.docx` + `.md`** — Printable 1-page Family Charter, "On This Day" ancestor stories, Quarterly Digest template, and Reunion Planning Checklist.
 3. **`<slug>_family_heritage.ics`** — Valid RFC 5545 annual recurring calendar ready to import into Apple Calendar or Google Calendar.
 4. **`<slug>_summary.json`** — Machine-readable summary including the list of `overdue_contacts`.
+
+5. **`<slug>_family_practices.md`** — A private worksheet with the family’s plans and dated notes.
+
+## Share responsibility across branches
+
+At an existing meal, visit or reunion, invite one cousin to learn a job such as introducing an elder, hosting a long-distance call or checking a story against a record. Ask which cousin would like to lead next time. Let the hosts choose the shape of the gathering. With permission save the plan in `family_practices` using section 16 of `heritage-legacy-architecture`. Keep private observations, children’s notes and handoff details out of the digest. Only draft a public account in the wording the household approved.
 
 ## Quarterly Family Digest Workflow
 When drafting a quarterly digest to send to extended family:

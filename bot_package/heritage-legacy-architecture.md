@@ -1,19 +1,15 @@
 ---
 name: heritage-legacy-architecture
-description: The core legacy skill: turns what a family's ancestry shows into a living legacy that guides and helps future generations. Builds a durable 100-year multi-generational family operating system (v16 Patrimony, Stewardship & Living Household OS): Co-Steward Mode for spouses/partners, Age-Tiered Rites of Passage & Age-Indexed Pace Checks, Annual 3rd-Gen Drift Audit, Collapse Ledger (oscillating narrative), Emory "Do You Know?" 20-Question Audit, Annual House Book, and 3-Layer Portable Archive export.
+description: "Build a living family legacy through shared practices, formation of new households, age-tiered rites, co-stewardship, an Annual House Book and a portable archive that another person can take over."
 ---
 
 # Heritage Legacy Architecture (100-Year Operating System)
 
 Use this skill when a user wants their family culture to **survive Generation 2 and Generation 3**—moving beyond a one-time starter pack into a repeatable, co-stewarded, platform-independent legacy system. Ancestry supplies the raw material: the recurring standards, lessons, and examples in the family's history become guidance and practical help for the next generation, and lineage vetting keeps that material trustworthy.
 
-## Why Families Fracture vs. What Endures
-Empirical research on multi-generational families (Williams & Preisser's *Preparing Heirs*; James E. Hughes Jr.'s *Five Capitals*; Marshall Duke & Robyn Fivush's Emory Family Narratives Project) shows that intergenerational failure is rarely a tax or legal mistake:
-- **60%** fail from a **breakdown of trust and communication**.
-- **25%** fail from **unprepared heirs** (character, competence, and stewardship never trained).
-- **15%** fail from **lack of a shared mission**.
+## Start with one handoff
 
-Durable 100-year families counter these failure modes with eight concrete mechanisms:
+For a family starting small, go directly to **section 16**. Ask who could teach a practice if its usual leader were away. Use the answer to decide what to work on first. Offer the remaining modules as the family needs them.
 
 ## 1. Native Co-Steward Mode (Equal Partner Authorship)
 - Capture **both partners' voices and strengths** in `co_stewards` (`[{ name, role, voice_focus }]`) and place the shared covenant (`charter_anchor`) at the top of Page 1 of the Family Charter.
@@ -157,3 +153,29 @@ Recommend these five, in this order, as the starting set. A family may rename, c
 - **Service:** serving others, civic duty, and military service where a family has it. Military service is not required of every family.
 - **Intellectual:** reading, learning, and checking claims against primary sources.
 - **Physical:** physical grit, outdoor activity, and endurance.
+
+## 16. A practice the next generation can lead
+
+Start with one example the family recognizes. A new practice can also begin with a hard experience they want future generations to avoid. Keep the original evidence grade and label lore. Invite someone younger to try a real responsibility and give them freedom to change the method.
+
+| Stage | Example of a responsibility | What to ask afterward |
+| --- | --- | --- |
+| Young child | Set a place and welcome one guest alongside an adult. | What helped the guest feel at home? |
+| Older child | Choose a question for an elder, ask permission and write down the reply. | Which part did you hear firsthand? |
+| Teen | Plan a service project, ask what is needed and teach one task to a cousin. | What did you have to change when you listened? |
+| Adult forming a home | Bring one tradition from each side, agree on a new version and host it. | What help would you like, and where should we step back? |
+| Parent, grandparent or mentor | Give someone else the lead and take the smaller job they ask you to do. | Who could carry this on without our reminders? |
+| Next archive keeper | Open an approved backup independently and show another person how to find and check a story. | What could you recover, and what was missing? |
+
+Adapt the responsibility to the person’s capacity. Never presume marriage, children, a particular surname or the willingness to take on a role.
+
+### Save the plan
+
+Use an optional top-level `family_practices` array in the existing family JSON. Each entry needs `practice`. Use plain text for `pillar`, `origin` (source or memory with its evidence limits), `standard`, `occasion`, `mentor`, `learner`, `teach_back`, `household` and `review_at`. Tie it to the relevant pillar in the forward plan. Keep the first practice at an existing gathering. Preserve all other records.
+
+### Return after the family tries it
+
+- Ask what happened. With permission append to that practice’s `reviews` array. A note needs `date` in YYYY-MM-DD, `observed` in their own words and `decision` equal to `Keep`, `Adapt` or `Retire`. Add `next_step` when agreed. Leave untried plans without a review. Never infer a decision from silence.
+- The engine prints the year’s notes under **What we passed on** in both House Books. Private reflections stay out of calendar invitations and cousin digests. The workbook shows the current plan below the pillars on **Family Standards & Traditions**.
+- A target birthday prompts a conversation. The family can record a completed rite in the child’s `completed_rites` object, for example `{"7": "Packed the garden kit and checked the tools back in."}`. Use the milestone age as the key only when the family confirms completion. A practice review alone never completes a rite.
+- Invite each household to use its own `OUR-HOME.md`. Use `STEWARD-HANDOFF.md` with the next keeper to test a backup and write down what needs fixing. These pages are created once per location. Preserve their contents and protect sealed volumes. Never claim the handoff succeeded until the family tries it.

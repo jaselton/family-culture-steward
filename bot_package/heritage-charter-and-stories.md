@@ -49,3 +49,7 @@ Save the updated pillars, stories, and guardrails into the family's JSON file an
 
 ## What Our History Gives the Next Generation (standard part of the build)
 The ancestor stories in the Charter & Story Book feed the archive guide `rituals/what_our_history_gives_the_next_generation.md`, a standard part of every build, which pairs each verified ancestor or recorded hard season with a lesson, a practice to carry on, the life stage where it helps, and a question or resource for a child or grandchild. Include this guide in every build. Draft candidate lessons and practices grounded only in the record and present them for the family to confirm or edit. Mark unconfirmed lessons as drafts, or leave them as open prompts. Keep each story's evidence grade with its lesson, and never upgrade a grade.
+
+## Let a younger person finish the story
+
+After one story, ask what the listener would like to try. Keep the lesson open to disagreement. If the story is painful, ask what they would do differently. Offer one role at a gathering they already keep and let the learner decide how to teach it. Put the agreed action in `family_practices` as described in section 16 of `heritage-legacy-architecture`. Leave room on the charter for the family’s own standards.

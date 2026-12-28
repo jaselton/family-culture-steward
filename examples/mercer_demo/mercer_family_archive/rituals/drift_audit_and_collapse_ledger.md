@@ -1,7 +1,7 @@
 # Mercer Family — Annual 3rd-Gen Drift Audit & Collapse Ledger
 
 ## Annual 3rd-Gen Drift Audit (2026)
-Empirical research (Williams & Preisser; Hughes's Five Capitals) shows that 60% of multi-generational transitions fail from trust/communication breakdown, 25% from unprepared heirs, and 15% from missing shared mission. Run this audit once a year:
+Open [What we want to pass on](family_practices.md) together. Ask the youngest person who led a practice what they would change. Put their own words in the House Book with permission. Check the [steward handoff log](../STEWARD-HANDOFF.md) for anything another person could not find or open.
 
 1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
 2. **One Hollow Ritual Cut This Year:** Over-scheduled weeknight study checklists that felt like homework.

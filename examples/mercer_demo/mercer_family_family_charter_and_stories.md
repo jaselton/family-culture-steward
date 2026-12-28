@@ -24,7 +24,7 @@
 ### May 14 — Arthur Mercer (Gen 4 — Great-Grandfather)
 - **Evidence Grade:** Proven | **Pillar:** Service
 
-Born in Columbus in 1894, Arthur spent forty years at the lathe as a master machinist and still found time to serve as a volunteer fire captain in Dayton. When a winter freeze burst pipes across his street in 1936, he opened his basement workshop at 5 a.m. to thread replacement fittings for six neighbors before heading to his own shift.
+Arthur Mercer was born in Columbus in 1894 and worked as a machinist in Dayton. Walter remembered him opening his workshop before dawn in the 1936 freeze to help neighbors repair their pipes. That part comes from a family recollection.
 
 - **Verified Facts:** Born 14 May 1894 in Columbus, OH; worked as a machinist in Dayton; died 22 Nov 1971. *(Source: 1900 US Federal Census (Franklin Co., OH, ED 42, Sheet 7A); 1940 US Census (Montgomery Co., OH); Ohio Death Cert. #084112.)*
 - **Family Lore (Unverified Tradition):** The 1936 winter-freeze pipe story comes from Walter Mercer's oral recollections recorded in 1998 — treasured tradition, not yet corroborated by a local newspaper clipping.
@@ -33,7 +33,7 @@ Born in Columbus in 1894, Arthur spent forty years at the lathe as a master mach
 ### June 18 — Walter Mercer (Gen 3 — Grandfather)
 - **Evidence Grade:** Proven | **Pillar:** Service
 
-At twenty-two, Walter served as a Navy radioman in the Pacific, copying Morse code through midnight watches in rolling seas. After the war he opened a neighborhood hardware store in Cincinnati where every kid who came in with a broken bicycle left knowing how to fix a chain themselves.
+A 1944 muster roll lists Walter Mercer as a Navy radioman. The cousins also tell a story about his hardware store, where a child with a broken bicycle would learn to fix the chain. The store story is family lore.
 
 - **Verified Facts:** Born 18 June 1922 in Dayton, OH; served as US Navy radioman (1944 muster roll); died 4 Aug 2004 in Cincinnati, OH. *(Source: 1930 US Federal Census (Montgomery Co., OH, ED 57-19); WWII Navy Muster Roll (1944).)*
 - **Family Lore (Unverified Tradition):** Cousins recall Walter keeping a jar of spare bike bolts under the front counter specifically for neighborhood kids.
