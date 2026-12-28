@@ -32,3 +32,7 @@ Thumbs.db
 .vscode/
 
 tests/privacy_scan.py
+
+# Downloads from the offline family planner
+family-plan*.json
+fictional-mercer-plan*.json
