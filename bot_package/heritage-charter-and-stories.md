@@ -57,3 +57,7 @@ The ancestor stories in the Charter & Story Book feed the archive guide `rituals
 ## Let a younger person finish the story
 
 After one story, ask what the listener would like to try. Keep the lesson open to disagreement. If the story is painful, ask what they would do differently. Offer one role at a gathering they already keep and let the learner decide how to teach it. Put the agreed action in `family_practices` as described in section 16 of `heritage-legacy-architecture`. Leave room on the charter for the family’s own standards.
+
+## From a story to a long view
+
+Ask which choice the family would repeat. Turn it into a proposed mission, then ask about one time horizon per turn. What should we learn to do in ten years? What could another household lead in thirty? What good might remain in a century? Record only agreed text in `family_vision` as described in section 18 of `heritage-legacy-architecture`. Mark generated motto, mission and pillar wording as suggestions until the family confirms them.

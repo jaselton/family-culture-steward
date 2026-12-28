@@ -62,7 +62,7 @@ These are discussion themes, in a suggested order. Use the headings to find rela
 
 ## A worked example · The Mercer workshop
 
-**From the fictional repository record.** A supplier failed in 2021. The Mercers reduced their own expenses and kept two apprentices. That decision is in the [Mercer fixture](https://github.com/jaselton/family-culture-steward/blob/b5132c599c0f3ca820e4b5b6b236e4a3fd41225d/tests/fixtures/mercer_family.json#L323-L330).
+**From the fictional repository record.** A supplier failed in 2021. The Mercers reduced their own expenses and kept two apprentices. That decision is in the [Mercer fixture](../tests/fixtures/mercer_family.json).
 
 **An imagined next chapter.** The family agrees that a beginner should always have a place at the workbench. A returning apprentice chooses a repair to teach and leads the lesson. The owner retains responsibility for safety. A neighbor patches a second tire without help. The apprentice has taught successfully. The owner still arranged the session, so organizing the next one is the next responsibility to offer.
 
@@ -85,6 +85,25 @@ Invite each partner to name something they hope to carry from home and one thing
 
 Host a meal or a repair day with another family, a mentor or an apprentice. Give young people room to form friendships and learn what another household does well. Let them choose their relationships and vocation. A new branch might create a different enterprise while keeping a common duty to welcome beginners.
 
+## Starting a household and building a livelihood
+
+A couple rents a small apartment. They want to work together and someday support another apprentice. They own no workshop. Each person names a skill they want to learn and one household responsibility they can share. A friend who repairs chairs offers to show them how to reglue a loose joint. One partner practices the repair. The other learns to estimate materials and time. They invite another couple over to compare the results.
+
+In **Purpose** open **Our family in 10, 30 and 100 years**. Save one hope at a time. Each entry is a proposal the family can change.
+
+| When | A possible answer |
+| --- | --- |
+| This week | Repair one chair with a mentor and write down the time and materials. |
+| In 10 years | Run a small repair business together, with a clear division of work at home and in the shop. |
+| In 30 years | A younger household might take over the business or develop a different craft. |
+| In 100 years | Beginners in this town still have someone willing to teach them. |
+
+A **local institution** can carry a good beyond one home. Ask a school, church, guild or charity where help is wanted. Agree on one repeatable project and a contact by role. Invite another willing organizer. After a term, ask the institution whether to continue, change or stop. A new initiative can start small if no group already meets the need.
+
+## A year without the usual leader
+
+Imagine the regular organizer is away for twelve months. Would anyone know when to open the shop, whom to invite or where to find instructions? Choose the first responsibility likely to stall. Ask a willing backup to try one session within agreed boundaries. Keep credentials private. In **Review**, distinguish what actually worked from what still depended on the leader. One successful session is evidence about that session alone.
+
 ## Six questions for the House Book
 
 | Ask | Bring one example |
@@ -96,6 +115,6 @@ Host a meal or a repair day with another family, a mentor or an apprentice. Give
 | What have we entrusted? | A decision the learner made independently |
 | What survives our absence? | A responsibility another household chooses to continue |
 
-Use the review to decide what to keep, adapt or retire. A practice may end while a duty continues elsewhere. Give each household the last word on its own choices. Keep the notes private until participants agree otherwise.
+Choose **Guide our annual review** to see one prompt at a time. Pause for the learner’s own words. Pass over any question you cannot answer yet. Use the review to decide what to keep, adapt or retire. A practice may end while a duty continues elsewhere. Give each household the last word on its own choices. Keep the notes private until participants agree otherwise.
 
 For further reading, Kurtz’s [essay on sustaining a dynasty](https://becomingnoble.substack.com/p/so-you-want-to-actually-build-a-dynasty) examines active enterprise and the costs of different succession choices. His [essay on women’s authority in the household](https://becomingnoble.substack.com/p/the-dynastic-woman-power-virtue-and) explains a gap he saw in his first book. These exercises adapt both ideas to the project’s existing co-steward model.

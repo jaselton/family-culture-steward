@@ -101,6 +101,8 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
             "patrimony_share": by_label.get("Patrimony Share of Valued Holdings"),
             "formation_protocols": by_label.get("Formation Support Protocols Defined"),
             "living_kin": by_label.get("Living Kin & Cousins Tracked"),
+            "kin_health": by_label.get("Kin Network Health Score"),
+            "average_days": by_label.get("Average Days Since Last Contact"),
             "overdue_kin": by_label.get("Overdue Contacts (Action Needed)"),
             "total_lineage": by_label.get("Total Lineage Entries"),
             "proven": by_label.get("Proven Links (Direct Primary Source)"),
@@ -378,6 +380,9 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
             (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (1, 1, 1, 3)
             and dash["setup"] == "YES" and "apprentice chose" in dash["last_decision"]
             and summary["legacy_summary"]["independent_decisions_reported"] == 1
+            and dash["patrimony_holdings"] == 2 and dash["formation_protocols"] == 0
+            and abs(dash["kin_health"] - summary["cousin_network_summary"]["health_score"]) < 0.0001
+            and "A beginner in town still has a place" in worksheet
             and "Clara will ask the neighbor first" in worksheet
             and worksheet == (arch_dir / "rituals/family_practices.md").read_text(encoding="utf-8")
             and all("2026-05-18 · Adapt" in text and "2026-11-29 · Keep" in text
@@ -388,6 +393,9 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
         practice_ok = (
             (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (0, 0, 0, 0)
             and dash["setup"] == "YES" and dash["last_decision"] == "None recorded"
+            and dash["patrimony_holdings"] == dash["formation_protocols"] == 0
+            and dash["kin_health"] == dash["average_days"] == dash["patrimony_share"] == "Unassessed"
+            and summary["cousin_network_summary"]["health_score"] is None
             and "Choose one practice" in worksheet
         )
     all_ok = practice_ok and xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok and v9_ok

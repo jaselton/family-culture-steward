@@ -22,8 +22,8 @@ COMPANION = (
 )
 SOURCES = ("LICENSE", "docs/grok-template.md", "bot_package/profile.md",
            *(f"bot_package/{name}.md" for name in SKILLS), *COMPANION)
-PACKET = "Grok-Legacy-Template-Update.txt"
-BUNDLE = "Family-Culture-Steward-Grok-Legacy.zip"
+PACKET = "Grok-Template-v13.txt"
+BUNDLE = "Family-Culture-Steward-Grok-v13.zip"
 
 
 def build(sources: dict[str, bytes], revision: str, out: Path) -> None:
@@ -42,17 +42,25 @@ def build(sources: dict[str, bytes], revision: str, out: Path) -> None:
 Offer the offline planner when useful. On GitHub, choose Download raw file and open the saved HTML locally.
 [Planner]({snapshot}/start.html) · [Reading guide]({snapshot}/docs/leaving-a-legacy.md) · [Family JSON]({snapshot}/docs/family-plan.md)
 """
+    paths = [line.removeprefix("- ") for line in fields["Conversation starters"].splitlines()]
+    menu = "\n".join(f"{index}. {label}" for index, label in enumerate(paths, 1))
     config = {
         "profile/name.txt": sections[0].removeprefix("# ").strip(),
         "profile/description.txt": fields["Public description"].replace("*", ""),
         "profile/opening.txt": fields["Opening"],
         "profile/instructions.md": instructions.strip(),
-        "profile/conversation-starters.txt": fields["Conversation starters"].replace("- ", "", 1).replace("\n- ", "\n"),
+        "profile/conversation-starters.txt": "\n".join(paths),
     }
     for name in SKILLS:
         text = read(f"bot_package/{name}.md")
         if not text.startswith(f"---\nname: {name}\ndescription: "):
             raise ValueError(f"Unexpected skill metadata for {name}")
+        if name == "heritage-getting-started":
+            # Grok has no separate instructions, opening or starter fields.
+            metadata, body = text.split("\n---\n", 1)
+            body = body.replace(" If reading this source outside the packaged bot, the full menu and working instructions are in `bot_package/profile.md`.", "")
+            text = (metadata + "\n---\n\n# Onboarding instructions\n\n" + instructions.strip()
+                    + "\n\n## Seven starting paths\n\n" + menu + "\n\n" + body.lstrip())
         config[f"skills/{name}/SKILL.md"] = text.replace(f"{PROJECT}/blob/main/", snapshot + "/")
 
     packet = f"""FAMILY CULTURE & HERITAGE STEWARD
@@ -60,7 +68,11 @@ Independent Leaving a Legacy companion · {PROJECT}/tree/{revision}
 
 OWNER REQUEST
 Prepare a draft update to my existing public template at {BOT}.
-Use the labeled profile fields and replace the five matching skills by name.
+Stage version 13 for review only. Use profile/name.txt and ONLY profile/description.txt for the storefront.
+Set gettingStarted to heritage-getting-started. Use all five packaged SKILL.md bodies in full.
+The instructions, opening and seven paths are embedded in onboarding. The three separate files are
+reference copies. Never append them to the public description or put them in memory.
+Preserve the existing public version. Do not publish, create another template or update installed bots.
 Preserve the template identity, URL, artwork, attribution and unrelated settings.
 Avoid creating a duplicate bot. Keep private chats, memories, credentials and files out of this update.
 Keep these directions and the license outside the template fields. Preserve every skill in full.

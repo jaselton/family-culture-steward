@@ -11,7 +11,7 @@ Our marriage and shared stewardship come first: align in private, speak as one, 
 - **70% Rest, Reconnection & Gratitude:** One grounded, unhurried place—no hotel-hopping, no hurried logistics.
 - **30% Stewardship Session (One Unhurried Morning):**
   1. Read the one-page Family Charter aloud—keep what is true, prune what is stale.
-  2. Run the **Annual 3rd-Gen Drift Audit** (cut 1 hollow ritual; name 1 comfort softening our edge).
+  2. Review which practices still serve their purpose. Choose a change only if needed..
   3. Review the year's **House Book** entries and **Collapse Ledger**.
   4. Lock the **5 Non-Negotiable Annual Dates** onto next year's calendar.
   5. Write **Annual Sealed Letters** (one to each other, one to each child) and place them in `chronicle/2026/letters/`.

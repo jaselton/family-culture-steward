@@ -133,6 +133,49 @@ def check_planner(tmp: Path) -> None:
                                        "buffer": json.dumps(invalid).encode()})
         expect(page.locator("#error")).to_be_visible()
         expect(page.locator("#preview")).to_contain_text("Teach at the school.")
+
+        page.click("#clear")
+        page.set_viewport_size({"width": 360, "height": 800})
+        page.click("#paths summary")
+        assert page.locator("#route option").count() == 7
+        page.select_option("#route", index=4)
+        page.click("#choose")
+        expect(page.locator("#horizon")).to_have_value("enterprise")
+        page.fill("#hope", "Learn a trade")
+        page.select_option("#horizon", "year_100")
+        page.fill("#hope", "Teach beginners")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as first_vision:
+            page.click("#save")
+        vision = tmp / "vision.json"
+        first_vision.value.save_as(vision)
+        assert json.loads(vision.read_text())["family_practices"] == []
+        page.set_input_files("#file", vision)
+        page.click("#vision summary")
+        page.select_option("#horizon", "enterprise")
+        expect(page.locator("#hope")).to_have_value("Learn a trade")
+        page.click("#next")
+        page.fill("#practice", "Offer a workshop")
+        page.click("nav button:first-child")
+        page.click("#paths summary")
+        page.select_option("#route", index=6)
+        page.click("#choose")
+        for index, response in enumerate(("A trade", "A bench", "A student", "A repair", "", "No one scheduled")):
+            expect(page.locator("#progress")).to_contain_text(f"{index+1} of 6")
+            expect(page.locator("#reviewForm")).to_be_hidden()
+            page.fill("#answer", response)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.click("#another")
+        expect(page.locator("#observed")).to_have_value("A repair")
+        expect(page.locator("#independent_decision")).to_have_value("")
+        page.fill("#date", "2026-12-25")
+        page.select_option("#decision", "Adapt")
+        with page.expect_download() as finished:
+            page.click("#save")
+        finished.value.save_as(vision)
+        saved_data = json.loads(vision.read_text())
+        assert saved_data["family_vision"]["year_100"] == "Teach beginners"
+        assert saved_data["family_practices"][0]["reviews"][0]["absence_result"] == "No one scheduled"
         browser.close()
     assert not errors and not requests, (errors, requests)
 

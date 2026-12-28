@@ -55,7 +55,8 @@
     "outreach_status": {
       "CURRENT": 3,
       "DUE SOON": 1,
-      "OVERDUE": 2
+      "OVERDUE": 2,
+      "Unassessed": 0
     },
     "health_score": 0.5,
     "overdue_contacts": [

@@ -180,6 +180,52 @@ class FamilyPracticeTests(unittest.TestCase):
         self.assertIn("holding_id", self.run_engine({"family_practices": [item | {"holding_id": "shop"}],
                       "patrimony_ledger": {"holdings": [{"id": "shop"}, {"id": "shop"}]}}, success=False))
 
+    def test_vision_only_never_claims_assets_or_evidence(self):
+        vision = {"year_10": "Repair furniture", "year_30": "Teach apprentices",
+                  "year_100": "Preserve a trade", "formation": "Start a home",
+                  "institution": "Partner with a school", "enterprise": "=A1",
+                  "absence_plan": "A volunteer may lead", "first_step": "Ask at supper"}
+        result = self.run_engine({"family_vision": vision})
+        self.assertEqual(result["legacy_summary"]["patrimony_holdings"], 0)
+        self.assertEqual(result["legacy_summary"]["formation_support_entries"], 0)
+        self.assertEqual(result["legacy_summary"]["independent_decisions_reported"], 0)
+        self.assertIsNone(result["cousin_network_summary"]["health_score"])
+        self.assertIsNone(result["lineage_summary"]["verification_rate"])
+        self.assertEqual(json.loads((self.archive / "lineage/family_data.json").read_text())["family_vision"], vision)
+        wb = openpyxl.load_workbook(self.out / "reed_family_steward.xlsx")
+        self.assertEqual(next(c for row in wb["Family Dashboard"] for c in row if c.value == "=A1").data_type, "s")
+        self.assertFalse(any(str(c.value).startswith(("PAT-", "SUP-")) for c in wb["Patrimony & Household Ledger"]["A"]))
+        wb.close()
+        book = self.archive / "chronicle/2026/house_book_2026"
+        for output in [book.with_suffix(".md").read_text(),
+                       "\n".join(p.text for p in Document(book.with_suffix(".docx")).paragraphs),
+                       (self.archive / "rituals/family_practices.md").read_text()]:
+            for value in vision.values():
+                self.assertIn(value, output)
+
+    def test_annual_answers_are_observations_only_for_the_selected_year(self):
+        data = {"family_practices": [{"practice": "Repair day", "reviews": [
+            {"date": "2026-01-01", "decision": "Adapt", "observed": "Tried a session",
+             "inherited": "A family trade", "built": "Learned tool care", "absence_result": "Scheduling stalled"}]}]}
+        self.assertEqual(self.run_engine(data)["legacy_summary"]["independent_decisions_reported"], 0)
+        text = (self.archive / "chronicle/2026/house_book_2026.md").read_text()
+        for term in ("A family trade", "Learned tool care", "Scheduling stalled"):
+            self.assertIn(term, text)
+            self.assertNotIn(term, str(practices.annual_notes(data, AS_OF, 2025)))
+
+    def test_unknown_contacts_do_not_distort_known_dates(self):
+        data = {"cousins": [{"name": "A"}, {"name": "B", "last_contact": "2027-05-01"},
+                            {"name": "C", "last_contact": "2026-12-25"},
+                            {"name": "D", "last_contact": "2025-01-01"}]}
+        kin = self.run_engine(data)["cousin_network_summary"]
+        self.assertEqual(kin["health_score"], 0.5)
+        self.assertEqual(kin["outreach_status"]["Unassessed"], 2)
+        self.assertEqual(kin["overdue_contacts"], ["D"])
+
+    def test_invalid_vision_fails_before_writing(self):
+        for vision in (None, [], {"year_100": 100}):
+            self.assertIn("family_vision", self.run_engine({"family_vision": vision}, success=False))
+
     def test_bad_records_fail_before_writing(self):
         self.assertIn("Input file not found", self.run_engine(None, success=False))
         for invalid in ({}, [{"practice": "  "}], [{"practice": "x", "reviews": "one"}],
