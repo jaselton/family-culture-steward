@@ -985,6 +985,8 @@ def merge_family_data(
         if not isinstance(loaded, dict):
             raise ValueError("The family JSON must contain an object.")
         data["family_practices"] = loaded.get("family_practices", [])
+        if "family_vision" in loaded:
+            data["family_vision"] = loaded["family_vision"]
         for key in (
             "family_name", "motto", "mission", "reunion_next",
             "charter_anchor", "drift_audit", "marriage_and_formation_standards", "marriage_guideposts",
@@ -1355,8 +1357,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         r = kin_start + idx
         last_dt = parse_iso_date(kin.get("last_contact"))
         cadence = int(kin.get("cadence_days") or 90)
-        days_formula = f"=IF(G{r}=\"\",\"\",MAX(0,'Family Dashboard'!$B$4-G{r}))"
-        status_formula = f"=IF(G{r}=\"\",\"OVERDUE\",IF(I{r}>H{r},\"OVERDUE\",IF(I{r}>=H{r}*0.8,\"DUE SOON\",\"CURRENT\")))"
+        days_formula = f'=IF(OR(NOT(ISNUMBER(G{r})),G{r}>\'Family Dashboard\'!$B$4),"",\'Family Dashboard\'!$B$4-G{r})'
+        status_formula = f'=IF(I{r}="","Unassessed",IF(I{r}>H{r},"OVERDUE",IF(I{r}>=H{r}*0.8,"DUE SOON","CURRENT")))'
         vals = [
             kin.get("id", f"KIN-{idx+1:03d}"),
             kin.get("name", ""),
@@ -1371,8 +1373,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             kin.get("notes", ""),
         ]
         fill = zebra if idx % 2 == 1 else white_fill
-        if last_dt is None:
-            expected_status = "OVERDUE"
+        if last_dt is None or last_dt > as_of:
+            expected_status = "Unassessed"
         else:
             delta = max(0, (as_of - last_dt).days)
             if delta > cadence:
@@ -1409,7 +1411,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_cousins.cell(row=kin_sum_row, column=8, value="Avg Days:").font = bold_font
     avg_c = ws_cousins.cell(
         row=kin_sum_row, column=9,
-        value=f"=IF(COUNT(I{kin_start}:I{kin_end})=0,0,AVERAGE(I{kin_start}:I{kin_end}))",
+        value=f"=IF(COUNT(I{kin_start}:I{kin_end})=0,\"Unassessed\",AVERAGE(I{kin_start}:I{kin_end}))",
     )
     avg_c.font = bold_font
     avg_c.number_format = "0.0"
@@ -1819,13 +1821,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         c.border = hdr_border
     ws_patrimony.row_dimensions[5].height = 24
 
-    holdings = pat_cfg.get("holdings") or [
-        {"id": "PAT-01", "name": "Mother-House Home & Hospitality Anchor", "asset_class": "Patrimony — Land / Home", "value": None, "role": "Hosts annual Clan Gathering and off-cycle holiday anchor", "target_owner": "Mother-House (Shared Anchor)", "notes": "Absorbs hosting friction; never a source of sibling turf wars."},
-        {"id": "PAT-02", "name": "Family Operating Enterprise(s)", "asset_class": "Patrimony — Family Enterprise", "value": None, "role": "Productive enterprise teaching work ethic & stewardship", "target_owner": "Stewarded by earned competence", "notes": "Keep governance arm's-length; avoid passive entitlement."},
-        {"id": "PAT-03", "name": "Productive Real Assets / Land", "asset_class": "Patrimony — Productive / Real", "value": None, "role": "Long-horizon non-liquid patrimony", "target_owner": "Long-term family stewardship", "notes": "Fill in privately; consult estate attorney/CPA."},
-        {"id": "PAT-04", "name": "Pull-Based Formation & Crisis Reserve", "asset_class": "Strategic Reserve", "value": None, "role": "Deployed on pull for births, crises, or clean-gift formation launches", "target_owner": "Mother-House Reserve", "notes": "Decide purpose up front; give cleanly with zero strings after."},
-        {"id": "PAT-05", "name": "Liquid Cash & Marketable Securities", "asset_class": "Liquid — Cash / Marketable", "value": None, "role": "Operating liquidity and charitable margin", "target_owner": "Co-Stewards", "notes": "Avoid pure liquid-cash drift across generations."},
-    ]
+    holdings = pat_cfg.get("holdings") or []
     pat_start = 6
     for idx_h, h_item in enumerate(holdings):
         r = pat_start + idx_h
@@ -1834,7 +1830,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         row_vals = [
             h_item.get("id", f"PAT-{idx_h+1:02d}"),
             h_item.get("name", ""),
-            h_item.get("asset_class", "Patrimony — Productive / Real"),
+            h_item.get("asset_class", ""),
             val_num,
             h_item.get("role", ""),
             h_item.get("target_owner", ""),
@@ -1845,6 +1841,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         fill = zebra if idx_h % 2 == 1 else white_fill
         for col_idx, val in enumerate(row_vals, start=1):
             c = ws_patrimony.cell(row=r, column=col_idx, value=val)
+            if isinstance(val, str):
+                c.data_type = "s"
             c.font = body_font
             c.fill = fill
             c.border = thin
@@ -1856,24 +1854,24 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             else:
                 c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
         ws_patrimony.row_dimensions[r].height = 24
-    pat_end = max(pat_start, pat_start + len(holdings) - 1)
+    pat_end = pat_start + max(3, len(holdings)) - 1
 
     pat_sum_row = pat_end + 1
     ws_patrimony.cell(row=pat_sum_row, column=1, value="TOTAL").font = bold_font
     ws_patrimony.cell(row=pat_sum_row, column=2, value=f"=COUNTA(B{pat_start}:B{pat_end})").font = bold_font
     ws_patrimony.cell(row=pat_sum_row, column=3, value="Tracked Holdings").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
-    c_tot = ws_patrimony.cell(row=pat_sum_row, column=4, value=f"=SUM(D{pat_start}:D{pat_end})")
+    c_tot = ws_patrimony.cell(row=pat_sum_row, column=4, value=f'=IF(COUNT(D{pat_start}:D{pat_end})=0,"Unassessed",SUM(D{pat_start}:D{pat_end}))')
     c_tot.font = bold_font
     c_tot.number_format = "$#,##0"
     ws_patrimony.cell(row=pat_sum_row, column=5, value="Patrimony Share (%):").font = bold_font
     c_pct = ws_patrimony.cell(
         row=pat_sum_row,
         column=6,
-        value=f'=IF(SUM(D{pat_start}:D{pat_end})=0,0,SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})/SUM(D{pat_start}:D{pat_end}))',
+        value=f'=IF(OR(SUM(D{pat_start}:D{pat_end})=0,COUNTIFS(D{pat_start}:D{pat_end},"<>",C{pat_start}:C{pat_end},"")>0),"Unassessed",SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})/SUM(D{pat_start}:D{pat_end}))',
     )
     c_pct.font = bold_font
     c_pct.number_format = "0.0%"
-    ws_patrimony.cell(row=pat_sum_row, column=7, value=f'=SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end})').number_format = "$#,##0"
+    ws_patrimony.cell(row=pat_sum_row, column=7, value=f'=IF(F{pat_sum_row}="Unassessed","Unassessed",SUMIF(C{pat_start}:C{pat_end},"Patrimony*",D{pat_start}:D{pat_end}))').number_format = "$#,##0"
     for col_idx in range(1, 10):
         ws_patrimony.cell(row=pat_sum_row, column=col_idx).border = thin
     ws_patrimony.cell(row=pat_sum_row, column=8, value="Purpose & steward: fill privately").font = Font(name="Calibri", size=9, italic=True, color=TEXT_MUTED_HEX)
@@ -1907,11 +1905,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         c.border = hdr_border
     ws_patrimony.row_dimensions[sup_hdr_row].height = 24
 
-    sup_entries = pat_cfg.get("formation_support_entries") or [
-        {"id": "SUP-01", "purpose": "Allied Household Launch / First-Home Seed", "mode": "Clean Gift (Zero Strings)", "amount": None, "upfront_purpose": "Decided privately up front by co-stewards before offering.", "sovereignty_check": "Zero veto over home, budget, or church after transfer.", "status": "Planned"},
-        {"id": "SUP-02", "purpose": "Family Enterprise / Real-Estate Co-Investment", "mode": "Arm's-Length Deal (Written Terms)", "amount": None, "upfront_purpose": "Written agreement with clear equity/repayment and exit terms.", "sovereignty_check": "Business accountability separated cleanly from family affection.", "status": "Template"},
-        {"id": "SUP-03", "purpose": "Annual Clan Gathering & Shared Hospitality", "mode": "Shared Mother-House Patrimony", "amount": None, "upfront_purpose": "Mother-House absorbs hosting cost so showing up is pure relief.", "sovereignty_check": "Magnetic, never mandatory; zero holiday turf wars.", "status": "Active"},
-    ]
+    sup_entries = pat_cfg.get("formation_support_entries") or []
     sup_start = sup_hdr_row + 1
     for idx_s, s_item in enumerate(sup_entries):
         r = sup_start + idx_s
@@ -1920,17 +1914,19 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         s_vals = [
             s_item.get("id", f"SUP-{idx_s+1:02d}"),
             s_item.get("purpose", ""),
-            s_item.get("mode", "Clean Gift (Zero Strings)"),
+            s_item.get("mode", ""),
             amt_num,
             s_item.get("upfront_purpose", ""),
             s_item.get("sovereignty_check", ""),
-            s_item.get("status", "Planned"),
+            s_item.get("status", ""),
             str(s_item.get("stated_purpose") or s_item.get("upfront_purpose") or "").strip() or V7_PURPOSE_PROMPT,
             str(s_item.get("prepared_steward") or "").strip() or V7_STEWARD_PROMPT,
         ]
         fill = zebra if idx_s % 2 == 1 else white_fill
         for col_idx, val in enumerate(s_vals, start=1):
             c = ws_patrimony.cell(row=r, column=col_idx, value=val)
+            if isinstance(val, str):
+                c.data_type = "s"
             c.font = body_font
             c.fill = fill
             c.border = thin
@@ -1942,13 +1938,13 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
             else:
                 c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
         ws_patrimony.row_dimensions[r].height = 26
-    sup_end = max(sup_start, sup_start + len(sup_entries) - 1)
+    sup_end = sup_start + max(3, len(sup_entries)) - 1
 
     sup_sum_row = sup_end + 1
     ws_patrimony.cell(row=sup_sum_row, column=1, value="SUMMARY").font = bold_font
     ws_patrimony.cell(row=sup_sum_row, column=2, value=f"=COUNTA(B{sup_start}:B{sup_end})").font = bold_font
     ws_patrimony.cell(row=sup_sum_row, column=3, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Clean Gift*")').font = bold_font
-    c_sup_tot = ws_patrimony.cell(row=sup_sum_row, column=4, value=f"=SUM(D{sup_start}:D{sup_end})")
+    c_sup_tot = ws_patrimony.cell(row=sup_sum_row, column=4, value=f'=IF(COUNT(D{sup_start}:D{sup_end})=0,"Unassessed",SUM(D{sup_start}:D{sup_end}))')
     c_sup_tot.font = bold_font
     c_sup_tot.number_format = "$#,##0"
     ws_patrimony.cell(row=sup_sum_row, column=5, value=f'=COUNTIF(C{sup_start}:C{sup_end},"Arm*Length*")').font = bold_font
@@ -2117,6 +2113,24 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_dash.row_dimensions[dash_row - 3].height = 34
     ws_dash.row_dimensions[dash_row - 2].height = 34
 
+    def dashboard_notes(title, entries):
+        nonlocal dash_row
+        _dash_section(title)
+        for label, value in entries:
+            ws_dash.merge_cells(start_row=dash_row, start_column=2, end_row=dash_row, end_column=4)
+            for col, content in enumerate((label, value), 1):
+                cell = ws_dash.cell(dash_row, col, content)
+                cell.data_type = "s"
+                cell.font, cell.border = bold_font if col == 1 else body_font, thin
+                cell.fill = zebra if dash_row % 2 else white_fill
+                cell.alignment = Alignment(vertical="center", wrap_text=True)
+            ws_dash.row_dimensions[dash_row].height = 52
+            dash_row += 1
+        dash_row += 1
+
+    if vision := family_practices.vision_rows(data):
+        dashboard_notes("FAMILY VISION   /   Hopes to revisit together", vision)
+
     # Section: Culture, Standards & Annual Rhythm
     _dash_section("CULTURE, STANDARDS & ANNUAL RHYTHM")
     cult_rows = _dash_rows([
@@ -2135,18 +2149,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ("Practices Reviewed", len(items) - counts["unreviewed"], "0", "One per practice with a dated note as of export"),
     ])
 
-    _dash_section("SUCCESSION   /   What the family reported through " + as_of.isoformat())
-    for label, value in family_practices.dashboard(data, as_of):
-        ws_dash.merge_cells(start_row=dash_row, start_column=2, end_row=dash_row, end_column=4)
-        for col, content in enumerate((label, value), 1):
-            cell = ws_dash.cell(dash_row, col, content)
-            cell.data_type = "s"
-            cell.font, cell.border = bold_font if col == 1 else body_font, thin
-            cell.fill = zebra if dash_row % 2 else white_fill
-            cell.alignment = Alignment(vertical="center", wrap_text=True)
-        ws_dash.row_dimensions[dash_row].height = 52
-        dash_row += 1
-    dash_row += 1
+    dashboard_notes("SUCCESSION   /   What the family reported through " + as_of.isoformat(),
+                    family_practices.dashboard(data, as_of))
 
     # Section: Rites of Passage
     _dash_section("RITES OF PASSAGE & PACE TRACKER")
@@ -2163,7 +2167,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     _dash_section("PATRIMONY & HOUSEHOLD LEDGER (PLANNING ONLY)", "sub")
     _dash_rows([
         ("Patrimony & Reserve Holdings Tracked", f"='Patrimony & Household Ledger'!B{pat_sum_row}", "0", "Rows in Section A (values left blank until filled privately)"),
-        ("Patrimony Share of Valued Holdings", f"='Patrimony & Household Ledger'!F{pat_sum_row}", "0.0%", "Non-liquid productive/real patrimony share (0% if unvalued)"),
+        ("Patrimony Share of Valued Holdings", f"='Patrimony & Household Ledger'!F{pat_sum_row}", "0.0%", "Share of classified, valued holdings. Enter values privately."),
         ("Formation Support Protocols Defined", f"='Patrimony & Household Ledger'!B{sup_sum_row}", "0", "Clean Gift, Arm's-Length Deal, or Shared Patrimony rows"),
         ("Holdings With a Stated Purpose", f"=SUMPRODUCT(('Patrimony & Household Ledger'!H{pat_start}:H{pat_end}<>\"\")*('Patrimony & Household Ledger'!H{pat_start}:H{pat_end}<>\"{V7_PURPOSE_PROMPT}\"))", "0", "Each holding tied to a stated purpose"),
         ("Holdings With a Prepared Steward", f"=SUMPRODUCT(('Patrimony & Household Ledger'!I{pat_start}:I{pat_end}<>\"\")*('Patrimony & Household Ledger'!I{pat_start}:I{pat_end}<>\"{V7_STEWARD_PROMPT}\"))", "0", "Each holding tied to a steward prepared to carry it"),
@@ -2176,12 +2180,12 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ("Current Contacts (On Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"CURRENT\")", "0", "Contacted within target cadence"),
         ("Due Soon (>= 80% of Cadence)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"DUE SOON\")", "0", "Reach out in the next 1-2 weeks"),
         ("Overdue Contacts (Action Needed)", f"=COUNTIF('Cousin & Kin Network'!J{kin_start}:J{kin_end},\"OVERDUE\")", "0", "Past target cadence — schedule a call or note"),
-        ("Kin Network Health Score", None, "0.0%", "Percentage of living kin currently on cadence"),
-        ("Average Days Since Last Contact", f"=IF(COUNT('Cousin & Kin Network'!I{kin_start}:I{kin_end})=0,0,AVERAGE('Cousin & Kin Network'!I{kin_start}:I{kin_end}))", "0.0", "Mean days elapsed across tracked kin"),
+        ("Kin Network Health Score", None, "0.0%", "Percentage on cadence among contacts with a known date"),
+        ("Average Days Since Last Contact", f"=IF(COUNT('Cousin & Kin Network'!I{kin_start}:I{kin_end})=0,\"Unassessed\",AVERAGE('Cousin & Kin Network'!I{kin_start}:I{kin_end}))", "0.0", "Mean days elapsed across tracked kin"),
     ], bold_offsets=(0, 4))
-    r_kin_total = kin_rows["Living Kin & Cousins Tracked"]
+    dated = f"COUNT('Cousin & Kin Network'!I{kin_start}:I{kin_end})"
     r_kin_current = kin_rows["Current Contacts (On Cadence)"]
-    ws_dash.cell(row=kin_rows["Kin Network Health Score"], column=2, value=f"=IF(B{r_kin_total}=0,1,B{r_kin_current}/B{r_kin_total})")
+    ws_dash.cell(row=kin_rows["Kin Network Health Score"], column=2, value=f'=IF({dated}=0,"Unassessed",B{r_kin_current}/{dated})')
     ws_dash.cell(
         row=cult_rows["Plan set up"], column=2,
         value=f'=IF(AND(B{r_cal}>0,B{r_pil}>0),"YES","IN PROGRESS")',
@@ -2203,7 +2207,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     r_lin_prob = lin_rows["Probable Links (Indirect Agreement)"]
     ws_dash.cell(
         row=lin_rows["Lineage Verification Rate (Proven + Probable)"], column=2,
-        value=f"=IF(B{r_lin_total}=0,0,(B{r_lin_proven}+B{r_lin_prob})/B{r_lin_total})",
+        value=f'=IF(B{r_lin_total}=0,"Unassessed",(B{r_lin_proven}+B{r_lin_prob})/B{r_lin_total})',
     )
 
     ws_dash.column_dimensions["A"].width = 44
@@ -3061,6 +3065,13 @@ def build_house_book_docx(
         rv.font.size = Pt(10)
         rv.font.color.rgb = dark_rgb
 
+    if vision := family_practices.vision_rows(data):
+        add_section_heading("Our hopes at the time of this export")
+        for label, text in vision:
+            p = doc.add_paragraph()
+            p.add_run(label + " · ").bold = True
+            p.add_run(text)
+
     add_section_heading("5. " + family_practices.REVIEW_TITLE)
     for label, text in family_practices.annual_notes(data, as_of, chronicle_year):
         p = doc.add_paragraph()
@@ -3553,13 +3564,13 @@ Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, pho
         f"""# {family_name} — Annual 3rd-Gen Drift Audit & Collapse Ledger
 
 ## Annual 3rd-Gen Drift Audit ({drift_audit.get('year', chronicle_year)})
-Before the next gathering, take turns naming the decisions each of you makes in work, hospitality, worship, teaching and care. Where is one of you carrying too much? Invite another household to say which responsibility it wants to share or change. Let it decide.
+Before the next gathering, consider what would continue if the usual organizer were away for a year. Invite a backup to lead one small trial. Take turns naming the decisions each of you makes in work, hospitality, worship, teaching and care. Where is one of you carrying too much? Invite another household to say which responsibility it wants to share or change. Let it decide.
 
 Open [What we want to pass on](family_practices.md) together. Ask the youngest person who led a practice what they would change. Put their own words in the House Book with permission. Check the [steward handoff log](../STEWARD-HANDOFF.md) for anything another person could not find or open.
 
 1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
-2. **One Hollow Ritual Cut This Year:** {drift_audit.get('ritual_to_cut', 'TBD')}
-3. **One Current Comfort Softening Our Edge:** {drift_audit.get('comfort_softening_edge', 'TBD')}
+2. **One practice to reconsider, if any ·** {drift_audit.get('ritual_to_cut', 'TBD')}
+3. **A comfort that might crowd out a commitment ·** {drift_audit.get('comfort_softening_edge', 'TBD')}
 4. **Primary Focus for Next Year:** {drift_audit.get('next_year_focus', 'TBD')}
 5. **{V7_DRIFT_QUESTION}** {get_drift_authority_answer(data)}
 
@@ -3622,7 +3633,7 @@ Open [What we want to pass on](family_practices.md) together. Ask the youngest p
 - **70% Rest, Reconnection & Gratitude:** One grounded, unhurried place—no hotel-hopping, no hurried logistics.
 - **30% Stewardship Session (One Unhurried Morning):**
   1. Read the one-page Family Charter aloud—keep what is true, prune what is stale.
-  2. Run the **Annual 3rd-Gen Drift Audit** (cut 1 hollow ritual; name 1 comfort softening our edge).
+  2. Review which practices still serve their purpose. Choose a change only if needed..
   3. Review the year's **House Book** entries and **Collapse Ledger**.
   4. Lock the **5 Non-Negotiable Annual Dates** onto next year's calendar.
   5. Write **Annual Sealed Letters** (one to each other, one to each child) and place them in `chronicle/{chronicle_year}/letters/`.
@@ -3683,6 +3694,9 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         f"- **Next Year Focus:** {drift_audit.get('next_year_focus', 'TBD')}",
         f"- **{V7_DRIFT_QUESTION}** {get_drift_authority_answer(data)}",
     ])
+    if vision := family_practices.vision_rows(data):
+        chron_lines.extend(["", "## Our hopes at the time of this export", ""])
+        chron_lines.extend(f"- **{label}** · {text}" for label, text in vision)
     chron_lines.extend(["", f"## {family_practices.REVIEW_TITLE}", ""])
     for label, text in family_practices.annual_notes(data, as_of, chronicle_year):
         chron_lines.append(f"- **{label}** — {text}")
@@ -3743,6 +3757,7 @@ The tension between wanting to reward stewardship and refusing to control marrie
 
 ## 3. Using Tab 8 (Patrimony & Household Ledger)
 - All monetary columns in the workbook default to **blank** so no real family figures are ever guessed or exposed.
+- A workshop or a shared home is an example of a possible holding. Training or launch support is an example of an arrangement. Add only those that actually apply. Empty ledgers start blank.
 - Review once a year at the Co-Steward Retreat to audit your Patrimony Share (%) and confirm every planned support row has an explicit Mode (1, 2, or 3).
 
 ## 4. A Stated Purpose and a Prepared Steward for Each Entry (v7)
@@ -4029,13 +4044,13 @@ def build_summary(
         grade_counts[g] = grade_counts.get(g, 0) + 1
         max_gen = max(max_gen, int(item.get("generation") or 0))
 
-    outreach = {"CURRENT": 0, "DUE SOON": 0, "OVERDUE": 0}
+    outreach = {"CURRENT": 0, "DUE SOON": 0, "OVERDUE": 0, "Unassessed": 0}
     overdue_names: List[str] = []
     for kin in data["cousins"]:
         last_dt = parse_iso_date(kin.get("last_contact"))
         cadence = int(kin.get("cadence_days") or 90)
-        if last_dt is None:
-            st = "OVERDUE"
+        if last_dt is None or last_dt > as_of:
+            st = "Unassessed"
         else:
             delta = max(0, (as_of - last_dt).days)
             if delta > cadence:
@@ -4050,6 +4065,7 @@ def build_summary(
 
     total_lin = len(data["lineage"])
     total_kin = len(data["cousins"])
+    assessed = total_kin - outreach["Unassessed"]
     holdings = (data.get("patrimony_ledger") or {}).get("holdings") or []
     support = (data.get("patrimony_ledger") or {}).get("formation_support_entries") or []
     ooa = get_order_of_authority(data)
@@ -4113,14 +4129,14 @@ def build_summary(
         "cousin_network_summary": {
             "total_living_kin": total_kin,
             "outreach_status": outreach,
-            "health_score": round(outreach["CURRENT"] / total_kin, 4) if total_kin else 1.0,
+            "health_score": round(outreach["CURRENT"] / assessed, 4) if assessed else None,
             "overdue_contacts": overdue_names,
         },
         "lineage_summary": {
             "total_entries": total_lin,
             "generations_covered": max_gen,
             "grades": grade_counts,
-            "verification_rate": round((grade_counts["Proven"] + grade_counts["Probable"]) / total_lin, 4) if total_lin else 0.0,
+            "verification_rate": round((grade_counts["Proven"] + grade_counts["Probable"]) / total_lin, 4) if total_lin else None,
         },
         "outputs": rel_outputs,
         "outputs_path_note": "Paths are relative to the folder containing this summary file.",

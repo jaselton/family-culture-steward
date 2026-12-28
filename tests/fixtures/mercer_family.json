@@ -500,6 +500,16 @@
     "young_adult_die_for": "(Open prompt: the young person answers in their own words.)",
     "renewal": "Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it."
   },
+  "family_vision": {
+    "year_10": "A younger teacher can run a repair day from start to finish.",
+    "year_30": "Each branch can choose a trade or craft to teach.",
+    "year_100": "A beginner in town still has a place to learn.",
+    "enterprise": "Train an apprentice to price a small repair and maintain the shop tools.",
+    "formation": "Invite a young couple to plan a meal with friends from both families.",
+    "institution": "Ask the parish about a regular repair night and a second teacher.",
+    "absence_plan": "If Thomas were away for a year, scheduling would stall. Test one Saturday with a volunteer.",
+    "first_step": "Ask the apprentice at Sunday supper and revisit after the next repair day."
+  },
   "beyond_the_household": {
     "church_civic_or_service": "Parish repair day",
     "families_served_alongside": "Neighbors who volunteer as teachers",

@@ -21,6 +21,17 @@
 - **Next Year Focus:** Prepare Clara's Age 12 Threshold trip and lock monthly cousin calls.
 - **Where this year did comfort, status, or capability overrule the family's highest standard?** (Answer together at the annual Drift Audit.)
 
+## Our hopes at the time of this export
+
+- **In 10 years** · A younger teacher can run a repair day from start to finish.
+- **In 30 years** · Each branch can choose a trade or craft to teach.
+- **In 100 years** · A beginner in town still has a place to learn.
+- **Work and enterprise** · Train an apprentice to price a small repair and maintain the shop tools.
+- **Preparing a household** · Invite a young couple to plan a meal with friends from both families.
+- **A lasting local partnership** · Ask the parish about a regular repair night and a second teacher.
+- **A year without the usual leader** · If Thomas were away for a year, scheduling would stall. Test one Saturday with a volunteer.
+- **First action and review date** · Ask the apprentice at Sunday supper and revisit after the next repair day.
+
 ## What we passed on
 
 - **2026-05-18 · Adapt · Help a neighbor plant a kitchen garden.** — Clara chose the seeds before we asked. Our neighbor wanted basil for soup, so we took the beans home.  Next time — Clara will ask the neighbor first and let Owen lead the planting.
@@ -32,7 +43,7 @@
 - **Who benefits?** — What did the people we serve ask for? What did they say helped?
 - **Who is being formed?** — Who can now do the work and teach someone else?
 - **What have we entrusted?** — What did a learner decide independently? What did each steward let go of?
-- **What survives our absence?** — If the resource disappeared, which duty would each household choose to carry on?
+- **What survives our absence?** — If the usual leader were away for a year, what could continue? Test one small part and record what stalled.
 
 ## Beyond the Household (Local & Private)
 *Local and private. Keep this section inside the household archive and do not publish it.*

@@ -4,6 +4,19 @@ At a meal or visit, tell one story. Let someone younger choose a part to try. Ne
 
 **What good should still exist in three generations because our family took responsibility for it?**
 
+## Where we hope to go
+
+These are hopes each household can revisit.
+
+- **In 10 years** · A younger teacher can run a repair day from start to finish.
+- **In 30 years** · Each branch can choose a trade or craft to teach.
+- **In 100 years** · A beginner in town still has a place to learn.
+- **Work and enterprise** · Train an apprentice to price a small repair and maintain the shop tools.
+- **Preparing a household** · Invite a young couple to plan a meal with friends from both families.
+- **A lasting local partnership** · Ask the parish about a regular repair night and a second teacher.
+- **A year without the usual leader** · If Thomas were away for a year, scheduling would stall. Test one Saturday with a volunteer.
+- **First action and review date** · Ask the apprentice at Sunday supper and revisit after the next repair day.
+
 We hope our children and grandchildren will be known for telling the truth, keeping cousins close, showing up for neighbors, checking the record, and staying steady outdoors.
 
 ## 1. Help a neighbor plant a kitchen garden.

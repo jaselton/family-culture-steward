@@ -18,6 +18,10 @@ Give the next steward an approved backup. Let them try the following without dir
 3. Find a practice in [the family worksheet](rituals/family_practices.md). Ask who has led it lately and what they changed.
 4. Add a dated note to a working copy and show another person how to find it. Leave the original and sealed years alone.
 
+## A year without the usual leader
+
+Imagine the regular keeper is unavailable for a year. Which work stops first? Ask a willing backup to try one part without reminders. Agree on what needs permission. Record the observed result, what failed and a date to try again. Keep imagined outcomes separate from this log.
+
 ## Handoff log
 
 Add a line each time. Leave an unfinished step open until someone has tried it.

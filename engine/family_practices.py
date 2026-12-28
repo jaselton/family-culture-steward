@@ -31,10 +31,23 @@ LEGACY_FIELDS = {
     "holding_id": "Holding ID",
     "rite_age": "Related milestone age",
 }
+VISION_FIELDS = {
+    "year_10": "In 10 years",
+    "year_30": "In 30 years",
+    "year_100": "In 100 years",
+    "enterprise": "Work and enterprise",
+    "formation": "Preparing a household",
+    "institution": "A lasting local partnership",
+    "absence_plan": "A year without the usual leader",
+    "first_step": "First action and review date",
+}
 REVIEW_FIELDS = {
+    "inherited": "What guided us",
+    "built": "What we built",
     "independent_decision": "Decided without prompting",
     "benefit": "What changed for those served",
     "still_with_mentor": "Still with the older steward",
+    "absence_result": "What continued or stalled without the usual leader",
     "duty_next": "What continues in another form",
     "next_step": "Next time",
 }
@@ -44,7 +57,7 @@ ANNUAL_QUESTIONS = (
     ("Who benefits?", "What did the people we serve ask for? What did they say helped?"),
     ("Who is being formed?", "Who can now do the work and teach someone else?"),
     ("What have we entrusted?", "What did a learner decide independently? What did each steward let go of?"),
-    ("What survives our absence?", "If the resource disappeared, which duty would each household choose to carry on?"),
+    ("What survives our absence?", "If the usual leader were away for a year, what could continue? Test one small part and record what stalled."),
 )
 DECISIONS = ("Keep", "Adapt", "Retire")
 REVIEW_TITLE = "What we passed on"
@@ -57,6 +70,12 @@ def require_text(record: dict, key: str, path: str) -> None:
 
 def validate(data: dict, rite_ages: set[int]) -> None:
     """Check new fields before creating or overwriting any output files."""
+    vision = data.get("family_vision", {})
+    if not isinstance(vision, dict):
+        raise ValueError("family_vision must be an object.")
+    for key in VISION_FIELDS:
+        if key in vision and not isinstance(vision[key], str):
+            raise ValueError(f"family_vision.{key} must be text.")
     practices = data.get("family_practices", [])
     if not isinstance(practices, list):
         raise ValueError("family_practices must be a list.")
@@ -176,6 +195,13 @@ def service_links(data: dict, as_of: date, year: int) -> list[str]:
             if item.get("serves") and reviews(item, as_of, year)]
 
 
+def vision_rows(data: dict) -> list[tuple[str, str]]:
+    """Only family-authored plans. A century is a hope, never an assigned obligation."""
+    vision = data.get("family_vision", {})
+    return [(label, vision[key].strip()) for key, label in VISION_FIELDS.items()
+            if vision.get(key, "").strip()]
+
+
 def annual_notes(data: dict, as_of: date, year: int) -> list[tuple[str, str]]:
     """Use one source for the Word and Markdown House Books."""
     rows = []
@@ -203,6 +229,11 @@ def worksheet(data: dict[str, Any], as_of: date, forward_plan: dict) -> str:
         "**What good should still exist in three generations because our family took responsibility for it?**",
         "",
     ]
+    vision = vision_rows(data)
+    if vision:
+        lines.extend(["## Where we hope to go", "", "These are hopes each household can revisit.", ""])
+        lines.extend(f"- **{label}** · {value}" for label, value in vision)
+        lines.append("")
     if forward_plan["has_horizon"]:
         lines.extend([forward_plan["horizon"], ""])
     plans = data.get("family_practices", [])
@@ -283,6 +314,10 @@ Give the next steward an approved backup. Let them try the following without dir
 3. Find a practice in [the family worksheet](rituals/family_practices.md). Ask who has led it lately and what they changed.
 4. Add a dated note to a working copy and show another person how to find it. Leave the original and sealed years alone.
 
+## A year without the usual leader
+
+Imagine the regular keeper is unavailable for a year. Which work stops first? Ask a willing backup to try one part without reminders. Agree on what needs permission. Record the observed result, what failed and a date to try again. Keep imagined outcomes separate from this log.
+
 ## Handoff log
 
 Add a line each time. Leave an unfinished step open until someone has tried it.
@@ -309,6 +344,13 @@ This page belongs to the people forming this household. Keep private answers in 
 - Which responsibility from either side still matters here? How can it change if we move or the family business closes?
 - Which decisions belong to each of us in earning, caring, teaching, faith and hospitality?
 - Whom could we invite to a meal or a project so young people can build friendships, meet mentors and learn a useful trade?
+
+## What we want to build together
+
+- In ten years, what skill, trade, business or other productive resource would we like to have built together?
+- Which habit will help us prepare for marriage or a household of our own? Who models that well?
+- Which church, school or local organization could we strengthen through years of useful work?
+- What would we choose to pass on in thirty years? What good might remain in a century, even if the form changes?
 
 ## A note to those who follow
 

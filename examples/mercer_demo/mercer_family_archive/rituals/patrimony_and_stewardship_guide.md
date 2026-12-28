@@ -21,6 +21,7 @@ The tension between wanting to reward stewardship and refusing to control marrie
 
 ## 3. Using Tab 8 (Patrimony & Household Ledger)
 - All monetary columns in the workbook default to **blank** so no real family figures are ever guessed or exposed.
+- A workshop or a shared home is an example of a possible holding. Training or launch support is an example of an arrangement. Add only those that actually apply. Empty ledgers start blank.
 - Review once a year at the Co-Steward Retreat to audit your Patrimony Share (%) and confirm every planned support row has an explicit Mode (1, 2, or 3).
 
 ## 4. A Stated Purpose and a Prepared Steward for Each Entry (v7)
