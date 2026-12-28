@@ -500,6 +500,33 @@
     "young_adult_die_for": "(Open prompt: the young person answers in their own words.)",
     "renewal": "Fictional demo note: revisit both questions at the annual Charter Reading, and leave each young adult's answer open until they write it."
   },
+  "beyond_the_household": {
+    "church_civic_or_service": "Parish repair day",
+    "families_served_alongside": "Neighbors who volunteer as teachers",
+    "shared_service_commitment": "Keep a place at the workbench for a beginner."
+  },
+  "patrimony_ledger": {
+    "holdings": [
+      {
+        "id": "SHOP",
+        "name": "Mercer workshop",
+        "asset_class": "Patrimony — Family Enterprise",
+        "role": "Tool care and repair lessons",
+        "target_owner": "Family shop",
+        "purpose": "Keep a place for a beginner.",
+        "prepared_steward": "Thomas"
+      },
+      {
+        "id": "HOME",
+        "name": "Family home",
+        "asset_class": "Patrimony — Home",
+        "role": "Cousin suppers",
+        "target_owner": "Household",
+        "purpose": "Help cousins stay close.",
+        "prepared_steward": "Hannah"
+      }
+    ]
+  },
   "family_practices": [
     {
       "pillar": "Service",
@@ -552,6 +579,39 @@
       "teach_back": "Find Walter in the archive without help. Show a cousin which part of his story the source supports and label the rest as family lore.",
       "household": "Keep a copy that opens without the older steward’s account. Add a story from the other side with permission.",
       "review_at": "House Book sealing"
+    },
+    {
+      "pillar": "Service",
+      "origin": "When a supplier failed in 2021, the shop kept two apprentices and cut household expenses. Our family wrote that choice down.",
+      "standard": "Our faith calls us to love our neighbors. We want young people in this town to have someone willing to teach them a trade.",
+      "practice": "Teach one repair on an open Saturday.",
+      "occasion": "Parish repair day",
+      "mentor": "Thomas",
+      "learner": "A returning apprentice",
+      "teach_back": "Teach a neighbor, then watch them try it.",
+      "household": "A branch without a shop could host a mending table.",
+      "review_at": "Sunday supper",
+      "reviews": [
+        {
+          "date": "2026-11-07",
+          "decision": "Adapt",
+          "observed": "The apprentice taught a neighbor to patch a tire.",
+          "independent_decision": "The apprentice chose the repair and led the lesson.",
+          "benefit": "The neighbor fixed a second tire unaided.",
+          "still_with_mentor": "Thomas organized the day.",
+          "next_step": "Offer the apprentice the parish scheduling and invitations."
+        }
+      ],
+      "practice_id": "bench",
+      "duty": "Keep a place at the workbench for a beginner.",
+      "serves": "Beginners at the parish repair day.",
+      "resource": "The family shop, hand tools and time to teach.",
+      "stewards": "Hannah welcomes learners. Thomas maintains the shop.",
+      "entrusted_decision": "Choose the repair and how to teach it.",
+      "limits": "Thomas supervises tool safety.",
+      "sign_of_help": "A beginner can repeat the repair alone.",
+      "holding_id": "SHOP",
+      "rite_age": "16"
     }
   ]
 }

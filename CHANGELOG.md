@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add an independent companion to Johann Kurtz’s *Leaving a Legacy*, with four reading exercises, a fictional workshop, a six-line draft and six annual questions.
+- Connect duties, people served, productive resources, co-stewardship and milestone links to optional practice fields. Report a learner’s decisions, actual effects and remaining mentor duties separately from setup and intended work.
+- Update all five bot skills and add a Git-based export for the template profile, full skills and offline companion.
+
 - Plan a family practice in the offline planner, print a keepsake and reopen the saved JSON to add dated notes.
 - Carry the plan into the eight-tab workbook, annual House Book and portable archive. Add a steward handoff log and a page for each configured allied household.
 - Show past rites without a completion note as `REVIEW`. Add `children[].completed_rites` to preserve a confirmed milestone when regenerating a workbook.

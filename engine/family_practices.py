@@ -17,6 +17,35 @@ FIELDS = {
     "household": "What could a new household keep, blend with another tradition or change?",
     "review_at": "When will we ask the learner what worked?",
 }
+# Optional companion fields. Use the existing plan and dated reviews as the
+# single source of truth across the planner, the workbook and both House Books.
+LEGACY_FIELDS = {
+    "practice_id": "Practice ID",
+    "duty": "Responsibility to carry forward",
+    "serves": "People or institution served",
+    "resource": "What we will build or care for",
+    "stewards": "Who looks after each part",
+    "entrusted_decision": "Decision offered to the learner",
+    "limits": "Limits and when to ask for help",
+    "sign_of_help": "How we hope to tell it helped",
+    "holding_id": "Holding ID",
+    "rite_age": "Related milestone age",
+}
+REVIEW_FIELDS = {
+    "independent_decision": "Decided without prompting",
+    "benefit": "What changed for those served",
+    "still_with_mentor": "Still with the older steward",
+    "duty_next": "What continues in another form",
+    "next_step": "Next time",
+}
+ANNUAL_QUESTIONS = (
+    ("What have we inherited?", "Which story or conviction guided a choice? What is the source?"),
+    ("What have we built?", "Which skill, enterprise or resource grew through our work? Who maintains it?"),
+    ("Who benefits?", "What did the people we serve ask for? What did they say helped?"),
+    ("Who is being formed?", "Who can now do the work and teach someone else?"),
+    ("What have we entrusted?", "What did a learner decide independently? What did each steward let go of?"),
+    ("What survives our absence?", "If the resource disappeared, which duty would each household choose to carry on?"),
+)
 DECISIONS = ("Keep", "Adapt", "Retire")
 REVIEW_TITLE = "What we passed on"
 
@@ -31,14 +60,29 @@ def validate(data: dict, rite_ages: set[int]) -> None:
     practices = data.get("family_practices", [])
     if not isinstance(practices, list):
         raise ValueError("family_practices must be a list.")
+    seen = set()
     for i, item in enumerate(practices):
         path = f"family_practices[{i}]"
         if not isinstance(item, dict):
             raise ValueError(f"{path} must be an object.")
         require_text(item, "practice", path)
-        for key in FIELDS:
+        for key in (*FIELDS, *LEGACY_FIELDS):
             if key in item and not isinstance(item[key], str):
                 raise ValueError(f"{path}.{key} must be text.")
+        ref = item.get("practice_id", "").strip()
+        if ref:
+            if ref in seen:
+                raise ValueError(f"{path}.practice_id needs a unique label.")
+            seen.add(ref)
+        if item.get("rite_age") and item["rite_age"] not in {str(n) for n in rite_ages}:
+            raise ValueError(f"{path}.rite_age must be a supported milestone age.")
+        if item.get("holding_id"):
+            ledger = data.get("patrimony_ledger")
+            holdings = ledger.get("holdings") if isinstance(ledger, dict) else None
+            if (not item["holding_id"].strip() or not isinstance(holdings, list)
+                    or not all(isinstance(h, dict) for h in holdings)
+                    or sum(h.get("id") == item["holding_id"] for h in holdings) != 1):
+                raise ValueError(f"{path}.holding_id must match exactly one holding in patrimony_ledger.holdings.")
         reviews = item.get("reviews", [])
         if not isinstance(reviews, list):
             raise ValueError(f"{path}.reviews must be a list.")
@@ -55,8 +99,9 @@ def validate(data: dict, rite_ages: set[int]) -> None:
             require_text(note, "observed", at)
             if note.get("decision") not in DECISIONS:
                 raise ValueError(f"{at}.decision must be Keep, Adapt or Retire.")
-            if not isinstance(note.get("next_step", ""), str):
-                raise ValueError(f"{at}.next_step must be text.")
+            for key in REVIEW_FIELDS:
+                if not isinstance(note.get(key, ""), str):
+                    raise ValueError(f"{at}.{key} must be text.")
     for i, child in enumerate(data.get("children", [])):
         path = f"children[{i}].completed_rites"
         notes = child.get("completed_rites", {})
@@ -85,18 +130,66 @@ def summary(data: dict, as_of: date) -> dict[str, int]:
     return counts
 
 
+def note_details(note: dict) -> list[str]:
+    return [f"{label} — {note[key]}" for key, label in REVIEW_FIELDS.items()
+            if note.get(key, "").strip()]
+
+
+def linked_name(item: dict) -> str:
+    return " · ".join(filter(None, (item.get("practice_id"), item["practice"])))
+
+
+def independent_decisions(data: dict, as_of: date) -> list[tuple[dict, dict]]:
+    """Only explicit reports count. A later ordinary review cannot erase one."""
+    return sorted(
+        ((item, note) for item in data.get("family_practices", [])
+         for note in reviews(item, as_of) if note.get("independent_decision", "").strip()),
+        key=lambda pair: pair[1]["date"],
+    )
+
+
+def dashboard(data: dict, as_of: date) -> list[tuple[str, str]]:
+    decisions = independent_decisions(data, as_of)
+    if decisions:
+        item, note = decisions[-1]
+        latest = reviews(item, as_of)[-1]
+        return [
+            ("Last independent decision", f"{note['date']} · {linked_name(item)} — {note['independent_decision']}"),
+            ("Effect reported that day", note.get("benefit") or "Ask the person served."),
+            ("Still with the mentor that day", note.get("still_with_mentor") or "Ask what still needed help."),
+            ("Next step for this practice", f"{latest['decision']} · " + (
+                latest.get("next_step") or latest.get("duty_next") or
+                ("Does the duty continue?" if latest["decision"] == "Retire" else "Which decision can they try next?"))),
+        ]
+    for item in data.get("family_practices", []):
+        notes = reviews(item, as_of)
+        if item.get("entrusted_decision") and (not notes or notes[-1]["decision"] != "Retire"):
+            return [("Last independent decision", "None recorded"),
+                    ("Proposed decision", f"{linked_name(item)} — {item['entrusted_decision']}")]
+    return [("Last independent decision", "None recorded"),
+            ("For the next gathering", "Which decision could a willing learner take on?")]
+
+
+def service_links(data: dict, as_of: date, year: int) -> list[str]:
+    """Link only practices reviewed in this volume to the people they serve."""
+    return [f"{linked_name(item)} — {item['serves']}" for item in data.get("family_practices", [])
+            if item.get("serves") and reviews(item, as_of, year)]
+
+
 def annual_notes(data: dict, as_of: date, year: int) -> list[tuple[str, str]]:
     """Use one source for the Word and Markdown House Books."""
     rows = []
     for item in data.get("family_practices", []):
         for note in reviews(item, as_of, year):
-            text = note["observed"]
-            if note.get("next_step"):
-                text += "  Next time — " + note["next_step"]
-            rows.append((f"{note['date']} · {note['decision']} · {item['practice']}", text))
+            parts = [note["observed"], *note_details(note)]
+            if note["decision"] == "Retire" and not note.get("duty_next"):
+                parts.append("Does the duty continue in another form?")
+            rows.append((f"{note['date']} · {note['decision']} · {linked_name(item)}", "  ".join(parts)))
+    rows.sort(key=lambda row: row[0][:10])  # ISO dates, stable for same-day entries
     if not rows:
         rows.append(("Open question", "Who took the lead this year? What did they do in their own way?"))
     rows.append(("For the next household", "What should we keep, adapt or retire? What help would you welcome from us?"))
+    rows.extend(ANNUAL_QUESTIONS)
     return rows
 
 
@@ -107,7 +200,7 @@ def worksheet(data: dict[str, Any], as_of: date, forward_plan: dict) -> str:
         "At a meal or visit, tell one story. Let someone younger choose a part to try. "
         "Next time, let them lead while you help only where asked.",
         "",
-        "Ask together, **what would we still want our grandchildren to do if they never saw this page?**",
+        "**What good should still exist in three generations because our family took responsibility for it?**",
         "",
     ]
     if forward_plan["has_horizon"]:
@@ -137,10 +230,14 @@ def worksheet(data: dict[str, Any], as_of: date, forward_plan: dict) -> str:
             f"- **In a home of their own** · {field('household')}",
             f"- **Ask again** · {field('review_at')}", "",
         ])
+        if any(item.get(key) for key in LEGACY_FIELDS):
+            lines.extend(["### The responsibility behind the practice", ""])
+            lines.extend(f"- **{label}** · {item[key]}" for key, label in LEGACY_FIELDS.items() if item.get(key))
+            lines.append("")
         for note in reviews(item, as_of):
             lines.extend([f"**{note['date']} · {note['decision']}** — {note['observed']}", ""])
-            if note.get("next_step"):
-                lines.extend([f"Next time — {note['next_step']}", ""])
+            for detail in note_details(note):
+                lines.extend([detail, ""])
     lines.extend([
         "## When someone starts a household", "",
         "Ask each person what they loved growing up and what they would do differently. "
@@ -206,6 +303,12 @@ This page belongs to the people forming this household. Keep private answers in 
 - Which new tradition will we start together? Give it a place in a meal or visit we already keep.
 - Who will lead the first time? What small responsibility could a child or cousin grow into?
 - What help would we welcome from the older generation? What decisions will we make ourselves?
+
+## Our work and our neighbors
+
+- Which responsibility from either side still matters here? How can it change if we move or the family business closes?
+- Which decisions belong to each of us in earning, caring, teaching, faith and hospitality?
+- Whom could we invite to a meal or a project so young people can build friendships, meet mentors and learn a useful trade?
 
 ## A note to those who follow
 

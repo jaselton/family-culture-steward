@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Plan one family responsibility, offer a real decision to a learner, and record what happened. Works offline.">
 <title>What we pass on · Family Culture &amp; Heritage Steward</title>
 <style>
 :root{--ink:#193e34;--green:#24533f;--dim:#55675f;--line:#c6cec4;--paper:#fffef9;--ground:#f3f3eb;--serif:Georgia,"Times New Roman",serif}
@@ -68,6 +69,23 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
 .entry p{white-space:pre-line;overflow-wrap:anywhere}
 .entry button{padding:4px 8px}
 #mode{color:#5d4a24;border-left:3px solid #8b7542;padding-left:10px;font-size:14px;margin-bottom:18px}
+.reading{margin:0 0 24px;border-block:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;color:var(--green)}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+.reading p{font-size:14px;margin:6px 0 8px}
+.reading button{padding:6px 0}
+.reading select{font-size:14px}
+details.extra{margin-top:18px;padding:5px 0;border-top:1px solid var(--line)}
+details.extra[open]{padding-left:17px;border-left:2px solid #aab9a0;border-top:0}
+.extra input,.extra textarea{font-size:16px}
+#mode button{padding:0 4px}
+#mode p{color:inherit}
+#folio,.entry strong{font-variant-numeric:tabular-nums}
+h1,p,dd{text-wrap:pretty}
+select,.pair>div{min-width:0}
+#record{margin-top:12px}
+#pledge{margin-top:20px}
+#statement{white-space:pre-line;overflow-wrap:anywhere;line-height:1.8}
 @media(prefers-reduced-motion:no-preference){.page:not([hidden]){animation:enter .24s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
 @media(max-width:900px){main{gap:4%}.pair{gap:9px}.brand{font-size:17px}nav small{display:none}aside{padding:15px}article{padding:23px 25px}.actions{gap:4px}}
 @media(max-width:760px){
@@ -79,7 +97,8 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
   @page{margin:14mm}
   body,aside{background:white}main{display:block;width:100%;padding:0}
   header,section,.bottom,aside .row{display:none}
-  aside{padding:0}article{padding:12mm;box-shadow:none;border:0;font-size:12pt}
+  aside{padding:0}article{box-shadow:none;border:0;padding:3mm;font-size:10.5pt;line-height:1.28}dt{margin-top:9px}
+  .paperhead svg{height:46px}h2{font-size:22pt;margin:12px 0 6px}
   .paperhead{break-after:avoid}article:before{display:none}footer{break-inside:avoid}
 }
 </style>
@@ -116,14 +135,30 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
 <section aria-label="Plan editor" id="editor">
   <noscript>Enable JavaScript in this local file to edit and print a plan.</noscript>
   <nav aria-label="Practice steps">
-    <button><small>01</small>Story</button><button><small>02</small>Practice</button>
+    <button><small>01</small>Purpose</button><button><small>02</small>Work</button>
     <button><small>03</small>Handoff</button><button><small>04</small>Review</button>
   </nav>
   <p id="privacy" class="intro" hidden>Saving includes the entire file you opened, even fields this page doesn’t show. Keep it private.</p>
-  <p id="mode" hidden>Fictional Mercer example. Choose “Start fresh” to make your own plan.</p>
+  <div id="mode" hidden>Fictional Mercer example. <button id="own" class="link">Start my own plan</button></div>
   <div class="page">
-    <h1>What do you want to pass on?</h1>
-    <p class="intro">Think of something you hope a grandchild will still do. Start with a family memory, or a tradition you wish you’d had.</p>
+    <h1>What should last for three generations?</h1>
+    <p class="intro">What good should still exist because your family took responsibility for it? Start with a memory or a need you see today.</p>
+    <details class="reading" id="reading">
+      <summary>Reading <em>Leaving a Legacy</em>? Try a conversation</summary>
+      <p>An independent companion to Johann Kurtz’s book. Choose any theme. Use your own experience, even if you haven’t read the book.</p>
+      <label for="theme">Reading theme</label>
+      <select id="theme">
+        <option>Giving Is Not Charity</option>
+        <option>Raising Children Worthy of Empires</option>
+        <option>A Thousand Year Estate</option>
+        <option>How They Take Power</option>
+      </select>
+      <p id="prompt" aria-live="polite"></p>
+      <div class="row">
+        <button id="begin" class="link">Try this exercise</button>
+        <button id="workshop" class="link">See the Mercer workshop</button>
+      </div>
+    </details>
     <div class="pair">
       <div><label for="family">Family or household</label><input id="family" placeholder="A name or nickname"></div>
       <div><label for="pillar">Pillar</label><input id="pillar" list="pillars" placeholder="Choose or write your own"><datalist id="pillars"></datalist></div>
@@ -133,6 +168,18 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
     <p class="hint">Say who remembers it, or name the source. It’s fine to say you’re starting today.</p>
     <label for="standard">What do you hope they learn?</label>
     <textarea id="standard" rows="2" placeholder="There’s room at our table for someone new."></textarea>
+    <details class="extra" id="purpose">
+      <summary>Our mission and the people we serve</summary>
+      <label for="mission">What is our family’s mission?</label>
+      <textarea id="mission" rows="2" placeholder="We love our neighbors by sharing the skills we’ve been given."></textarea>
+      <p class="hint">This updates the Charter for the whole family. Agree on the wording together.</p>
+      <label for="duty">Which responsibility should outlast this practice?</label>
+      <textarea id="duty" rows="2" placeholder="Keep a place for a beginner."></textarea>
+      <label for="serves">Who asked for help, and what do they need?</label>
+      <input id="serves" placeholder="New neighbors who want to learn a trade">
+      <label for="sign_of_help">How will you know it helped?</label>
+      <input id="sign_of_help" placeholder="A neighbor can do the repair alone.">
+    </details>
   </div>
   <div class="page" hidden>
     <h1>Who gets the next turn?</h1>
@@ -146,12 +193,39 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
     </div>
     <label for="teach_back">What can they lead and teach someone else?</label>
     <textarea id="teach_back" rows="3" placeholder="Let them welcome the guest, then show a cousin how to introduce everyone."></textarea>
+    <details class="extra" id="enterprise">
+      <summary>Work, resources and shared leadership</summary>
+      <label for="resource">What must you build, maintain or learn?</label>
+      <textarea id="resource" rows="2" placeholder="A workbench, a set of tools and time with a mentor"></textarea>
+      <label for="stewards">Which decisions belong to each steward?</label>
+      <textarea id="stewards" rows="2" placeholder="One of us welcomes new learners. The other looks after the shop."></textarea>
+      <p class="hint">Include care, worship, hospitality and teaching. Who could introduce a young person to a mentor or a new circle of friends?</p>
+      <div class="pair">
+        <div><label for="practice_id">Practice ID (optional)</label><input id="practice_id" placeholder="workbench"></div>
+        <div><label for="rite_age">Related rite</label><select id="rite_age"><option value="">No age chosen</option></select></div>
+      </div>
+      <label for="holding_id">Related holding</label><select id="holding_id"></select>
+      <p class="hint">Open a plan with a holdings ledger to link an asset. A rite is an invitation. Record completion separately.</p>
+    </details>
   </div>
   <div class="page" hidden>
-    <h1>Leave room for a new home.</h1>
+    <h1>What will you entrust to them?</h1>
+    <details class="extra" id="authority">
+      <summary>The decision and its limits</summary>
+      <label for="entrusted_decision">What can the learner choose without permission?</label>
+      <textarea id="entrusted_decision" rows="2" placeholder="Choose a repair and how to teach it."></textarea>
+      <label for="limits">When should they ask for help?</label>
+      <input id="limits" placeholder="An adult still supervises the tools.">
+      <p class="hint">Ask what the mentor will stop deciding. Give the learner room to decline or try a smaller part.</p>
+    </details>
     <p class="intro">Each household gets to choose. Invite both sides to bring a tradition, then ask what they’d like to begin together.</p>
     <label for="household">What might they keep, blend or change?</label>
     <textarea id="household" rows="4" placeholder="One of us grew up with Sunday supper, the other with Saturday pancakes. We’ll host breakfast and ask the grandparents to bring a recipe."></textarea>
+    <details class="reading" id="pledge">
+      <summary>Read our draft aloud</summary>
+      <p id="statement"></p>
+      <p class="hint">An empty space is an invitation. Ask before promising anyone’s time.</p>
+    </details>
     <label for="review_at">When will you ask how it went?</label>
     <input id="review_at" placeholder="Over coffee after the next family breakfast">
     <p class="hint">Choose Save plan above. After you try the practice, reopen your file to record what happened.</p>
@@ -159,6 +233,18 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
   <div class="page" hidden>
     <h1>What actually happened?</h1>
     <p class="intro">Ask the learner what they’d do differently. Add a note each time you revisit the practice. The family can also let it go.</p>
+    <details class="reading">
+      <summary>Six questions for the annual family review</summary>
+      <ol>
+        <li>What have we inherited, and how do we know?</li>
+        <li>What have we built or learned to maintain?</li>
+        <li>Who benefits, and what did they say helped?</li>
+        <li>Who can do the work and teach another person?</li>
+        <li>What did someone younger decide independently?</li>
+        <li>What would continue in each home without us?</li>
+      </ol>
+      <p>Let the learner speak first. Record only what everyone agrees to share.</p>
+    </details>
     <div id="history"></div>
     <div class="pair">
       <div><label for="date">Date you talked</label><input type="date" id="date" min="0001-01-01" max="9999-12-31"></div>
@@ -166,9 +252,20 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
     </div>
     <label for="observed">What did the learner notice or do?</label>
     <textarea id="observed" rows="2" placeholder="The kids asked to invite a neighbor who lives alone."></textarea>
+    <details class="extra" id="evidence">
+      <summary>Independent decisions and the people served</summary>
+      <label for="independent_decision">What did they decide without prompting?</label>
+      <textarea id="independent_decision" rows="2" placeholder="Leave blank until you see a decision."></textarea>
+      <label for="benefit">What changed for the person served?</label>
+      <textarea id="benefit" rows="2" placeholder="Our neighbor repaired the second tire unaided."></textarea>
+      <label for="still_with_mentor">What still depended on the mentor?</label>
+      <input id="still_with_mentor" placeholder="The owner arranged the day.">
+      <label for="duty_next">If the practice changes or ends, what continues?</label>
+      <textarea id="duty_next" rows="2" placeholder="After the shop closes we could still teach at a mending table."></textarea>
+    </details>
     <label for="next_step">Who takes the next turn, and how?</label>
     <textarea id="next_step" rows="2" placeholder="The cousins will choose the guest and make the invitations."></textarea>
-    <button id="record" class="outline" style="margin-top:12px">Add dated note</button>
+    <button id="record" class="outline" aria-controls="history">Add dated note</button>
   </div>
   <p role="alert" class="notice" id="error" hidden></p>
   <div class="controls">
@@ -198,8 +295,30 @@ footer{border-top:1px solid #98a691;padding-top:12px;margin-top:24px;display:fle
 const $ = id => document.getElementById(id);
 const pages = [...document.querySelectorAll(".page")];
 const tabs = [...document.querySelectorAll("nav button")];
-const fields = ["pillar","origin","standard","practice","occasion","mentor","learner","teach_back","household","review_at"];
-const noteFields = ["date","decision","observed","next_step"];
+const fields = ["pillar","origin","standard","practice","occasion","mentor","learner","teach_back","household","review_at",
+  "duty","serves","sign_of_help","resource","stewards","practice_id","rite_age","holding_id","entrusted_decision","limits"];
+const details = {
+  independent_decision:"Decided independently", benefit:"Effect on others",
+  still_with_mentor:"Still with the mentor", duty_next:"What continues", next_step:"Next time"
+};
+const noteFields = ["date","decision","observed",...Object.keys(details)];
+const ages = ["7","12","16","18","21","25","30"];
+for (const age of ages) $("rite_age").add(new Option("Age "+age,age));
+const exercises = [
+  ["If we stopped showing up, who would miss us? Ask them what would help before promising anything.",0,"purpose","serves"],
+  ["Which real job could a young person try alongside a mentor and then teach to someone else?",1,"enterprise","teach_back"],
+  ["Who cares for the tools, home or enterprise that makes this possible? What if it disappeared?",1,"enterprise","resource"],
+  ["What will an older steward stop deciding? Agree on one decision, its boundaries and a day to try it.",2,"authority","entrusted_decision"]
+];
+function showTheme() { text("prompt", exercises[$("theme").selectedIndex][0]); }
+function noteText(note) {
+  return [note.observed,...Object.entries(details).filter(([k]) => note[k]).map(([k,label]) =>
+    label+" — "+note[k])].join("\n");
+}
+function holdings(obj) {
+  const list = obj.patrimony_ledger?.holdings;
+  return Array.isArray(list) ? list.filter(h => typeof h?.id === "string" && h.id.trim()) : [];
+}
 const sample = {
   family_name: "Mercer Family",
   family_practices: [{
@@ -214,6 +333,58 @@ const sample = {
     reviews:[{date:"2026-05-18",observed:"Clara chose seeds before we asked. Our neighbor wanted basil for soup, so we took the beans home.",
               decision:"Adapt",next_step:"Clara will ask the neighbor first and let Owen lead the planting."}]
   }]
+};
+const workshop = {
+  "family_name": "Mercer Family",
+  "mission": "The Mercer Family builds a multi-generational home culture grounded in faith, family kinship, service to neighbors and community, lifelong learning, and physical endurance.",
+  "patrimony_ledger": {
+    "holdings": [
+      {
+        "id": "SHOP",
+        "name": "Mercer workshop",
+        "asset_class": "Patrimony — Family Enterprise",
+        "role": "Tool care and repair lessons",
+        "target_owner": "Family shop",
+        "purpose": "Keep a place for a beginner.",
+        "prepared_steward": "Thomas"
+      }
+    ]
+  },
+  "family_practices": [
+    {
+      "pillar": "Service",
+      "origin": "When a supplier failed in 2021, the shop kept two apprentices and cut household expenses. Our family wrote that choice down.",
+      "standard": "Our faith calls us to love our neighbors. We want young people in this town to have someone willing to teach them a trade.",
+      "practice": "Teach one repair on an open Saturday.",
+      "occasion": "Parish repair day",
+      "mentor": "Thomas",
+      "learner": "A returning apprentice",
+      "teach_back": "Teach a neighbor, then watch them try it.",
+      "household": "A branch without a shop could host a mending table.",
+      "review_at": "Sunday supper",
+      "reviews": [
+        {
+          "date": "2026-11-07",
+          "decision": "Adapt",
+          "observed": "The apprentice taught a neighbor to patch a tire.",
+          "independent_decision": "The apprentice chose the repair and led the lesson.",
+          "benefit": "The neighbor fixed a second tire unaided.",
+          "still_with_mentor": "Thomas organized the day.",
+          "next_step": "Offer the apprentice the parish scheduling and invitations."
+        }
+      ],
+      "practice_id": "bench",
+      "duty": "Keep a place at the workbench for a beginner.",
+      "serves": "Beginners at the parish repair day.",
+      "resource": "The family shop, hand tools and time to teach.",
+      "stewards": "Hannah welcomes learners. Thomas maintains the shop.",
+      "entrusted_decision": "Choose the repair and how to teach it.",
+      "limits": "Thomas supervises tool safety.",
+      "sign_of_help": "A beginner can repeat the repair alone.",
+      "holding_id": "SHOP",
+      "rite_age": "16"
+    }
+  ]
 };
 let data, current, step, dirty = false;
 const plans = () => data.family_practices;
@@ -253,6 +424,9 @@ function draw() {
   text("heading", p.practice || "Our family tradition");
   text("why", p.standard || "What do we hope our grandchildren will carry with them?");
   text("owner", data.family_name || "Our household");
+  const draft = [["Our duty",p.duty || p.standard],["Who we serve",p.serves],["What we bring",p.resource],
+    ["Willing learner",p.learner],["Decision offered",p.entrusted_decision],["How we’ll know",p.sign_of_help]];
+  text("statement", draft.map(([name,value]) => name+" · "+(value?.trim() || "_____")).join("\n"));
   text("folio", String(current+1).padStart(2,"0") + " / " + String(plans().length).padStart(2,"0"));
   $("which").options[current].text = label(p,current);
   $("preview").replaceChildren();
@@ -263,12 +437,16 @@ function draw() {
     $("preview").append(dt,dd);
   }
   line("Where it began", p.origin || "A memory, a family story or a new beginning.");
+  if (p.duty || p.serves) line("Our responsibility", [p.duty,p.serves].filter(Boolean).join("\n"));
+  if (p.resource || p.stewards) line("What we care for", [p.resource,p.stewards].filter(Boolean).join("\n"));
   line("Together", [p.occasion,p.mentor && "Guide · "+p.mentor,p.learner && "Learner · "+p.learner].filter(Boolean).join("\n") || "Who could show us how? Who wants a turn?");
   line("Their turn to lead", p.teach_back || "What could they teach someone younger?");
+  if (p.entrusted_decision || p.limits) line("Decision offered", [p.entrusted_decision,p.limits].filter(Boolean).join(" "));
+  if (p.sign_of_help) line("What to look for",p.sign_of_help);
   line("In a home of their own", p.household || "Which part might take a new form in their household?");
   line("When we meet again",p.review_at || "Ask what worked and what they would change.");
   for (const note of [...(p.reviews || [])].sort((a,b) => a.date.localeCompare(b.date))) {
-    line(note.date+"  ·  "+note.decision,note.observed+(note.next_step ? "\nNext time — "+note.next_step : ""));
+    line(note.date+"  ·  "+note.decision,noteText(note));
   }
 }
 function showNotes() {
@@ -278,7 +456,7 @@ function showNotes() {
     const body = document.createElement("p"), remove = document.createElement("button");
     entry.className = "entry";
     title.textContent = note.date+" · "+note.decision;
-    body.textContent = [note.observed,note.next_step].filter(Boolean).join("\n");
+    body.textContent = noteText(note);
     remove.textContent = "Remove note";
     remove.onclick = () => {
       if (!confirm("Remove this dated note from the current plan?")) return;
@@ -296,14 +474,22 @@ function selectPlan(index, focus=true) {
   $("remove").hidden = plans().length === 1;
   for (const key of fields) $(key).value = active()[key] || "";
   for (const key of noteFields) $(key).value = "";
+  for (const panel of document.querySelectorAll("details.extra")) {
+    panel.open = [...panel.querySelectorAll("input,textarea,select")].some(el => el.value);
+  }
+  $("evidence").open = Boolean(active().entrusted_decision || active().serves);
+  document.querySelectorAll(".reading").forEach(panel => { panel.open = false; });
   showNotes(); draw(); go(0,focus);
 }
-function load(record={}, demo=false) {
+function load(record={}, demo=false, imported=false) {
   data = record;
   if (!data.family_practices?.length) data.family_practices = [{}];
   $("family").value = data.family_name || "";
+  $("mission").value = data.mission || "";
+  $("holding_id").replaceChildren(new Option("No linked holding",""),...holdings(data).map(h =>
+    new Option(h.id+" · "+(h.name || "Holding"),h.id)));
   $("mode").hidden = !demo;
-  $("privacy").hidden = Object.keys(data).every(k => ["family_name","family_practices"].includes(k));
+  $("privacy").hidden = !imported;
   const choices = data.pillars?.map(p => p?.pillar).filter(Boolean);
   $("pillars").replaceChildren(...(choices?.length ? choices : ["Faith","Family","Service","Intellectual","Physical"]).map(name => new Option(name,name)));
   selectPlan(0,false);
@@ -315,7 +501,7 @@ function recordNote(required=false) {
   if (!required && !Object.values(note).some(Boolean)) return true;
   if (!note.date || !$("date").validity.valid || !note.observed || !note.decision) {
     go(3);
-    message("Add the date, what happened and your decision, or clear all four review fields.");
+    message("Add the date, what happened and your decision, or clear all review fields.");
     return false;
   }
   (active().reviews ||= []).push(note);
@@ -332,6 +518,15 @@ function save() {
     message("Describe the practice before saving, or remove this empty practice.");
     return;
   }
+  const duplicate = plans().findIndex((p,i) => p.practice_id?.trim() &&
+    plans().some((q,j) => j < i && q.practice_id?.trim() === p.practice_id.trim()));
+  if (duplicate !== -1) {
+    selectPlan(duplicate); go(1); $("enterprise").open = true; $("practice_id").focus();
+    message("Choose a different practice ID or leave it blank."); return;
+  }
+  if (!plans().every(p => !p.holding_id || holdings(data).filter(h => h.id === p.holding_id).length === 1)) {
+    message("Each linked holding needs a unique ID. Remove the link or correct the ledger."); return;
+  }
   const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
   const link = document.createElement("a");
   link.href = url;
@@ -346,14 +541,22 @@ function validPlan(obj) {
   const string = s => typeof s === "string";
   const day = s => string(s) && /^\d{4}-\d\d-\d\d$/.test(s) && !s.startsWith("0000") &&
     Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s;
-  return record(obj) && !("outputs" in obj) && ("family_practices" in obj || "family_name" in obj || "pillars" in obj) &&
+  const ids = new Set();
+  function validLinks(p) {
+    const id = p.practice_id?.trim();
+    if (id && ids.has(id)) return false;
+    if (id) ids.add(id);
+    return (!p.rite_age || ages.includes(p.rite_age)) &&
+      (!p.holding_id || holdings(obj).filter(h => h.id === p.holding_id).length === 1);
+  }
+  return record(obj) && !("outputs" in obj) && (!("mission" in obj) || string(obj.mission)) && ("family_practices" in obj || "family_name" in obj || "pillars" in obj) &&
     (!("family_name" in obj) || string(obj.family_name)) &&
     (!("pillars" in obj) || (Array.isArray(obj.pillars) && obj.pillars.every(p => record(p) && string(p.pillar)))) &&
     (!("family_practices" in obj) || (Array.isArray(obj.family_practices) && obj.family_practices.every(p =>
-      record(p) && string(p.practice) && p.practice.trim() && fields.every(k => !(k in p) || string(p[k])) &&
+      record(p) && string(p.practice) && p.practice.trim() && fields.every(k => !(k in p) || string(p[k])) && validLinks(p) &&
       (!("reviews" in p) || (Array.isArray(p.reviews) && p.reviews.every(n =>
         record(n) && day(n.date) && ["Keep","Adapt","Retire"].includes(n.decision) &&
-        string(n.observed) && n.observed.trim() && (!("next_step" in n) || string(n.next_step))))))));
+        string(n.observed) && n.observed.trim() && noteFields.every(k => !(k in n) || string(n[k]))))))));
 }
 const replaceOK = () => !dirty || confirm("Replace your unsaved work on this page?");
 $("open").onclick = () => $("file").click();
@@ -364,13 +567,21 @@ $("file").onchange = async () => {
   try {
     const record = JSON.parse(await file.text());
     if (!validPlan(record)) throw Error("format");
-    if (replaceOK()) load(record, file.name.startsWith("fictional-mercer-plan"));
+    if (replaceOK()) load(record, file.name.startsWith("fictional-mercer-plan"), true);
   } catch {
-    message("Couldn’t open that file. Choose a family JSON plan with valid dated notes. Your current work is still here.");
+    message("Couldn’t open that file. Check the plan’s dated notes, unique practice IDs and links to holdings or rites. Your current work is still here.");
   }
 };
+$("theme").onchange = showTheme;
+showTheme();
+$("begin").onclick = () => {
+  const [,page,panel,field] = exercises[$("theme").selectedIndex];
+  go(page); $(panel).open = true; $(field).focus();
+};
+$("workshop").onclick = () => { if (replaceOK()) load(JSON.parse(JSON.stringify(workshop)),true); };
 $("example").onclick = () => { if (replaceOK()) load(JSON.parse(JSON.stringify(sample)),true); };
 $("clear").onclick = () => { if (replaceOK()) { load(); $("family").focus(); } };
+$("own").onclick = $("clear").onclick;
 $("which").onchange = () => {
   const index = $("which").selectedIndex;
   $("which").selectedIndex = current;
@@ -390,6 +601,8 @@ $("record").onclick = () => recordNote(true);
 tabs.forEach((tab,i) => { tab.onclick = () => go(i); });
 $("back").onclick = () => step ? go(step-1) : $("print").scrollIntoView({block:"start"});
 $("next").onclick = () => step === 3 ? save() : go(step+1);
+$("mission").oninput = () => { data.mission = $("mission").value; changed(); };
+$("decision").onchange = () => { if ($("decision").value === "Retire") $("evidence").open = true; };
 $("family").oninput = () => { data.family_name = $("family").value; changed(); draw(); };
 fields.forEach(k => { $(k).oninput = () => { active()[k] = $(k).value; changed(); draw(); }; });
 noteFields.forEach(k => { $(k).oninput = changed; });

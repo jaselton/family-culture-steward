@@ -1540,6 +1540,25 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ws_pillars.column_dimensions[col].width = width
     for r in range(pil_start, pil_end + 1):
         ws_pillars.row_dimensions[r].height = 88
+    def text_rows(sheet, start, title, headers, rows):
+        """A read-only snapshot outside the live formula and filter ranges."""
+        sheet.merge_cells(start_row=start, start_column=1, end_row=start, end_column=len(headers))
+        bar = sheet.cell(start, 1, title)
+        bar.font, bar.fill = hdr_font, subhdr_fill
+        sheet.row_dimensions[start].height = 22
+        for col, heading in enumerate(headers, 1):
+            cell = sheet.cell(start + 1, col, heading)
+            cell.font, cell.fill, cell.border = hdr_font, hdr_fill, hdr_border
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+        sheet.row_dimensions[start + 1].height = 36
+        for row, values in enumerate(rows, start + 2):
+            for col, value in enumerate(values, 1):
+                cell = sheet.cell(row, col, value)
+                cell.data_type = "s"
+                cell.font, cell.fill, cell.border = body_font, zebra if row % 2 else white_fill, thin
+                cell.alignment = Alignment(vertical="center", wrap_text=True)
+            sheet.row_dimensions[row].height = 106
+
     items = data.get("family_practices", [])
     for idx, item in enumerate(items or [{}], 1):
         notes = family_practices.reviews(item, as_of)
@@ -1547,7 +1566,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         review = (f"{latest['date']} · {latest['decision']}\n{latest.get('next_step', '')}" if latest
                   else item.get("review_at") or "Ask what worked at the next gathering.")
         values = (item.get("pillar") or "Choose a pillar",
-                  "\n".join(filter(None, (item.get("practice"), item.get("occasion")))) or "What small job can we do together?",
+                  "\n".join(filter(None, (family_practices.linked_name(item) if item else "", item.get("occasion"))))
+                  or "What small job can we do together?",
                   (item.get("mentor") or "Who can show us?") + "\n→ " + (item.get("learner") or "Who wants a turn?"),
                   item.get("teach_back") or "What can they teach someone else?",
                   item.get("household") or "What would they keep or change?", review)
@@ -1701,6 +1721,14 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     ws_rites.column_dimensions["I"].width = 48
     ws_rites.column_dimensions["J"].width = 44
     ws_rites.column_dimensions["K"].width = 38
+    linked_rites = [item for item in items if item.get("rite_age")]
+    if linked_rites:
+        text_rows(ws_rites, rites_end + 3, "PRACTICES TO TRY   /   Record completion separately in column K",
+                  ("Age", "Practice ID", "Pillar", "Guide", "Practice", "Learner", "Holding", "Review at",
+                   "Decision to offer", "Boundaries", "Teach someone else"),
+                  [[item.get(key, "") for key in ("rite_age", "practice_id", "pillar", "mentor", "practice",
+                    "learner", "holding_id", "review_at", "entrusted_decision", "limits", "teach_back")]
+                   for item in linked_rites])
 
     # ------------------------------------------------------------------
     # Tab 7: Methodology & Privacy Guide
@@ -1996,6 +2024,27 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
 
     ws_patrimony.freeze_panes = "A6"
     _auto_fit(ws_patrimony)
+    plans = [item for item in items if any(item.get(key) for key in family_practices.LEGACY_FIELDS)]
+    if plans:
+        for col in "ABCDEFGHI":
+            ws_patrimony.column_dimensions[col].width = max(
+                ws_patrimony.column_dimensions[col].width, 18 if col == "A" else 30)
+        text_rows(ws_patrimony, dw_note_row + 2, "SECTION D · RESPONSIBILITIES AND SUCCESSION   /   Plans at export",
+                  ("Practice", "Duty", "Who benefits", "Resource and holding ID", "Who tends it",
+                   "Learner and rite age", "Decision to offer", "When to seek help", "What to look for"),
+                  [(family_practices.linked_name(i), i.get("duty", ""), i.get("serves", ""),
+                    "\n".join(filter(None, (i.get("resource"), i.get("holding_id")))), i.get("stewards", ""),
+                    "\n".join(filter(None, (i.get("learner"), i.get("rite_age")))), i.get("entrusted_decision", ""),
+                    i.get("limits", ""), i.get("sign_of_help", "")) for i in plans])
+    decisions = family_practices.independent_decisions(data, as_of)
+    if decisions:
+        text_rows(ws_patrimony, dw_note_row + (len(plans) + 5 if plans else 2),
+                  "DECISIONS REPORTED BY THE FAMILY   /   Dated observations",
+                  ("Date", "Practice", "Observed", "Independent decision", "Effect on others",
+                   "Still with mentor", "Choice", "Continuing duty", "Next step"),
+                  [(n["date"], family_practices.linked_name(i), n["observed"], n["independent_decision"],
+                    n.get("benefit", ""), n.get("still_with_mentor", ""), n["decision"],
+                    n.get("duty_next", ""), n.get("next_step", "")) for i, n in decisions])
 
     # ------------------------------------------------------------------
     # Tab 1: Family Dashboard (Live Cross-Sheet Formulas)
@@ -2074,7 +2123,7 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ("Annual Calendar Events", f"=COUNTA('Annual Family Calendar'!D{cal_start}:D{cal_end})", "0", "Birthdays, ancestor anniversaries, traditions & reunions"),
         ("Ancestor Anniversaries ('On This Day')", f"=COUNTIF('Annual Family Calendar'!C{cal_start}:C{cal_end},\"Ancestor Anniversary\")", "0", "Calendar moments to tell ancestor stories as lessons for the next generation"),
         ("Core Family Pillars Defined", f"=COUNTA('Family Standards & Traditions'!A{pil_start}:A{pil_end})", "0", "Shared standards passed down across generations"),
-        ("Overall Culture Readiness", None, "@", "ACTIVE once standards and calendar rhythm are populated"),
+        ("Plan set up", None, "@", "A calendar entry and at least one pillar"),
     ])
     r_cal = cult_rows["Annual Calendar Events"]
     r_pil = cult_rows["Core Family Pillars Defined"]
@@ -2085,6 +2134,19 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
         ("Practices Awaiting a First Review", counts["unreviewed"], "0", "See Family Standards & Traditions below the pillars"),
         ("Practices Reviewed", len(items) - counts["unreviewed"], "0", "One per practice with a dated note as of export"),
     ])
+
+    _dash_section("SUCCESSION   /   What the family reported through " + as_of.isoformat())
+    for label, value in family_practices.dashboard(data, as_of):
+        ws_dash.merge_cells(start_row=dash_row, start_column=2, end_row=dash_row, end_column=4)
+        for col, content in enumerate((label, value), 1):
+            cell = ws_dash.cell(dash_row, col, content)
+            cell.data_type = "s"
+            cell.font, cell.border = bold_font if col == 1 else body_font, thin
+            cell.fill = zebra if dash_row % 2 else white_fill
+            cell.alignment = Alignment(vertical="center", wrap_text=True)
+        ws_dash.row_dimensions[dash_row].height = 52
+        dash_row += 1
+    dash_row += 1
 
     # Section: Rites of Passage
     _dash_section("RITES OF PASSAGE & PACE TRACKER")
@@ -2121,8 +2183,8 @@ def build_workbook(data: Dict[str, Any], out_path: Path, as_of: date) -> None:
     r_kin_current = kin_rows["Current Contacts (On Cadence)"]
     ws_dash.cell(row=kin_rows["Kin Network Health Score"], column=2, value=f"=IF(B{r_kin_total}=0,1,B{r_kin_current}/B{r_kin_total})")
     ws_dash.cell(
-        row=cult_rows["Overall Culture Readiness"], column=2,
-        value=f"=IF(AND(B{r_cal}>0,B{r_pil}>0,B{r_kin_total}>=0),\"ACTIVE\",\"STARTER\")",
+        row=cult_rows["Plan set up"], column=2,
+        value=f'=IF(AND(B{r_cal}>0,B{r_pil}>0),"YES","IN PROGRESS")',
     )
 
     # Section: Lineage (supporting check) — placed below the legacy sections
@@ -3076,6 +3138,7 @@ def build_house_book_docx(
         ("Church, Civic Body, or Service Commitment: ", beyond["church_civic_or_service"]),
         ("Other Families We Serve Alongside: ", beyond["families_served_alongside"]),
         ("Shared Service Commitment: ", beyond["shared_service_commitment"]),
+        *[("Practice reviewed · ", line) for line in family_practices.service_links(data, as_of, chronicle_year)],
     ]:
         p_b = doc.add_paragraph()
         p_b.paragraph_format.space_after = Pt(3)
@@ -3490,6 +3553,8 @@ Each year ahead of the Annual Clan Gathering, drop 1–2 pages (plain `.md`, pho
         f"""# {family_name} — Annual 3rd-Gen Drift Audit & Collapse Ledger
 
 ## Annual 3rd-Gen Drift Audit ({drift_audit.get('year', chronicle_year)})
+Before the next gathering, take turns naming the decisions each of you makes in work, hospitality, worship, teaching and care. Where is one of you carrying too much? Invite another household to say which responsibility it wants to share or change. Let it decide.
+
 Open [What we want to pass on](family_practices.md) together. Ask the youngest person who led a practice what they would change. Put their own words in the House Book with permission. Check the [steward handoff log](../STEWARD-HANDOFF.md) for anything another person could not find or open.
 
 1. **Five Capitals Check (1–5 each):** Human (health/character) • Intellectual (lessons transferred) • Social (family trust & community standing) • Spiritual/Legacy (shared mission) • Financial (serving the first four).
@@ -3629,6 +3694,7 @@ Once a month, capture 3 light items (skip cleanly with zero guilt if a month is 
         f"- **Church, Civic Body, or Service Commitment:** {beyond_md['church_civic_or_service']}",
         f"- **Other Families We Serve Alongside:** {beyond_md['families_served_alongside']}",
         f"- **Shared Service Commitment:** {beyond_md['shared_service_commitment']}",
+        *[f"- **Practice reviewed** · {line}" for line in family_practices.service_links(data, as_of, chronicle_year)],
         "",
         "## What Do You Live For? What Would You Die For?",
         "Revisit both questions at the annual renewal. Each person answers in their own words. No new recurring slot.",
@@ -4022,6 +4088,7 @@ def build_summary(
             "patrimony_holdings": len(holdings),
             "formation_support_entries": len(support),
             "family_practices": family_practices.summary(data, as_of),
+            "independent_decisions_reported": len(family_practices.independent_decisions(data, as_of)),
         },
         "culture_summary": {
             "pillars_defined": len(data["pillars"]),

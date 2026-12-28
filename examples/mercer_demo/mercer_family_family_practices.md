@@ -2,7 +2,7 @@
 
 At a meal or visit, tell one story. Let someone younger choose a part to try. Next time, let them lead while you help only where asked.
 
-Ask together, **what would we still want our grandchildren to do if they never saw this page?**
+**What good should still exist in three generations because our family took responsibility for it?**
 
 We hope our children and grandchildren will be known for telling the truth, keeping cousins close, showing up for neighbors, checking the record, and staying steady outdoors.
 
@@ -49,6 +49,41 @@ Next time — Ask the cousin to pick a recipe and invite someone who remembers m
 - **Let them lead** · Find Walter in the archive without help. Show a cousin which part of his story the source supports and label the rest as family lore.
 - **In a home of their own** · Keep a copy that opens without the older steward’s account. Add a story from the other side with permission.
 - **Ask again** · House Book sealing
+
+## 4. Teach one repair on an open Saturday.
+
+- **Pillar** · Service
+- **Where it comes from** · When a supplier failed in 2021, the shop kept two apprentices and cut household expenses. Our family wrote that choice down.
+- **What matters** · Our faith calls us to love our neighbors. We want young people in this town to have someone willing to teach them a trade.
+- **When we will try it** · Parish repair day
+- **Who will show us** · Thomas
+- **Who wants a turn** · A returning apprentice
+- **Let them lead** · Teach a neighbor, then watch them try it.
+- **In a home of their own** · A branch without a shop could host a mending table.
+- **Ask again** · Sunday supper
+
+### The responsibility behind the practice
+
+- **Practice ID** · bench
+- **Responsibility to carry forward** · Keep a place at the workbench for a beginner.
+- **People or institution served** · Beginners at the parish repair day.
+- **What we will build or care for** · The family shop, hand tools and time to teach.
+- **Who looks after each part** · Hannah welcomes learners. Thomas maintains the shop.
+- **Decision offered to the learner** · Choose the repair and how to teach it.
+- **Limits and when to ask for help** · Thomas supervises tool safety.
+- **How we hope to tell it helped** · A beginner can repeat the repair alone.
+- **Holding ID** · SHOP
+- **Related milestone age** · 16
+
+**2026-11-07 · Adapt** — The apprentice taught a neighbor to patch a tire.
+
+Decided without prompting — The apprentice chose the repair and led the lesson.
+
+What changed for those served — The neighbor fixed a second tire unaided.
+
+Still with the older steward — Thomas organized the day.
+
+Next time — Offer the apprentice the parish scheduling and invitations.
 
 ## When someone starts a household
 

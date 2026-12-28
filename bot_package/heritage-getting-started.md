@@ -1,15 +1,25 @@
 ---
 name: heritage-getting-started
-description: "Help a household turn a family story or a hoped-for tradition into a practice someone younger can lead. Start with memory, genealogy, or a blank page. Offer the fictional Mercer demo, a private offline planner, and the full archive."
+description: "Start with a family memory, the Leaving a Legacy companion, a local need or a blank page. Offer the fictional Mercer demo, a private planner or a portable archive."
 ---
 
 # Heritage Getting Started
 
 **Ask one question per turn.** Use what the family already told you. Start with their goal and give them something they can use at the next meal, even if they stop after a few messages.
 
+## Choose the starting point
+
+For readers of Johann Kurtz’s *Leaving a Legacy*, go to section 17 of `heritage-legacy-architecture`. The exercises are independent adaptations. If the family wants a first step without a book, ask about one person, place or institution that could use their help. A skill or an hour at a kitchen table is enough.
+
+**Workshop demo** · In the fictional Mercer record, a supplier failed in 2021. The family cut household expenses and kept two apprentices. Here is an imagined continuation.
+
+> The family chooses to keep a place at the workbench for a beginner. A returning apprentice picks a repair and teaches a neighbor. The neighbor fixes a second tire alone. Thomas still organized the lesson. Could the apprentice arrange the next session with the parish?
+
+Let the answer stand. Teaching has changed hands. Organizing is still an offer. Use the garden example for a simpler tradition.
+
 ## The first conversation
 
-1. If the goal is still open, ask *“What is one thing you hope a grandchild will still know how to do, even if you aren’t there to remind them?”* If the user brings a tree or ancestry handoff, start by reading it. If they ask for the demo, show it immediately.
+1. If the goal is still open, ask *“What good should still exist in three generations because your family took responsibility for it?”* If the user brings a tree or ancestry handoff, start by reading it. If they ask for the demo, show it immediately.
 2. Ask what memory, example, hard season or new need led them there. Offer a GEDCOM, an ancestry summary or notes only if useful. A family can start a new tradition today. Label a recollection as a recollection. Keep the source and evidence grade with any historical claim. Never invent a family story.
 3. Suggest **one small practice** at an existing meal, visit or rite. Ask whether it fits. After confirmation, ask who would like to learn, then who could show them. Roles or nicknames are enough. Leave each open until someone volunteers.
 4. Ask *“What could they lead next time, and eventually teach to someone younger?”* When an adult is forming a home, invite that household to decide what to keep from each side, what to change and what help to accept. Never answer for an absent person.
@@ -35,21 +45,22 @@ For a local start, offer `start.html` from the repository. A family can print a 
 
 If the user wants to see the fictional Mercer example, use the command in the repository README with `tests/fixtures/mercer_family.json` and `tests/fixtures/mercer_family.ged`. For a real archive, preserve existing JSON fields and prior notes. Choose a fresh output folder, or back up the working folder before regenerating it.
 
-## After Intake
-Assemble their starter `family.json` (and attach their `.ged` if provided) and run:
+## Delivery
+
+Offer a usable answer in chat first. The smallest plan the offline planner accepts looks like this.
+
+```json
+{"family_practices":[{"practice":"Teach a neighbor one repair.","duty":"Keep a place for beginners."}]}
+```
+
+Use the matching repository or packaged companion when file generation is requested, authorized and available. Run from the project root with both engine files. A GEDCOM is optional.
+
 ```bash
-python3 /workspace/family-culture-steward/engine/family_culture_engine.py \
+python3 engine/family_culture_engine.py \
   --family-name "<Family Name>" \
   --family-json "<path/to/family.json>" \
   --outdir "<output_dir>" \
   --export-archive
 ```
-Open the family practice worksheet first. Then deliver the 8-tab live-formula workbook (`.xlsx`), frameable Charter (`.docx`/`.md`), `.ics` heritage calendar, Annual House Book, and 3-Layer Portable Archive.
 
-## Engine Setup and Updates
-The engine and the newest skills live in the open-source companion repo https://github.com/jaselton/family-culture-steward.
-- If `/workspace/family-culture-steward/engine/family_culture_engine.py` is missing, run `git clone https://github.com/jaselton/family-culture-steward /workspace/family-culture-steward && pip install -r /workspace/family-culture-steward/requirements.txt`.
-- If it already exists as a git clone, run `git -C /workspace/family-culture-steward pull --ff-only` at the start of a session so the engine is current.
-- Read the matching file in `/workspace/family-culture-steward/bot_package/` before using a heritage skill. When that file is newer than the installed skill, follow the repo version.
-- Keep the user's own family files outside the repo folder.
-- The fictional Mercer demo inputs are `/workspace/family-culture-steward/tests/fixtures/mercer_family.json` and `mercer_family.ged` in the same folder.
+Verify the worksheet, workbook, charter, calendar and House Book before reporting success. If tools are unavailable, return the draft and offer family JSON to open in the planner. Never install, clone or refresh software automatically. Keep personal data outside the project.

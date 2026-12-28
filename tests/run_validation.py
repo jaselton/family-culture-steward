@@ -88,7 +88,8 @@ def recalc_and_check_xlsx(xlsx_path: Path) -> Tuple[bool, dict]:
             "highest_authority": by_label.get("Highest Authority"),
             "calendar_events": by_label.get("Annual Calendar Events"),
             "pillars": by_label.get("Core Family Pillars Defined"),
-            "readiness": by_label.get("Overall Culture Readiness"),
+            "setup": by_label.get("Plan set up"),
+            "last_decision": by_label.get("Last independent decision"),
             "rites_completed": by_label.get("Completed Milestones"),
             "rites_review": by_label.get("Milestones to Review"),
             "unreviewed": by_label.get("Practices Awaiting a First Review"),
@@ -374,15 +375,19 @@ def run_case(name: str, args: List[str], expect_archive: bool = False, chronicle
     if expect_archive:
         hb = arch_dir / f"chronicle/{chronicle_year}/house_book_{chronicle_year}"
         practice_ok = (
-            (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (1, 1, 1, 2)
+            (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (1, 1, 1, 3)
+            and dash["setup"] == "YES" and "apprentice chose" in dash["last_decision"]
+            and summary["legacy_summary"]["independent_decisions_reported"] == 1
             and "Clara will ask the neighbor first" in worksheet
             and worksheet == (arch_dir / "rituals/family_practices.md").read_text(encoding="utf-8")
             and all("2026-05-18 · Adapt" in text and "2026-11-29 · Keep" in text
+                    and "fixed a second tire unaided" in text and "What survives our absence?" in text
                     for text in (hb.with_suffix(".md").read_text(encoding="utf-8"), _docx_text(hb.with_suffix(".docx"))))
         )
     else:
         practice_ok = (
             (dash["rites_completed"], dash["rites_review"], dash["unreviewed"], dash["reviewed"]) == (0, 0, 0, 0)
+            and dash["setup"] == "YES" and dash["last_decision"] == "None recorded"
             and "Choose one practice" in worksheet
         )
     all_ok = practice_ok and xlsx_ok and ics_ok and docx_ok and md_ok and arch_ok and v7_ok and v8_ok and v9_ok

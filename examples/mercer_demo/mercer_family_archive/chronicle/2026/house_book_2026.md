@@ -24,14 +24,22 @@
 ## What we passed on
 
 - **2026-05-18 · Adapt · Help a neighbor plant a kitchen garden.** — Clara chose the seeds before we asked. Our neighbor wanted basil for soup, so we took the beans home.  Next time — Clara will ask the neighbor first and let Owen lead the planting.
+- **2026-11-07 · Adapt · bench · Teach one repair on an open Saturday.** — The apprentice taught a neighbor to patch a tire.  Decided without prompting — The apprentice chose the repair and led the lesson.  What changed for those served — The neighbor fixed a second tire unaided.  Still with the older steward — Thomas organized the day.  Next time — Offer the apprentice the parish scheduling and invitations.
 - **2026-11-29 · Keep · Host one cousin at the family table.** — Owen asked who taught us to cook. A cousin brought out a handwritten recipe and asked to host next time.  Next time — Ask the cousin to pick a recipe and invite someone who remembers making it.
 - **For the next household** — What should we keep, adapt or retire? What help would you welcome from us?
+- **What have we inherited?** — Which story or conviction guided a choice? What is the source?
+- **What have we built?** — Which skill, enterprise or resource grew through our work? Who maintains it?
+- **Who benefits?** — What did the people we serve ask for? What did they say helped?
+- **Who is being formed?** — Who can now do the work and teach someone else?
+- **What have we entrusted?** — What did a learner decide independently? What did each steward let go of?
+- **What survives our absence?** — If the resource disappeared, which duty would each household choose to carry on?
 
 ## Beyond the Household (Local & Private)
 *Local and private. Keep this section inside the household archive and do not publish it.*
-- **Church, Civic Body, or Service Commitment:** (Name the church, civic body, or service commitment this household belongs to.)
-- **Other Families We Serve Alongside:** (Name the other families this household serves alongside.)
-- **Shared Service Commitment:** (Name one shared service commitment, if any.)
+- **Church, Civic Body, or Service Commitment:** Parish repair day
+- **Other Families We Serve Alongside:** Neighbors who volunteer as teachers
+- **Shared Service Commitment:** Keep a place at the workbench for a beginner.
+- **Practice reviewed** · bench · Teach one repair on an open Saturday. — Beginners at the parish repair day.
 
 ## What Do You Live For? What Would You Die For?
 Revisit both questions at the annual renewal. Each person answers in their own words. No new recurring slot.
