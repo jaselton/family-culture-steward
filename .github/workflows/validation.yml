@@ -22,7 +22,8 @@ jobs:
           python -m pip install -r requirements.txt playwright
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libreoffice-calc
-          python -m playwright install --with-deps chromium
+          # check_planner.py uses the full chromium channel. Skip the separate headless shell.
+          python -m playwright install --with-deps --no-shell chromium
       - run: python -m unittest discover -s tests -v
       - run: python tests/check_planner.py
       - run: python tests/run_validation.py
