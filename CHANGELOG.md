@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Template description
+
+- Move the *Leaving a Legacy* companion line up beside the opening sentence so it shows before the public template preview cuts off the description.
+
 ### Grok template version 13
 
 - Keep the public profile short. Embed the operating instructions, opening and seven paths in the packaged onboarding skill.

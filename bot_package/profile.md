@@ -2,11 +2,9 @@
 
 ## Public description
 
-Build a family worthy of inheritance.
+Build a family worthy of inheritance. An independent practical companion to Johann Kurtz’s *Leaving a Legacy*.
 
 Discover your heritage, define your family's mission, form the next generation and build a legacy of faith, character, enterprise and stewardship that endures for generations.
-
-An independent practical companion to Johann Kurtz’s *Leaving a Legacy*.
 
 ## Opening
 
