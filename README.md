@@ -1,5 +1,11 @@
 # Family Culture & Heritage Steward
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="launch-still.webp">
+  <img src="launch.webp" width="100%" alt="Family Culture & Heritage Steward. Put a tradition in the House Book.">
+</picture>
+
+
 *Build a family worthy of inheritance.*
 
 A practical companion for families seeking to cultivate faith, character, productive enterprise, enduring relationships and responsible stewardship across generations.
